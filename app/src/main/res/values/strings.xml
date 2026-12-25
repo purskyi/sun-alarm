@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">Ringing alarm</string>
+    <string name="channel_backup">Backup alarm sound</string>
+    <string name="channel_missed">Missed alarms</string>
+    <string name="ringing_title">Good morning</string>
+    <string name="backup_text">Your alarm is ringing. Tap to open Sun Alarm.</string>
+    <string name="missed_title">Missed alarm</string>
+    <string name="missed_text">The alarm at %1$s was not answered.</string>
+    <string name="awake_question">Are you awake?</string>
+    <string name="awake_text">If you do not answer, the alarm rings again at %1$s.</string>
+    <string name="awake_yes">I am awake</string>
+    <string name="evening_title">Check your alarm for %1$s</string>
+    <string name="evening_battery">The battery is at %1$d%% and the phone is not charging.</string>
+    <string name="snooze_for">Snooze %1$d min</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="slide_to_dismiss">Slide to turn off</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">Sunrise %1$s → Alarm %2$s (%3$s)</string>
+    <string name="sunrise_line_spoken">Sunrise %1$s, alarm %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → Alarm %2$s (%3$s)</string>
+    <string name="fallback_used">fallback time</string>
+    <string name="no_sunrise_line_spoken">%1$s, alarm %2$s, %3$s</string>
+    <string name="polar_day">No sunrise, the sun stays up</string>
+    <string name="polar_night">No sunrise, the sun stays down</string>
+    <string name="no_place">No location saved</string>
+    <string name="min_before">%1$d min before</string>
+    <string name="min_after">%1$d min after</string>
+    <string name="at_sunrise">at sunrise</string>
+    <string name="limited_not_before">never earlier than %1$s</string>
+    <string name="limited_not_after">never later than %1$s</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="next_alarm">Next alarm: %1$s</string>
+    <string name="no_alarm_on">No alarm is on</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="settings">Settings</string>
+    <string name="alarm_switch">Alarm at %1$s</string>
+    <string name="every_day">Every day</string>
+    <string name="weekdays">Weekdays</string>
+    <string name="weekends">Weekends</string>
+    <string name="problem_banner">Something could stop your alarm. Check it now.</string>
+    <string name="volume_banner">Alarm volume is zero. You would not hear the alarm.</string>
+    <string name="travel_banner">Your time zone changed. Update your location?</string>
+    <string name="check">Check</string>
+    <string name="fix">Fix</string>
+    <string name="update">Update</string>
+
+    <string name="off">Off</string>
+    <string name="day_spoken">%1$s, alarm %2$s, sunrise %3$s</string>
+    <string name="slide_sun">Slide the sun</string>
+    <string name="preview">Preview</string>
+    <string name="earlier">5 min earlier</string>
+    <string name="later">5 min later</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="choose_a_day">Choose at least one day.</string>
+    <string name="not_before">Never earlier than</string>
+    <string name="not_after">Never later than</string>
+    <string name="limits_conflict">“Never earlier than” must come before “never later than”.</string>
+    <string name="change_time">Change %1$s</string>
+    <string name="sound">Sound</string>
+    <string name="bundled_sound">Sunrise chimes</string>
+    <string name="phone_sound">Sound from this phone</string>
+    <string name="choose_sound">Choose from phone</string>
+    <string name="use_bundled">Use sunrise chimes</string>
+    <string name="sound_unreadable">That sound cannot be opened. Choose another one.</string>
+    <string name="fade_in">Fades in over %1$d s</string>
+    <string name="fade_off">No fade-in, full volume at once</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="snooze">Snooze</string>
+    <string name="wake_check">Check that I am awake</string>
+    <string name="wake_check_why">Asks 5 min after you turn the alarm off. Without an answer it rings once more, 3 min later.</string>
+    <string name="skip_ring">Skip only %1$s</string>
+    <string name="skip_ring_why">All other days stay as they are.</string>
+    <string name="skips">Skips %1$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="offset_slider">Minutes before or after sunrise</string>
+
+    <!-- Place -->
+    <string name="location">Location</string>
+    <string name="location_why">Sun Alarm needs to know roughly where you are to work out the sunrise. Android gives it an approximate position, once. It is rounded to about 1 km, stays on this phone, and is never read in the background.</string>
+    <string name="use_location">Use my approximate location</string>
+    <string name="update_location">Update location now</string>
+    <string name="locating">Looking for your location…</string>
+    <string name="choose_city">Choose a city</string>
+    <string name="search_city">Search city or country</string>
+    <string name="no_city_found">No city found. Try a bigger city nearby, or enter coordinates.</string>
+    <string name="enter_coordinates">Enter coordinates</string>
+    <string name="latitude">Latitude (−90 to 90)</string>
+    <string name="longitude">Longitude (−180 to 180)</string>
+    <string name="coordinates_invalid">Enter a latitude from −90 to 90 and a longitude from −180 to 180.</string>
+    <string name="place_approximate">Approximate location (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">Coordinates %1$s, %2$s</string>
+    <string name="location_updated">Location updated</string>
+    <string name="location_denied">Location is not allowed. Choose a city instead.</string>
+    <string name="location_denied_kept">Location is not allowed. Your saved location is still used.</string>
+    <string name="location_off">Location is switched off. Choose a city instead.</string>
+    <string name="location_off_kept">Location is switched off. Your saved location is still used.</string>
+    <string name="location_timeout">No location found in time. Choose a city instead.</string>
+    <string name="location_timeout_kept">No location found in time. Your saved location is still used.</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">Wake up with the sun</string>
+    <string name="setup_step">Step %1$d of 2</string>
+    <string name="setup_notifications">Let the alarm show up</string>
+    <string name="setup_notifications_why">Notifications show the Snooze and Dismiss buttons when the alarm rings, also on the lock screen. Without them you may not be able to stop the alarm easily. Sun Alarm sends nothing else.</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="setup_full_screen_why">Your phone also needs permission to open the alarm over the lock screen.</string>
+    <string name="allow_full_screen">Allow full-screen alarms</string>
+    <string name="setup_first_alarm">Your first alarm rings 30 min before sunrise, every day. You can change it at any time.</string>
+    <string name="finish_setup">Start using Sun Alarm</string>
+    <string name="next">Next</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">Fallback time</string>
+    <string name="fallback_why">Used on days without a sunrise, in the far north and south.</string>
+    <string name="health_check">Alarm health check</string>
+    <string name="health_why">See if anything on this phone could stop your alarm.</string>
+    <string name="extra_safety">Extra safety</string>
+    <string name="evening_check">Evening check</string>
+    <string name="evening_check_why">Looks at this phone 9 hours before the alarm. You get a notification only if something could stop it, such as zero volume or a low battery.</string>
+    <string name="loud">Raise a low volume</string>
+    <string name="loud_why">Turns the alarm volume up to 70% while an alarm rings, and back down afterwards.</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">Sun Alarm has no internet access. Your location and alarms stay on this phone and are left out of backups. Android shows the time of your next alarm to other apps on this phone.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="delete_data">Delete all my data</string>
+    <string name="delete_data_question">Delete all alarms, your location and all settings? This cannot be undone.</string>
+    <string name="save_failed">Could not save. Check that the phone has free storage.</string>
+    <string name="too_many_alarms">You can have up to 50 alarms.</string>
+    <string name="no_screen">This phone does not have that settings screen. Look in the system settings.</string>
+
+    <!-- Health check -->
+    <string name="status_ok">OK</string>
+    <string name="status_problem">Problem</string>
+    <string name="health_notifications">Notifications</string>
+    <string name="health_notifications_ok">Allowed</string>
+    <string name="health_notifications_bad">Off. You would not see Snooze and Dismiss.</string>
+    <string name="health_full_screen">Full-screen alarm</string>
+    <string name="health_full_screen_ok">Allowed</string>
+    <string name="health_full_screen_bad">Off. The alarm still rings, but only shows a notification.</string>
+    <string name="health_exact">Exact alarm time</string>
+    <string name="health_exact_ok">Allowed</string>
+    <string name="health_exact_bad">Off. The alarm could ring late.</string>
+    <string name="health_volume">Alarm volume</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">Zero. The phone would only vibrate.</string>
+    <string name="health_dnd">Do Not Disturb</string>
+    <string name="health_dnd_ok">Does not block alarms</string>
+    <string name="health_dnd_bad">On, and it silences alarms.</string>
+    <string name="health_battery">Battery optimization</string>
+    <string name="health_battery_ok">Off for Sun Alarm</string>
+    <string name="health_battery_bad">On. Some phones stop alarms to save battery. Set Sun Alarm to “Unrestricted” or “Don’t optimize”.</string>
+    <string name="health_background">Background use</string>
+    <string name="health_background_ok">Not restricted</string>
+    <string name="health_background_bad">Restricted. This can stop the alarm.</string>
+    <string name="health_storage">Free storage</string>
+    <string name="health_storage_ok">Enough</string>
+    <string name="health_storage_bad">Almost full. The phone may lose changes to your alarms.</string>
+    <string name="health_place">Location for sunrise</string>
+    <string name="health_place_ok">Saved</string>
+    <string name="health_place_bad">Missing. The fallback time is used every day.</string>
+    <string name="health_next">Next scheduled alarm</string>
+    <string name="health_next_none">No alarm is on.</string>
+    <string name="health_next_bad">Not scheduled. Tap Fix to schedule it again.</string>
+    <string name="health_brand">Samsung, Xiaomi and some other phones have extra battery settings that apps cannot read. On Samsung, add Sun Alarm to “Never sleeping apps”. On Xiaomi, turn on “Autostart” and choose “No restrictions”.</string>
+    <string name="test_alarm">Ring a test in 10 seconds</string>
+    <string name="test_scheduled">Lock your phone now. The test rings in 10 seconds.</string>
+</resources>

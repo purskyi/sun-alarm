@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#17163A</color>
+    <color name="icon_sky">#F47C48</color>
+    <color name="icon_sun">#FFC22E</color>
+    <color name="icon_line">#0B0A14</color>
+</resources>

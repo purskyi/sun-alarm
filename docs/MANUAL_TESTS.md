@@ -1,0 +1,59 @@
+# Manual checklist for real phones
+
+Emulators cannot show what phone makers change, and they have no real speaker, headphones or phone calls.
+Go through this list once on each phone: a **Pixel**, a **Samsung**, a **Xiaomi** and **one other brand** (for example OnePlus, Oppo, Vivo, Honor or Motorola).
+
+Write down: phone, Android version, date, result. Use a signed release APK, not the debug build.
+The button "Ring a test in 10 seconds" (Settings, Alarm health check) is enough for most steps.
+
+## 1. All phones
+
+| # | Do this | Expected | Pixel | Samsung | Xiaomi | Other |
+|---|---|---|---|---|---|---|
+| 1 | Install, open, finish setup with your location | Takes under 1 minute. Every permission is explained first | | | | |
+| 2 | Compare the sunrise time with a weather app | At most 2 minutes apart. Some apps use the city center | | | | |
+| 3 | Ring a test, lock the phone with a PIN, wait | Screen wakes, sound fades in, the sun rises, Snooze and Dismiss are visible | | | | |
+| 4 | While it rings on the lock screen, press Back, Home and swipe around | The phone never opens without the PIN, the sound goes on | | | | |
+| 5 | Slide to turn off | Sound and vibration stop at once | | | | |
+| 6 | Ring a test while you use another app | Notification with Snooze and Dismiss at the top of the screen | | | | |
+| 7 | Swipe the app away from the recent apps, then wait for the test | Rings | | | | |
+| 8 | Set an alarm, leave the phone unplugged and untouched for a whole night | Rings at the right minute. This is the most important test | | | | |
+| 9 | The same night test with battery saver on | Rings at the right minute | | | | |
+| 10 | Restart the phone 10 minutes before an alarm and do not unlock it | Rings before the first unlock | | | | |
+| 11 | Set the phone to silent or vibrate, ring a test | Rings with sound, because it uses the alarm volume | | | | |
+| 12 | Turn on Do Not Disturb with alarms allowed, ring a test | Rings with sound | | | | |
+| 13 | Turn on total silence, open the health check | Do Not Disturb is red | | | | |
+| 14 | Alarm volume to the lowest step | Health check or the banner on Home warns when it is zero. The phone vibrates | | | | |
+| 15 | Connect Bluetooth headphones, ring a test | Sound is heard. Note if it comes from the phone, the headphones or both | | | | |
+| 16 | Turn the headphones off while it rings | Sound goes on from the phone | | | | |
+| 17 | Plug in wired or USB headphones, ring a test | Sound is heard from the phone as well | | | | |
+| 18 | Ring a test during a phone call | Quiet sound and vibration. The call goes on | | | | |
+| 19 | Choose a sound from the phone, delete that file, ring a test | The bundled sunrise sound plays | | | | |
+| 20 | TalkBack on: set an alarm, change the offset, dismiss a test | Every control is read out. Dismiss is a normal button | | | | |
+| 21 | Font size and display size at maximum | Nothing important is cut off. Both ringing buttons are visible | | | | |
+| 22 | Remove animations (accessibility settings), ring a test | The final sunrise picture shows at once and stands still | | | | |
+| 23 | Rotate, split screen, fold and unfold if possible | Your input stays, nothing overlaps | | | | |
+| 24 | Travel or change the time zone by hand | Home offers to update the location | | | | |
+| 25 | Turn off notifications for the app | Health check is red, Fix opens the right screen, a test still rings | | | | |
+| 26 | Android 14 or later: turn off full-screen notifications for the app | Health check is red, a test rings and shows a notification | | | | |
+| 27 | Alarm with "Check that I am awake" on. Dismiss it and do nothing | A question comes after 5 minutes. It rings once more 3 minutes later | | | | |
+| 28 | The same again, unlock the phone and tap "I am awake" | It does not ring again | | | | |
+| 29 | "Raise a low volume" on, alarm volume at the lowest step, ring a test | Loud while it rings, the old volume afterwards | | | | |
+| 30 | Skip the next ring in Edit alarm | Home says which day is skipped. The day after rings as usual | | | | |
+| 31 | Alarm volume to zero in the evening, 9 hours before the alarm | A notification names the problem | | | | |
+| 32 | While it rings with vibration, press the power key | The vibration comes back within 3 seconds | | | | |
+
+## 2. Samsung only
+
+1. Settings, Battery, Background usage limits, Never sleeping apps: add Sun Alarm. Repeat step 8.
+2. Leave the app unopened for four days with an alarm each day. All of them must ring.
+
+## 3. Xiaomi, Redmi and POCO only
+
+1. Settings, Apps, Sun Alarm: turn on Autostart. Battery saver for the app: No restrictions.
+2. Other permissions: allow "Show on Lock screen" and "Open new windows while running in the background".
+3. Repeat steps 3, 7, 8 and 10. Without these settings, note what fails.
+
+## 4. Other brand
+
+Look for the maker's page on <https://dontkillmyapp.com>, change the settings it names, and repeat steps 3, 7, 8 and 10.

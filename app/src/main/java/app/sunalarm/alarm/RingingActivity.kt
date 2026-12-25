@@ -1,0 +1,325 @@
+package app.sunalarm.alarm
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
+import android.os.Bundle
+import android.view.WindowManager
+import android.view.accessibility.AccessibilityManager
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import app.sunalarm.R
+import app.sunalarm.data.PlanStore
+import app.sunalarm.domain.Alarm
+import app.sunalarm.ui.BigClock
+import app.sunalarm.ui.Look
+import app.sunalarm.ui.StatusIcons
+import app.sunalarm.ui.SunAlarmTheme
+import app.sunalarm.ui.SunColors
+import app.sunalarm.ui.SunPath
+import app.sunalarm.ui.SunScene
+import app.sunalarm.ui.currentTime
+import app.sunalarm.ui.formatTime
+import app.sunalarm.ui.reducedMotion
+import kotlinx.coroutines.delay
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+import kotlin.math.roundToInt
+
+/**
+ * The screen over the lock screen. It offers only Snooze and Dismiss and opens nothing else.
+ * It runs in its own process and only sends commands to [RingService], which keeps ringing without it.
+ */
+class RingingActivity : ComponentActivity() {
+    private val ended = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = finish()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        val bars = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        enableEdgeToEdge(bars, bars)
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        volumeControlStream = AudioManager.STREAM_ALARM
+        ContextCompat.registerReceiver(
+            this, ended, IntentFilter(RingService.ACTION_ENDED), ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        show(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        show(intent)
+    }
+
+    override fun onDestroy() {
+        unregisterReceiver(ended)
+        super.onDestroy()
+    }
+
+    private fun show(intent: Intent) {
+        val now = System.currentTimeMillis()
+        val startedAt = Instant.ofEpochMilli(
+            intent.getLongExtra(EXTRA_STARTED, now).coerceIn(now - RingService.RING_LIMIT_MS, now),
+        )
+        val snooze = intent.getIntExtra(EXTRA_SNOOZE, 10).takeIf { it in Alarm.SNOOZE_CHOICES } ?: 10
+        val fade = intent.getIntExtra(EXTRA_FADE, 60).coerceIn(0, Alarm.MAX_FADE)
+        setContent {
+            SunAlarmTheme {
+                CloseWhenSilent()
+                RingingScreen(
+                    startedAt, snooze, fade, ::setBrightness,
+                    onSnooze = { send(RingService.ACTION_SNOOZE) },
+                    onDismiss = { send(RingService.ACTION_DISMISS) },
+                )
+            }
+        }
+    }
+
+    /**
+     * Closes a left-over screen if the service has stopped without telling us. A missing file is not enough to know
+     * that, because a full phone cannot save it, so the service is asked. It answers with ACTION_ENDED.
+     */
+    @Composable
+    private fun CloseWhenSilent() {
+        LaunchedEffect(Unit) {
+            val store = PlanStore(this@RingingActivity)
+            while (true) {
+                delay(2_000)
+                if (store.loadActive() != null) continue
+                runCatching { startService(RingService.intent(this@RingingActivity, RingService.ACTION_CHECK)) }
+                delay(13_000)
+            }
+        }
+    }
+
+    private fun send(action: String) {
+        runCatching { startService(RingService.intent(this, action)) }
+        finish()
+    }
+
+    private fun setBrightness(level: Float) {
+        window.attributes = window.attributes.apply { screenBrightness = level.coerceIn(0.02f, 1f) }
+    }
+
+    companion object {
+        private const val EXTRA_STARTED = "started_at"
+        private const val EXTRA_SNOOZE = "snooze_minutes"
+        private const val EXTRA_FADE = "fade_seconds"
+
+        fun intent(context: Context, startedAt: Instant, snoozeMinutes: Int, fadeSeconds: Int): Intent =
+            Intent(context, RingingActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
+                .putExtra(EXTRA_STARTED, startedAt.toEpochMilli())
+                .putExtra(EXTRA_SNOOZE, snoozeMinutes)
+                .putExtra(EXTRA_FADE, fadeSeconds)
+    }
+}
+
+@Composable
+fun RingingScreen(
+    startedAt: Instant,
+    snoozeMinutes: Int,
+    fadeSeconds: Int,
+    onBrightness: (Float) -> Unit,
+    onSnooze: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    // Back does nothing, so the alarm cannot be hidden by accident.
+    BackHandler { }
+    val context = LocalContext.current
+    val now by currentTime()
+    val still = reducedMotion()
+    var progress by remember { mutableFloatStateOf(if (still) 1f else 0f) }
+    var slid by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(startedAt, fadeSeconds, still) {
+        val length = fadeSeconds.coerceAtLeast(5) * 1_000f
+        do {
+            val part = (Duration.between(startedAt, Instant.now()).toMillis() / length).coerceIn(0f, 1f)
+            if (!still) progress = part
+            // Brightness grows with the sound, also when the picture stands still.
+            onBrightness(0.05f + 0.95f * part)
+            delay(if (still) 1_000 else 50)
+        } while (part < 1f)
+    }
+    // From two hours before sunrise to one hour after it. Sliding the button lifts the sun as well.
+    val minutes = { maxOf(-120f + 180f * progress, -120f + 240f * slid) }
+    val ink by remember { derivedStateOf { SunColors.at(minutes()).ink } }
+
+    StatusIcons(white = ink == Look.Paper, navigationToo = true)
+    val clock: @Composable (Modifier, TextUnit) -> Unit = { modifier, largest ->
+        Column(modifier.padding(vertical = 16.dp)) {
+            Text(
+                stringResource(R.string.ringing_title), Modifier.padding(horizontal = Look.Margin), ink,
+                style = MaterialTheme.typography.labelLarge,
+            )
+            BigClock(formatTime(context, now, ZoneId.systemDefault()), ink, largest, Modifier.testTag("ringing_time"))
+        }
+    }
+    val buttons: @Composable (Modifier) -> Unit = { modifier ->
+        Column(modifier.padding(horizontal = Look.Margin, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            RoundButton(stringResource(R.string.snooze_for, snoozeMinutes), onSnooze, Modifier.testTag("snooze"))
+            val screenReader = remember {
+                context.getSystemService(AccessibilityManager::class.java).isTouchExplorationEnabled
+            }
+            if (screenReader) {
+                RoundButton(stringResource(R.string.dismiss), onDismiss, Modifier.testTag("dismiss"))
+            } else {
+                SlideToDismiss({ SunColors.at(minutes()).sun }, { slid = it }, onDismiss, Modifier.testTag("dismiss"))
+            }
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        SunScene(SunPath.MORNING, { (minutes() + 120) / 240 }, { SunColors.at(minutes()) }, Modifier.fillMaxSize(), raised = true)
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+            // Both buttons are always in view, also on a phone held sideways.
+            if (maxHeight < 480.dp && maxWidth > maxHeight) {
+                Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                    clock(Modifier.weight(1f).verticalScroll(rememberScrollState()), 72.sp)
+                    buttons(Modifier.weight(1f).verticalScroll(rememberScrollState()))
+                }
+            } else {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    clock(Modifier, 134.sp)
+                    buttons(Modifier.widthIn(max = 480.dp).fillMaxWidth())
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RoundButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
+    modifier.fillMaxWidth().background(Look.Paper, CircleShape).clip(CircleShape)
+        .clickable(role = Role.Button, onClick = onClick).heightIn(min = 72.dp).padding(horizontal = 24.dp, vertical = 12.dp),
+    contentAlignment = Alignment.Center,
+) { Text(text, color = Look.Ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
+
+private val PRESS_KEYS = setOf(Key.Enter, Key.NumPadEnter, Key.Spacebar, Key.DirectionCenter)
+
+/** A sun to slide to the right. Switch and keyboard users get it as a normal button. */
+@Composable
+private fun SlideToDismiss(sun: () -> Color, onSlide: (Float) -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.dismiss)
+    var moved by remember { mutableFloatStateOf(0f) }
+    var done by remember { mutableStateOf(false) }
+    var focused by remember { mutableStateOf(false) }
+    BoxWithConstraints(
+        modifier.fillMaxWidth().height(72.dp).background(Look.Ink, CircleShape)
+            .border(4.dp, if (focused) Look.Paper else Color.Transparent, CircleShape)
+            .onFocusChanged { focused = it.isFocused }
+            .onKeyEvent {
+                if (it.key !in PRESS_KEYS) return@onKeyEvent false
+                if (it.type == KeyEventType.KeyUp) onDismiss()
+                true
+            }
+            .focusable()
+            .clearAndSetSemantics {
+                role = Role.Button
+                contentDescription = label
+                onClick(label) {
+                    onDismiss()
+                    true
+                }
+            },
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        val limit = with(LocalDensity.current) { (maxWidth - 72.dp).toPx() }
+        Text(
+            stringResource(R.string.slide_to_dismiss), Modifier.fillMaxWidth().padding(start = 80.dp, end = 24.dp),
+            color = Look.Paper, style = MaterialTheme.typography.titleLarge, maxLines = 1,
+            autoSize = TextAutoSize.StepBased(10.sp, 20.sp, 1.sp),
+        )
+        Box(
+            Modifier.offset { IntOffset(moved.roundToInt(), 0) }.size(72.dp)
+                .drawBehind { drawCircle(sun()) }
+                .draggable(
+                    rememberDraggableState {
+                        moved = (moved + it).coerceIn(0f, limit)
+                        onSlide(moved / limit)
+                    },
+                    Orientation.Horizontal,
+                    onDragStopped = {
+                        if (moved > limit * 0.8f && !done) {
+                            done = true
+                            onDismiss()
+                        } else {
+                            moved = 0f
+                            onSlide(0f)
+                        }
+                    },
+                ),
+        )
+    }
+}
