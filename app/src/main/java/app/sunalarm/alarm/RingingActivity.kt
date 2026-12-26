@@ -47,6 +47,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -55,6 +56,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -83,22 +85,29 @@ import app.sunalarm.data.PlanStore
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.Solstice
 import app.sunalarm.ui.BigClock
+import app.sunalarm.ui.DayMotion
+import app.sunalarm.ui.DayScene
 import app.sunalarm.ui.Look
+import app.sunalarm.ui.SpecialDayStore
 import app.sunalarm.ui.StatusIcons
 import app.sunalarm.ui.SunAlarmTheme
 import app.sunalarm.ui.SunColors
 import app.sunalarm.ui.SunPath
 import app.sunalarm.ui.SunScene
 import app.sunalarm.ui.currentTime
+import app.sunalarm.ui.dayMoment
 import app.sunalarm.ui.formatTime
 import app.sunalarm.ui.reducedMotion
 import app.sunalarm.ui.solsticeName
 import app.sunalarm.ui.solsticeToday
-import kotlinx.coroutines.delay
+import app.sunalarm.ui.sunriseNear
+import app.sunalarm.ui.sunriseNearText
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
 /**
  * The screen over the lock screen. It offers only Snooze and Dismiss and opens nothing else.
@@ -142,13 +151,21 @@ class RingingActivity : ComponentActivity() {
         setContent {
             SunAlarmTheme {
                 CloseWhenSilent { title.value = it }
-                val solstice by produceState<Solstice?>(null) { value = solsticeToday(this@RingingActivity) }
+                var play by rememberSaveable { mutableStateOf(false) }
+                val solstice by produceState<Solstice?>(null) {
+                    val today = solsticeToday(this@RingingActivity) ?: return@produceState
+                    if (SpecialDayStore(this@RingingActivity, SpecialDayStore.RINGING).firstTime(LocalDate.now())) play = true
+                    value = today
+                }
+                val sunrise by produceState<Instant?>(null) { value = sunriseNear(this@RingingActivity, Instant.now()) }
                 RingingScreen(
                     startedAt, snooze, fade, ::setBrightness,
                     onSnooze = { send(RingService.ACTION_SNOOZE) },
                     onDismiss = { send(RingService.ACTION_DISMISS) },
                     title = title.value,
                     solstice = solstice,
+                    playDay = play,
+                    sunrise = sunrise,
                 )
             }
         }
@@ -213,9 +230,14 @@ fun RingingScreen(
     onDismiss: () -> Unit,
     title: String? = null,
     solstice: Solstice? = null,
+    /** Shows the animation of the special day once, behind the time and the buttons. */
+    playDay: Boolean = false,
+    sunrise: Instant? = null,
+    /** Only for the preview. */
+    onBack: (() -> Unit)? = null,
 ) {
-    // Back does nothing, so the alarm cannot be hidden by accident.
-    BackHandler { }
+    // Back does nothing while an alarm rings, so it cannot be hidden by accident.
+    BackHandler { onBack?.invoke() }
     val context = LocalContext.current
     val now by currentTime()
     val still = reducedMotion()
@@ -233,7 +255,12 @@ fun RingingScreen(
     }
     // From two hours before sunrise to one hour after it. Sliding the button lifts the sun as well.
     val minutes = { maxOf(-120f + 180f * progress, -120f + 240f * slid) }
-    val ink by remember { derivedStateOf { SunColors.at(minutes()).ink } }
+    // The special day lies between the usual picture and the buttons, and goes as soon as the person slides to turn off.
+    val moment by dayMoment(solstice?.takeIf { playDay || still }, still)
+    val dayAlpha = { if (solstice == null || slid > 0) 0f else if (still) 1f else DayMotion.alpha(moment) }
+    val ink by remember(solstice, still) {
+        derivedStateOf { (if (solstice != null && dayAlpha() > 0.5f) DayMotion.at(solstice, moment).colors else SunColors.at(minutes())).ink }
+    }
 
     StatusIcons(white = ink == Look.Paper, navigationToo = true)
     val clock: @Composable (Modifier, TextUnit, Boolean) -> Unit = { modifier, largest, room ->
@@ -243,6 +270,9 @@ fun RingingScreen(
                 style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             BigClock(formatTime(context, now, ZoneId.systemDefault()), ink, largest, Modifier.testTag("ringing_time"))
+            sunrise?.takeIf { room }?.let { sunriseNearText(context, it, now) }?.let {
+                Text(it, Modifier.padding(horizontal = Look.Margin).testTag("ringing_sunrise"), ink, style = MaterialTheme.typography.titleMedium)
+            }
             if (solstice != null && room) {
                 Text(
                     stringResource(solsticeName(solstice)), Modifier.padding(horizontal = Look.Margin).testTag("ringing_solstice"), ink,
@@ -267,6 +297,11 @@ fun RingingScreen(
 
     Box(Modifier.fillMaxSize()) {
         SunScene(SunPath.MORNING, { (minutes() + 120) / 240 }, { SunColors.at(minutes()) }, Modifier.fillMaxSize(), raised = true, solstice = solstice)
+        if (solstice != null) {
+            BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = dayAlpha() }) {
+                DayScene(solstice, { moment }, Modifier.fillMaxSize(), raised = true, beside = maxHeight < 480.dp && maxWidth > maxHeight)
+            }
+        }
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             // On a small phone with large text the buttons need the space more than the name of the day.
             val room = maxHeight / LocalDensity.current.fontScale >= 400.dp

@@ -96,12 +96,12 @@ fun SunScene(
 }
 
 /** Sizes from the design, made smaller when there is little height, as on a phone held sideways. */
-private class Scene(size: Size, density: Density, raised: Boolean, solstice: Solstice?) {
-    private val unit = with(density) { minOf(1.dp.toPx(), size.height / if (size.height < 480.dp.toPx()) 680f else 420f) }
+internal class Scene(size: Size, density: Density, raised: Boolean, solstice: Solstice?) {
+    val unit = with(density) { minOf(1.dp.toPx(), size.height / if (size.height < 480.dp.toPx()) 680f else 420f) }
     val radius = when (solstice) {
         Solstice.LONGEST -> 58
         Solstice.SHORTEST -> 34
-        null -> 48
+        else -> 48
     } * unit
     val rise = (if (solstice == Solstice.SHORTEST) 52 else 96) * unit
     val horizon = with(density) {

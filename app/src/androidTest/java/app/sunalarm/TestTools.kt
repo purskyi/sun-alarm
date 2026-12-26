@@ -18,6 +18,7 @@ import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.Place
 import app.sunalarm.domain.PlannedRing
 import app.sunalarm.domain.RingPlan
+import app.sunalarm.ui.SpecialDayStore
 import org.junit.Assert.assertTrue
 import org.junit.rules.ExternalResource
 import java.time.Instant
@@ -105,5 +106,6 @@ class CleanApp : ExternalResource() {
         Notifications.cancelAll(app)
         TimerControl(app).deleteEverything()
         ClockStore(app).delete()
+        SpecialDayStore(app, SpecialDayStore.APP).delete()
     }
 }

@@ -13,8 +13,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,20 +30,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import app.sunalarm.alarm.RingService
-import app.sunalarm.alarm.RingingActivity
 import app.sunalarm.alarm.RingTitle
+import app.sunalarm.alarm.RingingActivity
 import app.sunalarm.alarm.RingingScreen
 import app.sunalarm.clock.ClockModel
 import app.sunalarm.clock.TimerActivity
 import app.sunalarm.clock.TimerService
 import app.sunalarm.data.AppSettings
 import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.SolsticeDay
 import app.sunalarm.health.HealthCheck
 import app.sunalarm.health.PhoneMaker
 import app.sunalarm.health.PhoneNotice
@@ -51,23 +55,28 @@ import app.sunalarm.ui.EditScreen
 import app.sunalarm.ui.HealthScreen
 import app.sunalarm.ui.HomeScreen
 import app.sunalarm.ui.Look
+import app.sunalarm.ui.PauseScreen
 import app.sunalarm.ui.PhoneStepsScreen
 import app.sunalarm.ui.PrivacyScreen
 import app.sunalarm.ui.SettingsScreen
 import app.sunalarm.ui.SetupScreen
+import app.sunalarm.ui.SpecialDayOverlay
+import app.sunalarm.ui.SpecialDaysScreen
 import app.sunalarm.ui.StatusIcons
 import app.sunalarm.ui.StopwatchScreen
 import app.sunalarm.ui.SunAlarmTheme
 import app.sunalarm.ui.SunColors
 import app.sunalarm.ui.Tab
 import app.sunalarm.ui.TimerScreen
-import kotlinx.coroutines.delay
 import app.sunalarm.ui.editSky
+import app.sunalarm.ui.ringsText
+import app.sunalarm.ui.specialDayToPlay
+import java.time.Instant
+import java.time.ZoneId
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.ZoneId
 
 class MainActivity : ComponentActivity() {
     private val model: AppViewModel by viewModels()
@@ -127,9 +136,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Route { HOME, EDIT, PREVIEW, SETTINGS, HEALTH, PRIVACY, PHONE, CLOCK, TIMER, STOPWATCH }
+private enum class Route { HOME, EDIT, PREVIEW, SETTINGS, HEALTH, PRIVACY, PHONE, SKIP_OR_PAUSE, CLOCK, TIMER, STOPWATCH, SPECIAL_DAYS }
 
-private val OWN_SKY = setOf(Route.HOME, Route.CLOCK, Route.TIMER, Route.STOPWATCH)
+private val OWN_SKY = setOf(Route.HOME, Route.CLOCK, Route.TIMER, Route.STOPWATCH, Route.SPECIAL_DAYS)
 
 @Composable
 private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
@@ -141,6 +150,12 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
     val main = if (tab == Tab.CLOCK) Route.CLOCK else Route.HOME
     // The steps for the phone open from Home and from the health check, and Back returns there.
     var beforePhone by rememberSaveable { mutableStateOf(Route.HEALTH) }
+    // The travel message and the health check lead straight to the location.
+    var openPlace by rememberSaveable { mutableStateOf(false) }
+    val openSettings = { atPlace: Boolean ->
+        openPlace = atPlace
+        route = Route.SETTINGS
+    }
     val openPhone = {
         if (route != Route.PHONE) beforePhone = route
         route = Route.PHONE
@@ -151,7 +166,10 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.message) {
         state.message?.let {
-            snackbar.showSnackbar(resources.getString(it))
+            val text = if (it.ringsAt == null) resources.getString(it.text) else ringsText(context, it.ringsAt, ZoneId.systemDefault())
+            val undo = it.deleted?.let { resources.getString(R.string.undo) }
+            val answer = snackbar.showSnackbar(text, undo, duration = if (undo == null) SnackbarDuration.Short else SnackbarDuration.Long)
+            if (answer == SnackbarResult.ActionPerformed) it.deleted?.let(model::restore)
             model.messageShown()
         }
     }
@@ -160,7 +178,7 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
     var refresh by remember { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh++ }
     val health = remember(refresh, settings, state.scheduleVersion) { HealthCheck(context).run(settings) }
-    val homeBanners = remember(health, state.upcoming, state.phoneNotices) {
+    val (homeBanners, problem) = remember(health, state.upcoming, state.phoneNotices) {
         banners(settings, context, state.upcoming.waitingForAnswer != null, state.phoneNotices)
     }
     val sky = when {
@@ -186,10 +204,18 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
         route = when (route) {
             Route.HEALTH, Route.PRIVACY -> Route.SETTINGS
             Route.PREVIEW -> Route.EDIT
-            Route.SETTINGS, Route.TIMER, Route.STOPWATCH -> main
+            Route.SETTINGS, Route.TIMER, Route.STOPWATCH, Route.SPECIAL_DAYS -> main
             Route.PHONE -> beforePhone
             else -> Route.HOME
         }
+    }
+
+    // A special day plays once when the app is opened, but never in front of a question that decides about an alarm.
+    val place = settings.place
+    var specialDay by remember { mutableStateOf<SolsticeDay?>(null) }
+    LaunchedEffect(refresh, state.loaded, settings.setupDone) {
+        val free = state.loaded && settings.setupDone && route == main && Banner.AWAKE !in homeBanners && !RingService.isRinging
+        if (free && place != null) specialDay = specialDayToPlay(context, place)
     }
 
     Box(Modifier.fillMaxSize().background(Look.Paper)) {
@@ -198,11 +224,16 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
             !state.loaded -> Unit
             !settings.setupDone -> SetupScreen(
                 settings.place, state.locating, model::locate, model::setPlace,
-                onFinish = {
+                onFinish = { change ->
                     onTab(Tab.ALARM)
                     model.finishSetup()
+                    if (change) {
+                        model.edit(Alarm(id = 1))
+                        route = Route.EDIT
+                    }
                 },
                 onMessage = model::show,
+                fallbackTime = settings.fallbackTime,
             )
             route == Route.EDIT && alarm != null -> EditScreen(
                 alarm, settings, model::setDraft, model::show,
@@ -221,10 +252,11 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
                 },
                 onPreview = { route = Route.PREVIEW },
                 onBack = { route = Route.HOME },
+                changed = model.draftChanged,
             )
             route == Route.PREVIEW && alarm != null -> Preview(alarm) { route = Route.EDIT }
             route == Route.SETTINGS -> SettingsScreen(
-                settings, state.locating, model::locate, model::setPlace, model::setFallbackTime, model::setEveningCheck, model::setLoud,
+                settings, state.locating, model::locate, model::setPlace, model::setFallbackTime, model::setEveningCheck, model::setLoud, model::setEarlyNotice,
                 onHealth = { route = Route.HEALTH },
                 onPolicy = { route = Route.PRIVACY },
                 onDeleteAll = {
@@ -232,15 +264,17 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
                     clock.deleteEverything()
                 },
                 onBack = { route = main },
+                openPlace = openPlace,
             )
+            route == Route.SKIP_OR_PAUSE -> PauseScreen(settings, state.upcoming, model::setSkip, model::setPause) { route = Route.HOME }
             route == Route.PRIVACY -> PrivacyScreen { route = Route.SETTINGS }
             route == Route.HEALTH -> HealthScreen(
-                health, { refresh++ }, model::reschedule, { route = Route.SETTINGS }, model::show, openPhone, model::testAlarm,
+                health, { refresh++ }, model::reschedule, { openSettings(true) }, model::show, openPhone, model::testAlarm,
                 onBack = { route = Route.SETTINGS },
             )
             route == Route.CLOCK -> ClockScreen(
                 settings.place, cities, countdown, clock.lastTyped, watch, onTab,
-                onSettings = { route = Route.SETTINGS },
+                onSettings = { openSettings(false) },
                 onTimer = { route = Route.TIMER },
                 onStartTimer = {
                     clock.startTimer(clock.lastTyped)
@@ -253,6 +287,7 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
                 },
                 onAdd = { if (!clock.addCity(it)) model.show(R.string.too_many_cities) },
                 onRemove = clock::removeCity,
+                onSpecialDays = { route = Route.SPECIAL_DAYS },
             )
             route == Route.TIMER -> TimerScreen(
                 countdown, clock.lastTyped, { route = main }, clock::startTimer, clock::pauseTimer, clock::resumeTimer, clock::addMinute,
@@ -260,12 +295,13 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
             )
             route == Route.STOPWATCH -> StopwatchScreen(watch, { route = main }, clock::toggleStopwatch, clock::lap, clock::resetStopwatch)
             route == Route.PHONE -> PhoneStepsScreen(PhoneMaker.own(), model::show, model::testAlarm, onBack = { route = beforePhone })
+            route == Route.SPECIAL_DAYS && place != null -> SpecialDaysScreen(place) { route = main }
             else -> HomeScreen(
                 settings, state.upcoming, homeBanners,
                 onBanner = {
                     when (it) {
                         Banner.AWAKE -> model.confirmAwake()
-                        Banner.TRAVEL -> route = Route.SETTINGS
+                        Banner.TRAVEL -> openSettings(true)
                         Banner.PROBLEM, Banner.VOLUME -> route = Route.HEALTH
                         Banner.LOST, Banner.STOPPED, Banner.UPDATED -> {
                             model.noticeSeen(PhoneNotice.valueOf(it.name))
@@ -274,16 +310,22 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
                     }
                 },
                 onEdit = {
-                    model.setDraft(it ?: Alarm(id = 0))
+                    model.edit(it ?: Alarm(id = 0))
                     route = Route.EDIT
                 },
                 onToggle = model::switchAlarm,
-                onSettings = { route = Route.SETTINGS },
+                onSettings = { openSettings(false) },
+                onSkipOrPause = { route = Route.SKIP_OR_PAUSE },
+                onSkip = { alarm, date -> model.setSkip(alarm.id, date) },
+                onEndPause = { model.setPause(null) },
                 onTab = onTab,
                 countdown = countdown,
                 onTimer = { route = Route.TIMER },
+                onSpecialDays = { route = Route.SPECIAL_DAYS },
+                problem = problem,
             )
         }
+        specialDay?.let { day -> if (place != null) SpecialDayOverlay(day, place) { specialDay = null } }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
     }
 }
@@ -293,20 +335,39 @@ private fun banners(
     context: Context,
     waitingForAnswer: Boolean,
     notices: Set<PhoneNotice>,
-): List<Banner> = buildList {
-    if (waitingForAnswer) add(Banner.AWAKE)
+): Pair<List<Banner>, Int> {
     val problems = HealthCheck(context).serious(settings).map { it.title }
-    if (R.string.health_volume in problems) add(Banner.VOLUME)
-    if (problems.any { it != R.string.health_volume }) add(Banner.PROBLEM)
-    notices.sorted().forEach { add(Banner.valueOf(it.name)) }
-    val offset = ZoneId.systemDefault().rules.getStandardOffset(Instant.now()).totalSeconds
-    val saved = settings.place?.standardOffsetSeconds
-    if (saved != null && saved != offset) add(Banner.TRAVEL)
+    val problem = problems.firstOrNull { it != R.string.health_volume }
+    val banners = buildList {
+        if (waitingForAnswer) add(Banner.AWAKE)
+        if (R.string.health_volume in problems) add(Banner.VOLUME)
+        if (problem != null) add(Banner.PROBLEM)
+        notices.sorted().forEach { add(Banner.valueOf(it.name)) }
+        val offset = ZoneId.systemDefault().rules.getStandardOffset(Instant.now()).totalSeconds
+        val saved = settings.place?.standardOffsetSeconds
+        if (saved != null && saved != offset) add(Banner.TRAVEL)
+    }
+    return banners to problemText(problem)
+}
+
+/** Names what is wrong, so that the person knows it before opening the health check. */
+private fun problemText(title: Int?): Int = when (title) {
+    R.string.health_notifications -> R.string.problem_notifications
+    R.string.health_full_screen -> R.string.problem_full_screen
+    R.string.health_exact -> R.string.problem_exact
+    R.string.health_dnd -> R.string.problem_dnd
+    R.string.health_background -> R.string.problem_background
+    R.string.health_storage -> R.string.problem_storage
+    R.string.health_next -> R.string.problem_next
+    else -> R.string.problem_banner
 }
 
 /** The ringing screen without sound, faster than in the morning. */
 @Composable
 private fun Preview(alarm: Alarm, onEnd: () -> Unit) {
     val start = remember { Instant.now() }
-    RingingScreen(start, alarm.snoozeMinutes, fadeSeconds = 12, onBrightness = { }, onSnooze = onEnd, onDismiss = onEnd, title = alarm.label)
+    RingingScreen(
+        start, alarm.snoozeMinutes, fadeSeconds = 12, onBrightness = { }, onSnooze = onEnd, onDismiss = onEnd,
+        title = stringResource(R.string.preview_silent), onBack = onEnd,
+    )
 }

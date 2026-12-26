@@ -2,17 +2,22 @@ package app.sunalarm.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.sunalarm.R
@@ -29,12 +34,20 @@ fun SettingsScreen(
     onFallback: (LocalTime) -> Unit,
     onEvening: (Boolean) -> Unit,
     onLoud: (Boolean) -> Unit,
+    onEarlyNotice: (Boolean) -> Unit,
     onHealth: () -> Unit,
     onPolicy: () -> Unit,
     onDeleteAll: () -> Unit,
     onBack: () -> Unit,
+    /** Opens at the location, ready to change it. */
+    openPlace: Boolean = false,
 ) {
     var askingTime by rememberSaveable { mutableStateOf(false) }
+    var changingPlace by rememberSaveable { mutableStateOf(openPlace) }
+    val placeInView = remember { BringIntoViewRequester() }
+    LaunchedEffect(Unit) {
+        if (openPlace) placeInView.bringIntoView()
+    }
     var askingDelete by rememberSaveable { mutableStateOf(false) }
 
     Sheet(stringResource(R.string.settings), onBack) {
@@ -47,10 +60,19 @@ fun SettingsScreen(
                 stringResource(R.string.evening_check), stringResource(R.string.evening_check_why), settings.eveningCheck, onEvening,
             )
             SwitchRow(stringResource(R.string.loud), stringResource(R.string.loud_why), settings.loud, onLoud)
+            SwitchRow(stringResource(R.string.early_notice), stringResource(R.string.early_notice_why), settings.earlyNotice, onEarlyNotice)
         }
-        Section(stringResource(R.string.location)) {
+        Section(stringResource(R.string.location), Modifier.bringIntoViewRequester(placeInView)) {
+            val place = settings.place
+            if (place != null && !changingPlace) {
+                Text(place.name ?: placeText(place), Modifier.testTag("place"))
+                SideButton(stringResource(R.string.change), { changingPlace = true }, Modifier.fillMaxWidth().padding(top = 8.dp).testTag("change_place"))
+                return@Section
+            }
             Text(stringResource(R.string.location_why), Modifier.padding(bottom = 8.dp), Look.SoftInk, style = MaterialTheme.typography.bodyMedium)
-            PlacePicker(settings.place, locating, onLocate, onPlace)
+            PlacePicker(place, locating, onLocate) { latitude, longitude, name, source ->
+                onPlace(latitude, longitude, name, source).also { if (it) changingPlace = false }
+            }
         }
         Section(stringResource(R.string.fallback_time)) {
             Text(stringResource(R.string.fallback_why), color = Look.SoftInk)

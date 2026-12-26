@@ -16,6 +16,8 @@ import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.VibratorManager
 import app.sunalarm.R
+import app.sunalarm.clock.TimerControl
+import app.sunalarm.clock.TimerService
 import app.sunalarm.data.ActiveRing
 import app.sunalarm.data.PlanStore
 import app.sunalarm.domain.RingPlan
@@ -76,6 +78,10 @@ class RingService : Service() {
         if (!first && current.vibrate) vibrate()
         ringingIds += id
 
+        if (first) {
+            runCatching { TimerService.giveWay() }
+            runCatching { Notifications.makeRoomForRinging(this) }
+        }
         try {
             goForeground()
         } catch (_: Exception) {
@@ -189,7 +195,13 @@ class RingService : Service() {
         closeScreen()
         stopForeground(STOP_FOREGROUND_REMOVE)
         Notifications.cancelBackup(this)
+        makeWayForOthers()
         stop()
+    }
+
+    /** What had to wait for the alarm: other notifications, and a timer that runs or has ended in the meantime. */
+    private fun makeWayForOthers() {
+        runCatching { if (Notifications.ringingEnded(this)) TimerControl(this).refresh() }
     }
 
     /** Does nothing when another alarm has been started in the meantime. A plain stopSelf() would cut that one off. */
@@ -210,6 +222,7 @@ class RingService : Service() {
     override fun onDestroy() {
         release()
         mutableRing.value = null
+        makeWayForOthers()
         super.onDestroy()
     }
 

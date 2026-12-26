@@ -9,6 +9,8 @@
     <!-- Longest and shortest day -->
     <string name="longest_day">Longest day of the year</string>
     <string name="shortest_day">Shortest day of the year</string>
+    <!-- In March and September. -->
+    <string name="equal_day">Day and night are about equal</string>
     <!-- Always 2 or more. -->
     <string name="in_days">In %1$d days</string>
     <!-- First: Today, Tomorrow or In 3 days. Second: a date. -->
@@ -18,6 +20,11 @@
     <string name="daylight_none">The sun does not rise.</string>
     <string name="days_get_shorter">From tomorrow the days get shorter.</string>
     <string name="days_get_longer">From tomorrow the days get longer.</string>
+    <string name="days_overtake_nights">The days are becoming longer than the nights.</string>
+    <string name="nights_overtake_days">The nights are becoming longer than the days.</string>
+    <!-- A button beside a special day. It plays a short animation. -->
+    <string name="watch">Watch</string>
+    <string name="watch_again">Watch again</string>
 
     <!-- Clock -->
     <string name="now_and_date">Now, %1$s</string>
@@ -61,4 +68,9 @@
     <string name="reset">Reset</string>
     <string name="lap">Lap</string>
     <string name="lap_number">Lap %1$d</string>
+
+    <!-- Below the time while an alarm rings, close to sunrise -->
+    <string name="sunrise_in">Sunrise in %1$s</string>
+    <string name="sunrise_ago">Sunrise was %1$s ago</string>
+    <string name="sunrise_now">The sun is rising now</string>
 </resources>

@@ -35,7 +35,7 @@ sealed interface Fix {
     data object PhoneSteps : Fix
 }
 
-data class HealthItem(val title: Int, val ok: Boolean, val detail: String, val fix: Fix)
+data class HealthItem(val title: Int, val ok: Boolean, val detail: String, /** Null when there is no button that could help. */ val fix: Fix?)
 
 class HealthCheck(private val context: Context) {
     private val notifications = context.getSystemService(NotificationManager::class.java)
@@ -143,7 +143,7 @@ class HealthCheck(private val context: Context) {
             ok -> formatDayAndTime(context, next, ZoneId.systemDefault())
             else -> context.getString(R.string.health_next_bad)
         }
-        return HealthItem(R.string.health_next, ok, detail, Fix.Reschedule)
+        return HealthItem(R.string.health_next, ok, detail, Fix.Reschedule.takeIf { enabled.isNotEmpty() })
     }
 
     /** The battery rules of a phone maker cannot be read, but what they do to an alarm can be measured. */

@@ -5,10 +5,12 @@ import android.content.Context
 import android.content.Intent
 import android.media.RingtoneManager
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,10 +37,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
@@ -56,14 +60,14 @@ import app.sunalarm.domain.AlarmEdits
 import app.sunalarm.domain.SolarCalculator
 import app.sunalarm.domain.SunDay
 import app.sunalarm.domain.SunEvent
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.TextStyle
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun EditScreen(
@@ -75,6 +79,8 @@ fun EditScreen(
     onDelete: (() -> Unit)?,
     onPreview: () -> Unit,
     onBack: () -> Unit,
+    /** True when Back would lose something. */
+    changed: Boolean = false,
 ) {
     val context = LocalContext.current
     val zone = ZoneId.systemDefault()
@@ -85,11 +91,19 @@ fun EditScreen(
         else -> alarm
     }
     val ring = remember(forTime, settings, now, zone) {
-        AlarmCalculator.upcoming(forTime, now, settings.place, zone, settings.fallbackTime, 1).first()
+        AlarmCalculator.upcoming(forTime, now, settings.place, zone, settings.fallbackTime, 1, pause = settings.pause).first()
     }
     // The sun and the sky show the hour at which the alarm would ring.
     val colors = SunColors.at(editSky(alarm, settings, now, zone))
     var askingTime by rememberSaveable { mutableStateOf(false) }
+    var askingSave by rememberSaveable { mutableStateOf(false) }
+    // One group of settings at a time, so the form stays short.
+    var open by rememberSaveable { mutableStateOf("") }
+    val fold = { name: String -> open = if (open == name) "" else name }
+    val canSave = !alarm.limitsConflict && (alarm.days.isNotEmpty() || alarm.isOnce)
+    val leave = { if (changed) askingSave = true else onBack() }
+    BackHandler(onBack = leave)
+    if (askingSave) SaveQuestion(canSave, onSave, onBack) { askingSave = false }
     val latest by rememberUpdatedState(alarm)
     val setOffset = { minutes: Float ->
         val value = ((minutes / Alarm.OFFSET_STEP).roundToInt() * Alarm.OFFSET_STEP).coerceIn(-Alarm.MAX_OFFSET, Alarm.MAX_OFFSET)
@@ -105,28 +119,35 @@ fun EditScreen(
             }
             val label = stringResource(R.string.offset_slider)
             val value = offsetText(context, alarm.offsetMinutes)
-            SunScene(
-                SunPath.MORNING, { (alarm.offsetMinutes + 120) / 240f }, { colors },
-                // Screen readers and keyboards get the sun as a slider with 5-minute steps.
-                modifier.testTag("offset").semantics {
-                    contentDescription = label
-                    stateDescription = value
-                    progressBarRangeInfo = ProgressBarRangeInfo(alarm.offsetMinutes.toFloat(), -120f..120f, 47)
-                    setProgress {
-                        setOffset(it)
-                        true
-                    }
-                },
-            ) { part -> if (part != null) setOffset(part * 240 - 120) }
+            Box(modifier) {
+                SunScene(
+                    SunPath.MORNING, { (alarm.offsetMinutes + 120) / 240f }, { colors },
+                    // Screen readers and keyboards get the sun as a slider with 5-minute steps.
+                    Modifier.matchParentSize().testTag("offset").semantics {
+                        contentDescription = label
+                        stateDescription = value
+                        progressBarRangeInfo = ProgressBarRangeInfo(alarm.offsetMinutes.toFloat(), -120f..120f, 47)
+                        setProgress {
+                            setOffset(it)
+                            true
+                        }
+                    },
+                ) { part -> if (part != null) setOffset(part * 240 - 120) }
+                // Screen readers already know the sun as a slider.
+                Text(
+                    stringResource(R.string.slide_sun), Modifier.align(Alignment.BottomCenter).padding(12.dp).clearAndSetSemantics { }, colors.ink,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
         },
         header = { clockSize ->
             Row {
-                WordButton(stringResource(R.string.back), onBack, colors.ink, Modifier.weight(1f))
+                WordButton(stringResource(R.string.back), leave, colors.ink, Modifier.weight(1f))
                 WordButton(stringResource(R.string.preview), onPreview, colors.ink)
             }
             if (alarm.fixedTime != null) {
                 Text(
-                    stringResource(R.string.tap_time, dayName(context, ring, zone)), Modifier.padding(horizontal = Look.Margin), colors.ink,
+                    stringResource(R.string.tap_time, dayText(context, ring.trigger, zone)), Modifier.padding(horizontal = Look.Margin), colors.ink,
                     style = MaterialTheme.typography.titleMedium,
                 )
             }
@@ -138,7 +159,7 @@ fun EditScreen(
                 ),
             )
             SunriseLine(
-                alarm, ring, zone, colors.ink, Modifier.padding(horizontal = Look.Margin).testTag("edit_line"), large = true,
+                alarm, ring, zone, colors.ink, Modifier.padding(horizontal = Look.Margin).testTag("edit_line"),
             )
             if (alarm.fixedTime != null) {
                 val sunrise = remember(ring.date, settings.place, zone) {
@@ -155,7 +176,7 @@ fun EditScreen(
         },
         button = {
             BottomButton(
-                stringResource(R.string.save), onSave, colors, enabled = !alarm.limitsConflict && (alarm.days.isNotEmpty() || alarm.isOnce),
+                stringResource(R.string.save), onSave, colors, enabled = canSave,
             )
         },
     ) {
@@ -168,7 +189,6 @@ fun EditScreen(
                 )
             }
             if (alarm.fixedTime == null) {
-                Text(stringResource(R.string.slide_sun), Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.titleSmall)
                 OffsetButtons(alarm) { setOffset(it.toFloat()) }
             }
             Days(alarm, onChange)
@@ -179,35 +199,34 @@ fun EditScreen(
                 )
             }
             if (alarm.fixedTime == null) {
-                LimitRow(R.string.not_before, alarm.notBefore, LocalTime.of(6, 0), colors) { onChange(alarm.copy(notBefore = it)) }
-                LimitRow(R.string.not_after, alarm.notAfter, LocalTime.of(8, 0), colors) { onChange(alarm.copy(notAfter = it)) }
+                FoldRow(stringResource(R.string.limits), limitsText(context, alarm), open == "limits", { fold("limits") }, Modifier.testTag("limits")) {
+                    LimitRow(R.string.not_before, alarm.notBefore, LocalTime.of(6, 0), colors) { onChange(alarm.copy(notBefore = it)) }
+                    LimitRow(R.string.not_after, alarm.notAfter, LocalTime.of(8, 0), colors) { onChange(alarm.copy(notAfter = it)) }
+                }
             }
             if (alarm.limitsConflict) Text(stringResource(R.string.limits_conflict), Modifier.padding(bottom = 12.dp), Look.Bad)
             LabelRow(alarm, onChange)
-            SoundRows(alarm, onChange, onMessage)
+            SoundRow(alarm, open == "sound", { fold("sound") }, onChange, onMessage)
             val vibrate = stringResource(R.string.vibrate)
             FormRow(vibrate) { SunSwitch(alarm.vibrate, { onChange(alarm.copy(vibrate = it)) }, vibrate, colors) }
-            FormRow(stringResource(R.string.snooze)) { }
-            Row(Modifier.padding(bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Alarm.SNOOZE_CHOICES.forEach { minutes ->
-                    Pill(
-                        stringResource(R.string.minutes_short, minutes), alarm.snoozeMinutes == minutes,
-                        { onChange(alarm.copy(snoozeMinutes = minutes)) }, Modifier.weight(1f),
-                    )
+            FoldRow(
+                stringResource(R.string.snooze), stringResource(R.string.minutes_short, alarm.snoozeMinutes), open == "snooze", { fold("snooze") },
+                Modifier.testTag("snooze_row"),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Alarm.SNOOZE_CHOICES.forEach { minutes ->
+                        Pill(
+                            stringResource(R.string.minutes_short, minutes), alarm.snoozeMinutes == minutes,
+                            { onChange(alarm.copy(snoozeMinutes = minutes)) }, Modifier.weight(1f),
+                        )
+                    }
                 }
             }
+            Text(stringResource(R.string.ring_limit), Modifier.padding(bottom = 14.dp), Look.SoftInk, style = MaterialTheme.typography.bodySmall)
             SwitchRow(
                 stringResource(R.string.wake_check), stringResource(R.string.wake_check_why), alarm.wakeCheck,
                 { onChange(alarm.copy(wakeCheck = it)) }, colors,
             )
-            if (alarm.id != 0 && !alarm.isOnce) {
-                val skipped = alarm.skippedDay(now.atZone(zone).toLocalDate())
-                SwitchRow(
-                    stringResource(R.string.skip_ring, shortDate(context, skipped ?: ring.date)),
-                    stringResource(R.string.skip_ring_why), skipped != null,
-                    { onChange(alarm.copy(skipDate = if (it) ring.date else null)) }, colors,
-                )
-            }
             if (onDelete != null) {
                 Rule()
                 SideButton(stringResource(R.string.delete), onDelete, Modifier.fillMaxWidth().padding(top = 16.dp))
@@ -216,19 +235,54 @@ fun EditScreen(
     }
 }
 
+/** The sun was moved but not saved, and the large time already looks as if it were. */
+@Composable
+private fun SaveQuestion(canSave: Boolean, onSave: () -> Unit, onDrop: () -> Unit, onStay: () -> Unit) = AlertDialog(
+    onDismissRequest = onStay,
+    title = { Text(stringResource(R.string.save_question)) },
+    confirmButton = { if (canSave) TextButton({ onStay(); onSave() }) { Text(stringResource(R.string.save)) } },
+    dismissButton = { TextButton({ onStay(); onDrop() }) { Text(stringResource(R.string.do_not_save)) } },
+)
+
+private fun limitsText(context: Context, alarm: Alarm): String {
+    val from = alarm.notBefore?.let { formatTime(context, it) }
+    val until = alarm.notAfter?.let { formatTime(context, it) }
+    return when {
+        from != null && until != null -> context.getString(R.string.limits_between, from, until)
+        from != null -> context.getString(R.string.limited_not_before, from)
+        until != null -> context.getString(R.string.limited_not_after, until)
+        else -> context.getString(R.string.limits_none)
+    }
+}
+
 /** The same choice as sliding the sun, for exact taps. */
 @Composable
-private fun OffsetButtons(alarm: Alarm, onOffset: (Int) -> Unit) = Row(
-    Modifier.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-) {
-    val earlier = stringResource(R.string.earlier)
-    val later = stringResource(R.string.later)
-    SideButton("− 5", { onOffset(alarm.offsetMinutes - 5) }, Modifier.semantics { contentDescription = earlier }, alarm.offsetMinutes > -120)
-    Text(
-        offsetText(LocalContext.current, alarm.offsetMinutes), Modifier.weight(1f), textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.titleSmall,
-    )
-    SideButton("+ 5", { onOffset(alarm.offsetMinutes + 5) }, Modifier.semantics { contentDescription = later }, alarm.offsetMinutes < 120)
+private fun OffsetButtons(alarm: Alarm, onOffset: (Int) -> Unit) {
+    val earlierSpoken = stringResource(R.string.earlier)
+    val laterSpoken = stringResource(R.string.later)
+    val earlier: @Composable (Modifier) -> Unit = {
+        SideButton(stringResource(R.string.earlier_word), { onOffset(alarm.offsetMinutes - 5) }, it.semantics { contentDescription = earlierSpoken }, alarm.offsetMinutes > -120)
+    }
+    val later: @Composable (Modifier) -> Unit = {
+        SideButton(stringResource(R.string.later_word), { onOffset(alarm.offsetMinutes + 5) }, it.semantics { contentDescription = laterSpoken }, alarm.offsetMinutes < 120)
+    }
+    val offset: @Composable (Modifier) -> Unit = {
+        Text(offsetText(LocalContext.current, alarm.offsetMinutes), it, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleSmall)
+    }
+    // Large text gets the full width, one part below the other.
+    if (LocalDensity.current.fontScale > 1.3f) {
+        Column(Modifier.padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            offset(Modifier.fillMaxWidth())
+            earlier(Modifier.fillMaxWidth())
+            later(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            earlier(Modifier)
+            offset(Modifier.weight(1f))
+            later(Modifier)
+        }
+    }
 }
 
 @Composable
@@ -303,7 +357,7 @@ private fun LimitRow(label: Int, value: LocalTime?, start: LocalTime, colors: Su
 }
 
 @Composable
-private fun SoundRows(alarm: Alarm, onChange: (Alarm) -> Unit, onMessage: (Int) -> Unit) {
+private fun SoundRow(alarm: Alarm, open: Boolean, onOpen: () -> Unit, onChange: (Alarm) -> Unit, onMessage: (Int) -> Unit) {
     val context = LocalContext.current
     val picker = rememberLauncherForActivityResult(StartActivityForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
@@ -323,28 +377,20 @@ private fun SoundRows(alarm: Alarm, onChange: (Alarm) -> Unit, onMessage: (Int) 
         runCatching { picker.launch(intent) }.onFailure { onMessage(R.string.no_screen) }
         Unit
     }
-    FormRow(
-        stringResource(R.string.sound),
-        Modifier.clickable(onClickLabel = stringResource(R.string.choose_sound), role = Role.Button, onClick = pick),
-    ) {
-        Text(
-            if (alarm.soundUri == null) stringResource(R.string.bundled_sound) else title ?: stringResource(R.string.phone_sound),
-            textAlign = TextAlign.End,
+    val name = if (alarm.soundUri == null) stringResource(R.string.bundled_sound) else title ?: stringResource(R.string.phone_sound)
+    val short = if (alarm.fadeSeconds == 0) stringResource(R.string.fade_off_short) else stringResource(R.string.fade_short, alarm.fadeSeconds)
+    FoldRow(stringResource(R.string.sound), "$name, $short", open, onOpen, Modifier.testTag("sound")) {
+        SideButton(stringResource(R.string.choose_sound), pick, Modifier.fillMaxWidth())
+        if (alarm.soundUri != null) {
+            SideButton(stringResource(R.string.use_bundled), { onChange(alarm.copy(soundUri = null)) }, Modifier.fillMaxWidth().padding(top = 8.dp))
+        }
+        val fade = if (alarm.fadeSeconds == 0) stringResource(R.string.fade_off) else stringResource(R.string.fade_in, alarm.fadeSeconds)
+        Text(fade, Modifier.padding(top = 14.dp), style = MaterialTheme.typography.titleSmall)
+        Slider(
+            alarm.fadeSeconds.toFloat(), { onChange(alarm.copy(fadeSeconds = (it / 10).roundToInt() * 10)) },
+            Modifier.heightIn(min = 48.dp).semantics { contentDescription = fade }, valueRange = 0f..Alarm.MAX_FADE.toFloat(), steps = 11,
         )
     }
-    if (alarm.soundUri != null) {
-        SideButton(
-            stringResource(R.string.use_bundled), { onChange(alarm.copy(soundUri = null)) },
-            Modifier.fillMaxWidth().padding(bottom = 12.dp),
-        )
-    }
-    val fade = if (alarm.fadeSeconds == 0) stringResource(R.string.fade_off) else stringResource(R.string.fade_in, alarm.fadeSeconds)
-    Rule()
-    Text(fade, Modifier.padding(top = 14.dp), style = MaterialTheme.typography.titleSmall)
-    Slider(
-        alarm.fadeSeconds.toFloat(), { onChange(alarm.copy(fadeSeconds = (it / 10).roundToInt() * 10)) },
-        Modifier.heightIn(min = 48.dp).semantics { contentDescription = fade }, valueRange = 0f..Alarm.MAX_FADE.toFloat(), steps = 11,
-    )
 }
 
 private fun pickedSound(data: Intent?): Uri? = runCatching {

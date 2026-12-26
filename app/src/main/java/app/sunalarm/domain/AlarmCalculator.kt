@@ -39,7 +39,10 @@ object AlarmCalculator {
     /** Moves a time that daylight saving skips forward to the next valid time. */
     internal fun LocalDate.at(time: LocalTime, zone: ZoneId): Instant = atTime(time).atZone(zone).toInstant()
 
-    /** The next [count] rings strictly after [after], in time order, leaving out a day that already rang. */
+    /**
+     * The next [count] rings strictly after [after], in time order, leaving out a day that already rang and every paused day.
+     * A one-time alarm rings during a pause too, because the person chose that day.
+     */
     fun upcoming(
         alarm: Alarm,
         after: Instant,
@@ -48,17 +51,17 @@ object AlarmCalculator {
         fallback: LocalTime,
         count: Int,
         handledDate: LocalDate? = null,
+        /** Without a default, so that no caller forgets it. */
+        pause: Pause?,
     ): List<Occurrence> {
         if (count <= 0) return emptyList()
         if (alarm.isOnce) {
-            return listOfNotNull(alarm.onceDate?.takeIf { it != handledDate })
+            return listOfNotNull(alarm.onceDate?.takeIf { alarm.ringsOn(it) && it != handledDate })
                 .map { occurrence(alarm, it, place, zone, fallback) }.filter { it.trigger > after }
         }
         if (alarm.days.isEmpty()) return emptyList()
         val today = after.atZone(zone).toLocalDate()
-        return (-1L..(7L * count + 7))
-            .asSequence()
-            .map(today::plusDays)
+        return openDays(today, 7 * count + 9, pause)
             .filter { alarm.ringsOn(it) && it != handledDate }
             .map { occurrence(alarm, it, place, zone, fallback) }
             .filter { it.trigger > after }

@@ -74,7 +74,7 @@ data class Alarm(
     val isOnce: Boolean get() = fixedTime != null && days.isEmpty()
 
     /** True when this alarm belongs to [date]. Does not look at [enabled]. */
-    fun ringsOn(date: LocalDate): Boolean = if (isOnce) date == onceDate else date.dayOfWeek in days && date != skipDate
+    fun ringsOn(date: LocalDate): Boolean = date != skipDate && if (isOnce) date == onceDate else date.dayOfWeek in days
 
     val limitsConflict: Boolean
         get() = fixedTime == null && notBefore != null && notAfter != null && notBefore.isAfter(notAfter)

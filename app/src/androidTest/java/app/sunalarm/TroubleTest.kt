@@ -5,12 +5,17 @@ import android.app.PendingIntent
 import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import app.sunalarm.domain.Snooze
+import app.sunalarm.domain.WakeCheck
 import app.sunalarm.alarm.AlarmPlayer
 import app.sunalarm.alarm.AlarmReceiver
 import app.sunalarm.alarm.AlarmScheduler
+import app.sunalarm.alarm.EarlyNotices
 import app.sunalarm.alarm.Notifications
 import app.sunalarm.alarm.RingService
 import app.sunalarm.alarm.RingingActivity
+import app.sunalarm.clock.TimerControl
+import app.sunalarm.clock.TimerService
 import app.sunalarm.data.ActiveRing
 import app.sunalarm.data.PlanStore
 import app.sunalarm.data.SettingsStore
@@ -225,24 +230,101 @@ class TroubleTest {
         }
     }
 
+    /**
+     * Uses a real ring with its service. Since Android 15 a sound that is played without one gets no audio focus,
+     * and then the player would rightly doubt that it can be heard.
+     */
     @Test
     fun turningTheVolumeToZeroWhileRingingVibrates() {
-        val doubtful = CountDownLatch(1)
-        lateinit var player: AlarmPlayer
-        val main = InstrumentationRegistry.getInstrumentation()
-        main.runOnMainSync {
-            player = AlarmPlayer(app, listOf(Notifications.bundledSound(app)), 0, doubtful::countDown).also { it.start() }
-        }
+        planDueNow(1, vibrate = false)
+        val before = vibrationRequests()
+        AlarmReceiver().onReceive(app, Intent(AlarmReceiver.ACTION_FIRE).putExtra(AlarmReceiver.EXTRA_ID, 1))
         try {
             waitUntil("the sound") { alarmSoundPlaying() }
-            assertFalse("Doubtful although it can be heard", doubtful.await(8, TimeUnit.SECONDS))
+            Thread.sleep(6_000)
+            assertEquals("Vibrates although it can be heard", emptySet<String>(), vibrationRequests() - before)
             silenceAlarmStream()
-            assertTrue(doubtful.await(5, TimeUnit.SECONDS))
+            waitUntil("a request to vibrate") { (vibrationRequests() - before).isNotEmpty() }
         } finally {
-            main.runOnMainSync { player.release() }
             shell("cmd notification set_dnd off")
         }
     }
+
+    /** Android 16 groups the notifications of an app by itself, and a grouped one no longer opens the full screen. */
+    @Test
+    fun theRingingScreenOpensWhileOtherNotificationsAreShown() {
+        shell("appops set --uid ${app.packageName} USE_FULL_SCREEN_INTENT allow")
+        val before: List<Pair<String, () -> Unit>> = listOf(
+            "nothing" to { },
+            "the evening warning" to { Notifications.showEvening(app, Instant.now(), "Test") },
+            "a missed alarm" to { Notifications.showMissed(app, 7, Instant.now(), R.string.missed_silent) },
+            "the question" to { Notifications.showQuestion(app, 8, Instant.now()) },
+            "two of them" to {
+                Notifications.showEvening(app, Instant.now(), "Test")
+                Notifications.showMissed(app, 7, Instant.now(), R.string.missed_silent)
+            },
+            "Already up?" to { EarlyNotices(app).show(RingPlan(9, listOf(PlannedRing(today, Instant.now().plusSeconds(1_800))), null, false, 5, 0)) },
+            "a running timer" to { TimerControl(app).start(600_000) },
+            "a ringing timer" to { TimerControl(app).start(500) },
+        )
+        val hidden = before.filterNot { (_, show) ->
+            show()
+            Thread.sleep(3_000)
+            shell("input keyevent KEYCODE_SLEEP")
+            Thread.sleep(3_000)
+            planDueNow(1)
+            AlarmReceiver().onReceive(app, Intent(AlarmReceiver.ACTION_FIRE).putExtra(AlarmReceiver.EXTRA_ID, 1))
+            val opened = runCatching { waitUntil("the ringing screen", 8) { ringingScreenOpen() } }.isSuccess
+            RingService.dismiss(app)
+            waitUntil("the end") { !RingService.isRinging && !ringingScreenOpen() }
+            TimerControl(app).stop()
+            waitUntil("the end of the timer") { TimerService.ringing.value == null }
+            Notifications.cancelAll(app)
+            shell("input keyevent KEYCODE_WAKEUP")
+            shell("wm dismiss-keyguard")
+            Thread.sleep(2_000)
+            opened
+        }.map { it.first }
+        assertEquals("The screen stayed away with", emptyList<String>(), hidden)
+    }
+
+    /** What the ringing notification pushed aside: a missed alarm and the open question of another alarm. */
+    @Test
+    fun missedAlarmsAndAnOpenQuestionComeBackAfterTheRing() {
+        val manager = app.getSystemService(android.app.NotificationManager::class.java)
+        fun shown(channel: String) = manager.activeNotifications.any { it.notification.channelId == channel }
+        val soon = Instant.now().plusSeconds(150)
+        val snooze = Snooze(soon, android.os.SystemClock.elapsedRealtime() + 150_000, -5)
+        planDueNow(1, 2)
+        PlanStore(app).save(
+            plans().map { if (it.alarmId == 2) it.copy(rings = emptyList(), snooze = snooze, check = WakeCheck.ASKING) else it },
+        )
+        saveSettings(Alarm(1, vibrate = false, fadeSeconds = 0), Alarm(2, wakeCheck = true))
+        Notifications.showMissed(app, 7, Instant.now(), R.string.missed_unanswered)
+        Notifications.showQuestion(app, 2, soon)
+        waitUntil("both notifications") { shown(Notifications.CHANNEL_MISSED) && shown(Notifications.CHANNEL_QUESTION) }
+
+        fun ringOnce() {
+            AlarmReceiver().onReceive(app, Intent(AlarmReceiver.ACTION_FIRE).putExtra(AlarmReceiver.EXTRA_ID, 1))
+            waitUntil("the alarm to ring") { RingService.isRinging }
+            waitUntil("room for the ringing notification") { !shown(Notifications.CHANNEL_MISSED) && !shown(Notifications.CHANNEL_QUESTION) }
+            RingService.dismiss(app)
+        }
+        ringOnce()
+        waitUntil("both to come back") { shown(Notifications.CHANNEL_MISSED) && shown(Notifications.CHANNEL_QUESTION) }
+
+        // A question that was answered in the meantime does not come back.
+        val today = java.time.LocalDate.now()
+        PlanStore(app).save(plans().map { if (it.alarmId == 1) it.copy(rings = listOf(PlannedRing(today, Instant.now())), handledDate = null, handledAt = null) else it })
+        AlarmReceiver().onReceive(app, Intent(AlarmReceiver.ACTION_FIRE).putExtra(AlarmReceiver.EXTRA_ID, 1))
+        waitUntil("the second ring") { RingService.isRinging }
+        AlarmScheduler(app).confirmAwake(2)
+        RingService.dismiss(app)
+        waitUntil("the missed alarm to come back") { shown(Notifications.CHANNEL_MISSED) }
+        Thread.sleep(1_000)
+        assertEquals(false, shown(Notifications.CHANNEL_QUESTION))
+    }
+
     private fun ringingScreenOpen() = shell("dumpsys activity activities").lineSequence()
         .any { it.contains("topResumedActivity") && it.contains("RingingActivity") }
 }

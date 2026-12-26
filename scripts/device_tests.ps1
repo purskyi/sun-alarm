@@ -68,7 +68,7 @@ function Bounds([string]$Label) {
 }
 function Slide-Dismiss {
     Start-Sleep 2 # Right after a restart the buttons need a moment to appear
-    $b = Bounds 'Dismiss'
+    $b = Bounds 'Turn off'
     if (-not $b) { return $false }
     $y = [int](($b[1] + $b[3]) / 2)
     $null = Sh "input swipe $($b[0] + 40) $y $($b[2] - 10) $y 600"
@@ -224,11 +224,18 @@ try {
         $back = Wait-For 25 { Is-Ringing }; $s = Wait-Sound; Dismiss
         ($back -and $s -eq 'playing'); "rang again: $back, sound: $s"
     }
-    Test 'Time zone changes' 'The alarm moves to the same local time in the new zone' {
-        $zone = Sh 'getprop persist.sys.timezone'; $at = Plant; $local = Sh "date -d @$at +%H:%M"
+    Test 'Time zone changes, alarm in 4 hours' 'The alarm moves to the same local time in the new zone' {
+        $zone = Sh 'getprop persist.sys.timezone'; $at = Plant 14400; $local = Sh "date -d @$at +%H:%M"
         $null = Sh 'cmd alarm set-timezone Asia/Tokyo'; $null = Wait-For 10 { (First-Ring) -ne $at }
         $moved = First-Ring; $now = Sh "date -d @$([long]$moved) +%H:%M"; $null = Sh "cmd alarm set-timezone $zone"
         ($moved -ne $at -and $now -eq $local); "$local before, $now in Tokyo"
+    }
+    Test 'Time zone changes minutes before the alarm' 'That ring still comes at its moment, later ones follow the new zone' {
+        $zone = Sh 'getprop persist.sys.timezone'; $at = Plant; $local = Sh "date -d @$at +%H:%M"
+        $null = Sh 'cmd alarm set-timezone Asia/Tokyo'; Start-Sleep 3; $kept = (First-Ring) -eq $at
+        $late = Ring-Soon $at; $s = Wait-Sound; Dismiss; Start-Sleep 2
+        $next = Sh "date -d @$([long](First-Ring)) +%H:%M"; $null = Sh "cmd alarm set-timezone $zone"
+        ($kept -and (Rang $late $s) -and $next -eq $local); "$(Say $late $s), next one at $next in Tokyo ($local before)"
     }
     Test 'Clock moved forward past the alarm by 5 min' 'Rings at once' {
         $at = Plant; Set-Clock ($at + 300); $on = Wait-For 15 { Is-Ringing }; $s = Wait-Sound; Dismiss
@@ -248,7 +255,7 @@ try {
         (Rang $late $s); Say $late $s
     }
     if ($Api -ge 34) {
-        Test 'Full-screen permission off' 'Rings and shows a notification with Snooze and Dismiss' {
+        Test 'Full-screen permission off' 'Rings and shows a notification with Snooze and Turn off' {
             $null = Sh "appops set --uid $App USE_FULL_SCREEN_INTENT deny"; $at = Plant; Lock-Screen
             $late = Ring-Soon $at; $s = Wait-Sound; Start-Sleep 2; $shown = [bool](Screen-Shown)
             $two = (Sh "dumpsys activity services $App") -match 'actions=2'; Dismiss

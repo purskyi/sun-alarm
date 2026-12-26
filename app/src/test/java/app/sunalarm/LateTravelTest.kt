@@ -31,7 +31,7 @@ class LateTravelTest {
 
     /** Does what AlarmScheduler does with a plan, without Android, on a phone that delivers every alarm [late]. */
     private class LatePhone(val alarm: Alarm, var place: Place?, var zone: ZoneId, val fallback: LocalTime, var now: Instant, val late: Duration) {
-        var plan = PlanRules.refresh(null, alarm, place, zone, fallback, false, now)
+        var plan = PlanRules.refresh(null, alarm, place, zone, fallback, false, now, pause = null)
         val rang = mutableListOf<Rang>()
         val missed = mutableListOf<PlannedRing>()
 
@@ -57,7 +57,7 @@ class LateTravelTest {
         fun reschedule() {
             val old = PlanRules.withoutMissed(plan, now, zone)
             missed += PlanRules.missed(plan, now)
-            plan = PlanRules.refresh(old, alarm, place, zone, fallback, false, now, plan.rings)
+            plan = PlanRules.refresh(old, alarm, place, zone, fallback, false, now, plan.rings, pause = null)
             if (old.handledDate != null && plan.handledDate == null) newMorning = true
             arm()
         }

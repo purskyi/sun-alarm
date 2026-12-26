@@ -9,13 +9,16 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.sunalarm.alarm.AlarmReceiver
 import app.sunalarm.alarm.AlarmScheduler
 import app.sunalarm.alarm.AlarmVolume
+import app.sunalarm.alarm.EarlyNotices
 import app.sunalarm.alarm.Notifications
 import app.sunalarm.alarm.RingService
 import app.sunalarm.data.ActiveRing
 import app.sunalarm.data.AppSettings
+import app.sunalarm.data.Loaded
 import app.sunalarm.data.PlanStore
 import app.sunalarm.data.SettingsStore
 import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.Pause
 import app.sunalarm.domain.PlannedRing
 import app.sunalarm.domain.RingPlan
 import app.sunalarm.domain.WakeCheck
@@ -31,8 +34,9 @@ import org.junit.runner.RunWith
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 
-/** "Are you awake?", the evening check, skipping one day and raising a low volume. */
+/** "Are you awake?", the evening check, skipping one day, a pause, "Already up?" and raising a low volume. */
 @RunWith(AndroidJUnit4::class)
 class FeaturesTest {
     @get:Rule
@@ -201,6 +205,58 @@ class FeaturesTest {
         assertTrue(scheduler.isArmed(1))
         val next = app.getSystemService(android.app.AlarmManager::class.java).nextAlarmClock
         assertEquals(before[1].trigger.toEpochMilli(), next.triggerTime)
+    }
+
+    // ---- Pause between two dates
+
+    @Test
+    fun aPauseMovesThePhonesNextAlarmAndEndsByItself() {
+        val today = LocalDate.now()
+        val pause = Pause.create(today, today.plusDays(20))!!
+        SettingsStore(app).save(AppSettings(true, berlin, alarms = listOf(Alarm(1)), pause = pause))
+        scheduler.rescheduleAll()
+        assertEquals(today.plusDays(21), plans().single().rings.first().date)
+        val next = app.getSystemService(android.app.AlarmManager::class.java).nextAlarmClock
+        assertEquals(plans().single().rings.first().trigger.toEpochMilli(), next.triggerTime)
+        assertTrue(scheduler.isArmed(1))
+    }
+
+    // ---- "Already up?"
+
+    private fun saveSoonWithNotice() {
+        val soon = LocalTime.now().plusMinutes(40).withSecond(0).withNano(0)
+        SettingsStore(app).save(AppSettings(true, null, soon, listOf(Alarm(1)), earlyNotice = true))
+        scheduler.rescheduleAll()
+        send(AlarmReceiver.ACTION_EARLY)
+    }
+
+    private fun answer(action: String, date: LocalDate) =
+        AlarmReceiver().onReceive(app, AlarmReceiver.dayIntent(app, action, 1, date))
+
+    @Test
+    fun theEarlyNoticeIsSilentAndSkipsOnlyItsRing() {
+        saveSoonWithNotice()
+        waitUntil("the notice") { shown(EarlyNotices.CHANNEL) != null }
+        assertEquals(NotificationManager.IMPORTANCE_LOW, notifications.getNotificationChannel(EarlyNotices.CHANNEL).importance)
+        assertTrue(shown(EarlyNotices.CHANNEL)!!.actions.single().isAuthenticationRequired)
+
+        val ring = plans().single().rings.first()
+        answer(AlarmReceiver.ACTION_SKIP, ring.date)
+        waitUntil("the saved skip") { SettingsStore(app).load().let { (it as Loaded.Value).value.alarms.single().skipDate == ring.date } }
+        waitUntil("the next day") { plans().single().rings.first().date == ring.date.plusDays(1) }
+        assertTrue(scheduler.isArmed(1))
+
+        answer(AlarmReceiver.ACTION_UNDO_SKIP, ring.date)
+        waitUntil("the ring is back") { plans().single().rings.first() == ring }
+    }
+
+    @Test
+    fun anOldNoticeCannotSkipAnotherDay() {
+        saveSoonWithNotice()
+        val before = plans().single().rings
+        answer(AlarmReceiver.ACTION_SKIP, before.first().date.minusDays(1))
+        Thread.sleep(1_000)
+        assertEquals(before, plans().single().rings)
     }
 
     // ---- Raise a low volume

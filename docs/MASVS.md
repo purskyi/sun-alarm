@@ -7,7 +7,7 @@ A self-check against the control groups of MASVS 2.1. It is not a certification 
 | **STORAGE-1** Sensitive data is stored securely | Done | Location and settings are in private, credential-protected storage. Android encrypts it until the first unlock |
 | **STORAGE-2** No leaks of sensitive data | Done | No logs, no backups, no device transfer, no clipboard, no location in notifications. The open plan file has no location. Android itself shows the next alarm time to other apps, see THREAT_MODEL.md |
 | **CRYPTO-1 / CRYPTO-2** Strong cryptography and key handling | Not needed | The app has no keys and no own cryptography. It relies on Android's file-based encryption |
-| **AUTH-1 / AUTH-2 / AUTH-3** Authentication | Not needed | No account and no server. The lock screen allows only Snooze and Dismiss, everything else needs an unlock, also the answer to "Are you awake?" |
+| **AUTH-1 / AUTH-2 / AUTH-3** Authentication | Not needed | No account and no server. The lock screen allows only Snooze and Turn off, everything else needs an unlock, also the answer to "Are you awake?" |
 | **NETWORK-1 / NETWORK-2** Network traffic | Done by design | No `INTERNET` permission, so the app cannot open a connection |
 | **PLATFORM-1** Secure use of IPC | Done | One exported component (the launcher). Explicit intents, immutable PendingIntents, checked extras |
 | **PLATFORM-2** Secure use of WebViews | Not needed | No WebView |

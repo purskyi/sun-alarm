@@ -53,7 +53,7 @@ class SolsticeTest {
             val lengths = generateSequence(LocalDate.of(year, 1, 1)) { it.plusDays(1) }.takeWhile { it.year == year }
                 .associateWith { (SolsticeCalculator.daylight(it, place) as Daylight.Lasts).length.seconds }
             val marked = lengths.keys.filter { SolsticeCalculator.on(it, place, zone) != null }
-            assertEquals("$year at ${place.latitude}", 2, marked.size)
+            assertEquals("$year at ${place.latitude}", 4, marked.size)
             val longest = marked.single { SolsticeCalculator.on(it, place, zone) == Solstice.LONGEST }
             val shortest = marked.single { SolsticeCalculator.on(it, place, zone) == Solstice.SHORTEST }
             // Neighbouring days differ by a few seconds only, and each length is rounded.
@@ -72,9 +72,33 @@ class SolsticeTest {
             today = today.plusDays(1)
         }
         assertEquals(
-            SolsticeDay(Solstice.LONGEST, LocalDate.of(2027, 6, 21)),
-            SolsticeCalculator.next(LocalDate.of(2026, 12, 22), berlin.first, berlin.second),
+            listOf(
+                SolsticeDay(Solstice.EQUAL_GETTING_LONGER, LocalDate.of(2027, 3, 20)), SolsticeDay(Solstice.LONGEST, LocalDate.of(2027, 6, 21)),
+                SolsticeDay(Solstice.EQUAL_GETTING_SHORTER, LocalDate.of(2027, 9, 23)), SolsticeDay(Solstice.SHORTEST, LocalDate.of(2027, 12, 22)),
+            ),
+            SolsticeCalculator.following(LocalDate.of(2026, 12, 22), berlin.first, berlin.second),
         )
+    }
+
+    /** Published moments at which the sun crosses the equator, in UTC. */
+    @Test
+    fun equalDaysMatchThePublishedMoments() {
+        val march = mapOf(2024 to "2024-03-20T03:06:00Z", 2025 to "2025-03-20T09:01:00Z", 2026 to "2026-03-20T14:46:00Z")
+        val september = mapOf(2024 to "2024-09-22T12:44:00Z", 2025 to "2025-09-22T18:19:00Z", 2026 to "2026-09-23T00:05:00Z")
+        march.forEach { (year, at) -> assertClose(Instant.parse(at), SolsticeCalculator.march(year)) }
+        september.forEach { (year, at) -> assertClose(Instant.parse(at), SolsticeCalculator.september(year)) }
+    }
+
+    @Test
+    fun onEqualDaysTheSunIsUpForAboutTwelveHours() {
+        for ((place, zone) in listOf(berlin, sydney, tromso)) for (day in SolsticeCalculator.following(LocalDate.of(2026, 1, 1), place, zone)) {
+            if (day.kind == Solstice.LONGEST || day.kind == Solstice.SHORTEST) continue
+            val minutes = (SolsticeCalculator.daylight(day.date, place) as Daylight.Lasts).length.toMinutes()
+            assertTrue("$day: $minutes", minutes in 715..745)
+            // The name says which way it goes: compare with two weeks later.
+            val later = (SolsticeCalculator.daylight(day.date.plusDays(14), place) as Daylight.Lasts).length.toMinutes()
+            assertEquals("$day", day.kind == Solstice.EQUAL_GETTING_LONGER, later > minutes)
+        }
     }
 
     @Test

@@ -63,6 +63,7 @@ fun ClockScreen(
     onStartStopwatch: () -> Unit,
     onAdd: (City) -> Unit,
     onRemove: (City) -> Unit,
+    onSpecialDays: () -> Unit = { },
 ) {
     val context = LocalContext.current
     val now by currentTime()
@@ -104,7 +105,7 @@ fun ClockScreen(
                 }
                 if (solstice != null) {
                     Rule()
-                    SolsticeRow(solstice, today, place)
+                    SolsticeRow(solstice, today, place, onSpecialDays)
                 }
             }
             cities.forEach { city -> CityRow(city, now, zone) { removing = city } }

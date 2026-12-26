@@ -9,7 +9,6 @@ import android.content.Intent
 import app.sunalarm.MainActivity
 import app.sunalarm.R
 import app.sunalarm.alarm.Notifications
-import app.sunalarm.alarm.RingService
 import app.sunalarm.domain.Countdown
 import app.sunalarm.domain.Moment
 import app.sunalarm.ui.formatDuration
@@ -26,9 +25,6 @@ object TimerNotifications {
     private const val ID_MISSED = 30_102
     private const val ID_BACKUP = 30_103
 
-    /** The timer has ended, but an alarm rings and comes first. */
-    const val ID_WAITING = 30_104
-
     fun createChannels(context: Context) {
         val ended = NotificationChannel(CHANNEL_ENDED, context.getString(R.string.channel_timer_ended), NotificationManager.IMPORTANCE_HIGH)
             .apply {
@@ -42,12 +38,11 @@ object TimerNotifications {
         manager(context).createNotificationChannels(listOf(ended, running))
     }
 
-    /** [quiet] is for the time while an alarm rings: no pop-up and no screen in front of the alarm. */
-    fun ringing(context: Context, endedAt: Instant, quiet: Boolean): Notification {
+    fun ringing(context: Context, endedAt: Instant): Notification {
         val screen = PendingIntent.getActivity(
             context, 30, TimerActivity.intent(context, endedAt), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val builder = Notification.Builder(context, if (quiet) CHANNEL_RUNNING else CHANNEL_ENDED)
+        return Notification.Builder(context, CHANNEL_ENDED)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.timer_ended))
             .setContentText(formatTime(context, endedAt, ZoneId.systemDefault()))
@@ -59,8 +54,9 @@ object TimerNotifications {
             .setDeleteIntent(service(context, TimerService.ACTION_RING))
             .addAction(action(context.getString(R.string.plus_minute), service(context, TimerService.ACTION_PLUS)))
             .addAction(action(context.getString(R.string.stop), service(context, TimerService.ACTION_STOP)))
-        if (!quiet) builder.setContentIntent(screen).setFullScreenIntent(screen, true)
-        return builder.build()
+            .setContentIntent(screen)
+            .setFullScreenIntent(screen, true)
+            .build()
     }
 
     fun showRunning(context: Context, countdown: Countdown, now: Moment) {
@@ -86,16 +82,15 @@ object TimerNotifications {
         notify(context, ID_RUNNING, builder.build())
     }
 
-    fun cancelRunning(context: Context) = manager(context).cancel(ID_RUNNING)
+    fun cancelRunning(context: Context) = Notifications.cancel(context, ID_RUNNING)
 
-    fun cancelBackup(context: Context) = manager(context).cancel(ID_BACKUP)
+    fun cancelBackup(context: Context) = Notifications.cancel(context, ID_BACKUP)
 
-    /** Without a pop-up while an alarm rings. */
     fun showMissed(context: Context, endedAt: Instant) {
         val time = formatTime(context, endedAt, ZoneId.systemDefault())
         notify(
             context, ID_MISSED,
-            Notification.Builder(context, if (RingService.isRinging) CHANNEL_RUNNING else CHANNEL_ENDED)
+            Notification.Builder(context, CHANNEL_ENDED)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle(context.getString(R.string.timer_ended))
                 .setContentText(context.getString(R.string.timer_missed, time))
@@ -132,10 +127,7 @@ object TimerNotifications {
         context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
     )
 
-    private fun notify(context: Context, id: Int, notification: Notification) {
-        // Without the notification permission this does nothing.
-        runCatching { manager(context).notify(id, notification) }
-    }
+    private fun notify(context: Context, id: Int, notification: Notification) = Notifications.notify(context, id, notification)
 
     private fun manager(context: Context) = context.getSystemService(NotificationManager::class.java)
 }

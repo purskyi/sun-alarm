@@ -9,8 +9,9 @@ Short and practical. Sun Alarm is an offline alarm clock without accounts or a s
 | Approximate location (rounded to 2 decimals, about 1 km) | Credential-protected `settings.json` | Shows roughly where the person lives |
 | Alarm settings, with any label typed for an alarm | Credential-protected `settings.json` | Shows daily habits. A label can say anything |
 | Second copy of both | Credential-protected `settings_copy.json` | Same content, used when the first file is damaged |
-| Next ring times and sound settings | Device-protected `ring_plan.json` | Needed to ring before the first unlock |
+| Next ring times, the first and last day of a pause, and sound settings | Device-protected `ring_plan.json` | Needed to ring before the first unlock. The pause can hint at a holiday |
 | The ring that is going on, and the volume to put back | Device-protected `active_ring.json` | Lets a ring continue after a restart |
+| The last day on which the animation of a special day played | Device-protected `special_day.xml`, `special_day_ringing.xml` | Plays it only once. A date that is nearly the same everywhere |
 | The running timer and the last time typed | Device-protected `timer.xml` | Needed to ring before the first unlock. Says nothing about the place |
 | Chosen cities, stopwatch and laps | Credential-protected `clock.xml` | The cities can hint at family, friends or work |
 | How late the last 7 alarms came, in seconds and without times, and the system version | Device-protected `phone_log.json` | Shows if the phone delays alarms. Ring times are left out, because they can hint at the location |
@@ -34,7 +35,7 @@ Out of scope: a rooted phone, a hacked Android system, and a person who knows th
 | Another app changes a PendingIntent | All are explicit and `FLAG_IMMUTABLE` | `RingFlowTest.notificationOffersOnlySnoozeAndDismiss`, `ProjectRulesTest` |
 | Bad data in an intent | Action and alarm id are checked against a fixed list and range. The ring time and day in an alarm intent are used only when both make sense together, and only for an alarm that is switched on. The time since boot in it can only extend the limit for a late ring from 30 minutes to 3 hours. The launcher activity reads no extras | `SecurityTest.malformedIntentsAreIgnored`, `launcherActivityIgnoresUnknownExtras` |
 | A harmful sound address from the ringtone picker | Only `content://` addresses with a limited length that can really be opened. A broken one falls back to the bundled sound | `RingFlowTest.missingSoundFilePlaysTheBundledSound`, `CodecsTest` |
-| Someone uses the lock screen to get into the app | The ringing screen offers only Snooze and Dismiss and opens nothing. The phone stays locked. The answer to "Are you awake?" needs an unlock | Device scenario "Locked with a PIN", `PrivacyTest.theAwakeAnswerNeedsAnUnlock` |
+| Someone uses the lock screen to get into the app | The ringing screen offers only Snooze and Turn off and opens nothing. The phone stays locked. The answer to "Are you awake?" needs an unlock | Device scenario "Locked with a PIN", `PrivacyTest.theAwakeAnswerNeedsAnUnlock` |
 | Location leaks over the network | No `INTERNET` permission. The build fails if a library adds it | `verifyReleaseManifest`, `SecurityTest.hasNoInternetAndOnlyTheNeededPermissions` |
 | Location leaks through a backup or a phone transfer | `allowBackup=false`, and both rule files exclude everything | Device scenario "Backup", `ProjectRulesTest` |
 | Location or alarm data leaks through logs | The app writes no logs. R8 also removes `android.util.Log` calls from release builds. A missing sound is found before Android's player would log its address | `SecurityTest.logsHoldNoLocationOrAlarmData`, `PrivacyTest.theAddressOfAMissingSoundIsNotLogged` |
@@ -58,6 +59,9 @@ Out of scope: a rooted phone, a hacked Android system, and a person who knows th
   In a calculation for one city, an app that noted the time every day for 30 days could narrow the latitude to 0.1 to 0.6 degrees
   and the longitude to thin strips 1.25 degrees apart, one for each possible offset. The privacy text in Settings says that the
   time is visible. An earliest or latest time that takes effect hides the sunrise on those days.
+- **The widget and the ringing screen show the sunrise.** Its time together with the date hints at an area. Anyone who sees the home
+  screen, and the home screen app itself, can read it from the widget. It is there only if the person adds it. The ringing screen
+  says "Sunrise in 30 min" only after the first unlock and within two hours of the sunrise. Neither shows the place.
 - **Known problems in build tools.** On 25 December 2026 none of the 100 libraries in the app had a known vulnerability. Seven
   libraries that the Android Gradle plugin uses while building did (Guava, Commons Lang, HttpClient, jose4j, two of Bouncy Castle, JDOM). They are
   not in the APK. A newer Android Gradle plugin is the way to replace them.

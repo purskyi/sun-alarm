@@ -114,7 +114,7 @@ class PlanRulesTest {
     }
 
     private fun refreshed(old: RingPlan?, at: Instant, place: Place?, zone: ZoneId, alarm: Alarm = Alarm(1)) =
-        PlanRules.refresh(old, alarm, place, zone, LocalTime.of(7, 0), false, at)
+        PlanRules.refresh(old, alarm, place, zone, LocalTime.of(7, 0), false, at, pause = null)
 
     private fun place(lon: Double) = Place.create(52.52, lon, null, Place.Source.DEVICE, Instant.EPOCH, 0)!!
 

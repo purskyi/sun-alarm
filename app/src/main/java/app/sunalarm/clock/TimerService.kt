@@ -1,5 +1,6 @@
 package app.sunalarm.clock
 
+import android.annotation.SuppressLint
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -17,41 +18,38 @@ import app.sunalarm.alarm.AlarmPlayer
 import app.sunalarm.alarm.Notifications
 import app.sunalarm.alarm.RingService
 import app.sunalarm.domain.Countdown
-import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import java.time.Instant
 
 /**
- * Rings when the timer ends. An alarm always comes first: while [RingService] rings, this service makes no sound, does
- * not vibrate and opens no screen. It goes on when the alarm has been turned off.
+ * Rings when the timer ends. An alarm always comes first: this service stops when [RingService] starts, with its sound,
+ * screen and notification. The end of the timer stays saved, and [TimerControl.refresh] rings again after the alarm.
  */
 class TimerService : Service() {
     private val main = Handler(Looper.getMainLooper())
-    private val scope = MainScope()
     private var player: AlarmPlayer? = null
     private var vibrating = false
     private var wakeLock: PowerManager.WakeLock? = null
     private var endedAt: Instant? = null
-    private var shownQuiet = false
+    private var lastStart = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
-        scope.launch { RingService.ring.collect { runCatching { followAlarm() } } }
+        running = this
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        lastStart = startId
         runCatching {
             when (intent?.action) {
                 ACTION_RING -> ring()
                 ACTION_STOP -> TimerControl(this).stop()
                 ACTION_PLUS -> TimerControl(this).plusMinute()
-                ACTION_CHECK -> if (endedAt == null || RingService.isRinging) closeScreen()
+                ACTION_CHECK -> if (endedAt == null) closeScreen()
             }
             // At once, so that nothing opens the screen again after Stop.
             if (intent?.action in ENDING && phase() != Countdown.Phase.ENDED) finish()
@@ -71,8 +69,9 @@ class TimerService : Service() {
         val end = countdown?.let { now.plus(it.leftMs(now)).wall } ?: now.wall
         // Android expects this after every start in the foreground, also when the timer was stopped in the meantime.
         val wasForeground = inForeground
+        if (ended && endedAt == null && !RingService.isRinging) runCatching { Notifications.makeRoomForTimer(this) }
         goForeground(endedAt ?: end)
-        if (countdown == null || !ended) {
+        if (countdown == null || !ended || RingService.isRinging) {
             TimerNotifications.cancelBackup(this)
             finish()
             return
@@ -81,7 +80,7 @@ class TimerService : Service() {
             // Android can mute a sound that began without the foreground, so it begins again.
             if (!wasForeground && inForeground) {
                 releaseSound()
-                followAlarm()
+                startSound()
             }
             return
         }
@@ -91,16 +90,13 @@ class TimerService : Service() {
         wakeLock = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sunalarm:timer")
             .apply { acquire(left + 60_000) }
         main.postDelayed({ runCatching { TimerControl(this).refresh() } }, left + 500)
-        followAlarm()
+        startSound()
     }
 
     private fun goForeground(end: Instant) {
-        val quiet = RingService.isRinging
-        shownQuiet = quiet
         try {
-            val notification = TimerNotifications.ringing(this, end, quiet)
-            // Two numbers, because Android opens the screen for a new notification and not for a changed one.
-            val id = if (quiet) TimerNotifications.ID_WAITING else TimerNotifications.ID_RINGING
+            val notification = TimerNotifications.ringing(this, end)
+            val id = TimerNotifications.ID_RINGING
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 startForeground(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
             } else {
@@ -111,22 +107,14 @@ class TimerService : Service() {
         } catch (_: Exception) {
             // The backup stays, and the system alarm of the next minute tries again.
             inForeground = false
-            if (!quiet) TimerNotifications.showBackup(this)
+            if (!RingService.isRinging) TimerNotifications.showBackup(this)
         }
     }
 
-    /** Called when the timer starts ringing, and whenever an alarm starts or stops. */
-    private fun followAlarm() {
-        val end = endedAt ?: return
-        if (RingService.isRinging != shownQuiet) goForeground(end)
-        if (RingService.isRinging) {
-            releaseSound()
-            closeScreen()
-        } else if (player == null) {
-            player = AlarmPlayer(this, listOf(sound(), Notifications.bundledSound(this)), FADE_MS, onAudioDoubtful = { }).also { it.start() }
-            vibrating = true
-            vibrateAgain()
-        }
+    private fun startSound() {
+        player = AlarmPlayer(this, listOf(sound(), Notifications.bundledSound(this)), FADE_MS, onAudioDoubtful = { }).also { it.start() }
+        vibrating = true
+        vibrateAgain()
     }
 
     private fun sound() = Notifications.rawSound(this, R.raw.timer)
@@ -147,11 +135,11 @@ class TimerService : Service() {
         player = null
         vibrating = false
         main.removeCallbacksAndMessages(VIBRATION_TOKEN)
-        // During an alarm the running vibration may already be the one of the alarm. A pattern ends by itself after 2 seconds.
+        // During an alarm the running vibration may be the one of the alarm.
         if (!RingService.isRinging) runCatching { getSystemService(VibratorManager::class.java).defaultVibrator.cancel() }
     }
 
-    private fun finish() {
+    private fun finish(alarmFollows: Boolean = false) {
         if (endedAt != null) releaseSound()
         endedAt = null
         mutableRinging.value = null
@@ -161,12 +149,13 @@ class TimerService : Service() {
         wakeLock = null
         closeScreen()
         stopForeground(STOP_FOREGROUND_REMOVE)
+        if (!alarmFollows) runCatching { Notifications.timerEnded(this) }
     }
 
     private fun closeScreen() = sendBroadcast(Intent(ACTION_ENDED).setPackage(packageName))
 
     override fun onDestroy() {
-        scope.cancel()
+        running = null
         runCatching { finish() }
         super.onDestroy()
     }
@@ -189,6 +178,9 @@ class TimerService : Service() {
         private val VIBRATION = longArrayOf(0, 300, 200, 300, 1_200)
         private val VIBRATION_TOKEN = Any()
 
+        @SuppressLint("StaticFieldLeak") // Cleared in onDestroy.
+        private var running: TimerService? = null
+
         private val mutableRinging = MutableStateFlow<Instant?>(null)
 
         /** The moment the timer ended, while it rings. */
@@ -207,6 +199,13 @@ class TimerService : Service() {
             } catch (_: Exception) {
                 if (!RingService.isRinging) TimerNotifications.showBackup(context)
             }
+        }
+
+        /** Called on the main thread before an alarm shows its notification. A start that is still on its way ends by itself. */
+        fun giveWay() {
+            val service = running ?: return
+            service.finish(alarmFollows = true)
+            service.stopSelf(service.lastStart)
         }
 
         /** Does nothing when it is not ringing. */

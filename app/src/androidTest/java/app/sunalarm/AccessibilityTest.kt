@@ -120,7 +120,7 @@ class AccessibilityTest {
         checkControls("Settings")
         scrollThrough("Settings")
         press(text(R.string.check))
-        waitUntil("the health check") { nodes().any { spoken(it).startsWith(text(R.string.fix)) } }
+        waitFor(text(R.string.test_alarm))
         checkControls("Health check")
         scrollThrough("Health check")
     }
@@ -183,7 +183,7 @@ class AccessibilityTest {
             Thread.sleep(1_500)
             onDismiss()
         }
-        assertTrue("The Tab key never reaches Dismiss", reached)
+        assertTrue("The Tab key never reaches Turn off", reached)
         shell("input keyevent KEYCODE_ENTER")
         waitUntil("silence") { !RingService.isRinging }
         assertEquals("Snoozed instead", null, plans().single().snooze)

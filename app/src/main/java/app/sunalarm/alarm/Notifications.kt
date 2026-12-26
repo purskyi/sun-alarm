@@ -27,6 +27,12 @@ object Notifications {
     private const val ID_MISSED_BASE = 100
     private const val ID_QUESTION_BASE = 20_000
 
+    /** What still matters after an alarm has rung. The others are either old by then or shown anew. */
+    private val KEPT = setOf(CHANNEL_MISSED, CHANNEL_QUESTION, EarlyNotices.CHANNEL)
+    private val waiting = LinkedHashMap<Int, Notification>()
+    private val asideForTimer = LinkedHashMap<Int, Notification>()
+    private var alarmRings = false
+
     fun bundledSound(context: Context): Uri = rawSound(context, R.raw.sunrise)
 
     fun rawSound(context: Context, id: Int): Uri = Uri.Builder().scheme("android.resource")
@@ -61,7 +67,7 @@ object Notifications {
         val evening = NotificationChannel(
             CHANNEL_EVENING, context.getString(R.string.evening_check), NotificationManager.IMPORTANCE_DEFAULT,
         )
-        manager(context).createNotificationChannels(listOf(ringing, backup, missed, question, evening))
+        manager(context).createNotificationChannels(listOf(ringing, backup, missed, question, evening, EarlyNotices.channel(context)))
     }
 
     fun ringing(context: Context, startedAt: Instant, snoozeMinutes: Int, fadeSeconds: Int, title: String): Notification {
@@ -107,6 +113,56 @@ object Notifications {
     }
 
     fun cancelBackup(context: Context) = manager(context).cancel(ID_BACKUP)
+
+    /**
+     * Android 16 groups the notifications of an app by itself, and a grouped one does not open the full screen.
+     * So everything older goes before an alarm rings, and nothing new appears beside it until [ringingEnded].
+     */
+    fun makeRoomForRinging(context: Context) = synchronized(waiting) {
+        alarmRings = true
+        // An alarm that takes over from the timer. They are never shown in between, not even for a moment.
+        waiting.putAll(asideForTimer)
+        asideForTimer.clear()
+        manager(context).activeNotifications.filter { it.id != ID_RINGING && it.id != ID_BACKUP }.forEach {
+            if (it.notification.channelId in KEPT) waiting[it.id] = it.notification
+            manager(context).cancel(it.id)
+        }
+    }
+
+    /** Shows what had to wait. Returns false when no alarm was ringing. */
+    fun ringingEnded(context: Context): Boolean = synchronized(waiting) {
+        val ended = alarmRings
+        alarmRings = false
+        waiting.forEach { (id, notification) -> notify(context, id, notification) }
+        waiting.clear()
+        ended
+    }
+
+    /** The same for the screen of a timer that ends. Only what is there already goes, and new notices are shown at once. */
+    fun makeRoomForTimer(context: Context) = synchronized(waiting) {
+        manager(context).activeNotifications.filter { it.notification.channelId in KEPT || it.id == ID_EVENING }.forEach {
+            if (it.notification.channelId in KEPT) asideForTimer[it.id] = it.notification
+            manager(context).cancel(it.id)
+        }
+    }
+
+    /** Not called when an alarm takes over. Then they wait for its end. */
+    fun timerEnded(context: Context) = synchronized(waiting) {
+        val aside = asideForTimer.toMap()
+        asideForTimer.clear()
+        aside.forEach { (id, notification) -> notify(context, id, notification) }
+    }
+
+    fun cancel(context: Context, id: Int) = synchronized(waiting) {
+        waiting.remove(id)
+        asideForTimer.remove(id)
+        manager(context).cancel(id)
+    }
+
+    /** True also for one that waits for the end of an alarm. */
+    fun isShown(context: Context, id: Int): Boolean = synchronized(waiting) {
+        id in waiting || id in asideForTimer || runCatching { manager(context).activeNotifications.any { it.id == id } }.getOrDefault(false)
+    }
 
     /** [reason] is a text with the time in it: did it ring in vain, was it cut off, or did it not ring at all? */
     fun showMissed(context: Context, alarmId: Int, at: Instant, reason: Int) {
@@ -162,7 +218,7 @@ object Notifications {
         notify(context, ID_QUESTION_BASE + alarmId, notification)
     }
 
-    fun cancelQuestion(context: Context, alarmId: Int) = manager(context).cancel(ID_QUESTION_BASE + alarmId)
+    fun cancelQuestion(context: Context, alarmId: Int) = cancel(context, ID_QUESTION_BASE + alarmId)
 
     fun showEvening(context: Context, nextRing: Instant, problems: String) {
         val time = formatTime(context, nextRing, ZoneId.systemDefault())
@@ -177,7 +233,11 @@ object Notifications {
         notify(context, ID_EVENING, notification)
     }
 
-    fun cancelAll(context: Context) = manager(context).cancelAll()
+    fun cancelAll(context: Context) = synchronized(waiting) {
+        waiting.clear()
+        asideForTimer.clear()
+        manager(context).cancelAll()
+    }
 
     private fun action(context: Context, label: String, action: String) =
         Notification.Action.Builder(null, label, command(context, action)).build()
@@ -186,13 +246,16 @@ object Notifications {
         context, 0, RingService.intent(context, action), PendingIntent.FLAG_IMMUTABLE,
     )
 
-    private fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(
+    internal fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(
         context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
     )
 
-    private fun notify(context: Context, id: Int, notification: Notification) {
+    internal fun notify(context: Context, id: Int, notification: Notification) = synchronized(waiting) {
+        // A newer one takes the place of the one that was put aside.
+        asideForTimer.remove(id)
         // Without the notification permission this does nothing. It never throws into the alarm path.
-        runCatching { manager(context).notify(id, notification) }
+        if (alarmRings && id != ID_BACKUP) waiting[id] = notification else runCatching { manager(context).notify(id, notification) }
+        Unit
     }
 
     private fun manager(context: Context) = context.getSystemService(NotificationManager::class.java)

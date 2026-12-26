@@ -89,6 +89,8 @@ class PhoneMakersTest {
         PlanStore(app).save(listOf(planAt(1, Instant.now().minusSeconds(2_400))))
         fireLate(1, Duration.ofMinutes(40))
         waitUntil("the alarm to ring") { RingService.isRinging && alarmSoundPlaying() }
+        assertFalse("Beside the ringing alarm", texts().any { "40 min late" in it })
+        RingService.dismiss(app)
         waitUntil("the text about the delay") { texts().any { "40 min late" in it } }
         assertEquals(listOf(40L), PhoneLogStore(app).load().delays.map { it / 60 })
         assertFalse(HealthCheck(app).run(checkNotNull(settingsNow())).single { it.title == R.string.health_last }.ok)
@@ -159,8 +161,7 @@ class PhoneMakersTest {
         PlanStore(app).save(listOf(planAt(1, Instant.now().plusSeconds(3_600))))
         scenario = ActivityScenario.launch(MainActivity::class.java)
         waitFor(text(R.string.lost_banner))
-        compose.onNodeWithText(text(R.string.lost_banner)).performScrollTo()
-        compose.onAllNodesWithText(text(R.string.check)).onLast().performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.check)).performClick()
         waitFor(text(R.string.phone_steps_intro))
         scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         waitFor(text(R.string.add_alarm))
@@ -202,10 +203,13 @@ class PhoneMakersTest {
         var finished = 0
         show { SetupScreen(berlin, false, { }, { _, _, _, _ -> true }, { finished++ }, PhoneMaker.XIAOMI) }
         compose.onNodeWithText(text(R.string.next)).performScrollTo().performClick()
-        compose.onNodeWithText(text(R.string.finish_setup)).assertDoesNotExist()
-        compose.onNodeWithText(text(R.string.next)).performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.keep_it)).assertDoesNotExist()
+        // "Not now" stands there as long as a permission is missing.
+        compose.onNode(hasText(text(R.string.next)) or hasText(text(R.string.not_now))).performScrollTo().performClick()
         compose.onNodeWithText(text(R.string.open_autostart)).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText(text(R.string.finish_setup)).performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.next)).performScrollTo().performClick()
+        compose.onNodeWithTag("first_alarm").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.keep_it)).performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, finished) }
     }
 

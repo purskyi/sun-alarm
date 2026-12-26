@@ -32,7 +32,15 @@ class AlarmReceiver : BroadcastReceiver() {
             ACTION_ASK -> validAlarmId(intent)?.let(scheduler::askIfAwake)
             ACTION_AWAKE -> validAlarmId(intent)?.let(scheduler::confirmAwake)
             ACTION_EVENING -> EveningCheck(context).run()
+            ACTION_EARLY -> validAlarmId(intent)?.let(scheduler::showEarlyNotice)
+            ACTION_SKIP -> withDay(intent, EarlyNotices(context)::skip)
+            ACTION_UNDO_SKIP -> withDay(intent, EarlyNotices(context)::undo)
         }
+    }
+
+    private fun withDay(intent: Intent, action: (Int, LocalDate) -> Unit) {
+        val id = validAlarmId(intent) ?: return
+        action(id, day(intent) ?: return)
     }
 
     companion object {
@@ -46,6 +54,11 @@ class AlarmReceiver : BroadcastReceiver() {
         const val ACTION_ASK = "app.sunalarm.action.ASK"
         const val ACTION_AWAKE = "app.sunalarm.action.AWAKE"
         const val ACTION_EVENING = "app.sunalarm.action.EVENING"
+
+        /** One hour before a ring, if the person wants the "Already up?" notice. */
+        const val ACTION_EARLY = "app.sunalarm.action.EARLY"
+        const val ACTION_SKIP = "app.sunalarm.action.SKIP"
+        const val ACTION_UNDO_SKIP = "app.sunalarm.action.UNDO_SKIP"
         const val EXTRA_ID = "alarm_id"
         private const val EXTRA_AT = "ring_at"
         private const val EXTRA_DAY = "ring_day"
@@ -77,6 +90,13 @@ class AlarmReceiver : BroadcastReceiver() {
                 intent.getLongExtra(EXTRA_PROMISED_ELAPSED, 0), intent.getIntExtra(EXTRA_PROMISED_BOOT, -1),
             )
         }.getOrNull()
+
+        /** An answer that belongs to the ring of one day. */
+        fun dayIntent(context: Context, action: String, id: Int, date: LocalDate): Intent =
+            Intent(context, AlarmReceiver::class.java).setAction(action).putExtra(EXTRA_ID, id).putExtra(EXTRA_DAY, date.toEpochDay())
+
+        private fun day(intent: Intent): LocalDate? =
+            runCatching { LocalDate.ofEpochDay(intent.getLongExtra(EXTRA_DAY, Long.MIN_VALUE)) }.getOrNull()
 
         /** The ring that a system alarm was set for. Null when it is missing or makes no sense. */
         fun plannedRing(intent: Intent): PlannedRing? = runCatching {

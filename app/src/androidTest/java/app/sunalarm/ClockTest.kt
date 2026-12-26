@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.sunalarm.alarm.AlarmReceiver
+import app.sunalarm.alarm.Notifications
 import app.sunalarm.alarm.RingService
 import app.sunalarm.alarm.RingingScreen
 import app.sunalarm.clock.ClockStore
@@ -36,12 +37,16 @@ import app.sunalarm.clock.momentNow
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.Countdown
 import app.sunalarm.domain.Solstice
+import app.sunalarm.domain.SolsticeCalculator
 import app.sunalarm.domain.Stopwatch
 import app.sunalarm.location.Cities
 import app.sunalarm.ui.ClockScreen
 import app.sunalarm.ui.StopwatchScreen
 import app.sunalarm.ui.SunAlarmTheme
 import app.sunalarm.ui.TimerScreen
+import app.sunalarm.ui.SpecialDayOverlay
+import app.sunalarm.ui.SpecialDayStore
+import app.sunalarm.ui.SpecialDaysScreen
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -51,6 +56,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
+import java.time.LocalDate
+import java.time.ZoneId
 
 /** The timer beside a ringing alarm, and the clock, timer and stopwatch screens. */
 @RunWith(AndroidJUnit4::class)
@@ -86,7 +93,7 @@ class ClockTest {
     }
 
     private fun timerNotification() = notifications.activeNotifications
-        .firstOrNull { it.id == TimerNotifications.ID_RINGING || it.id == TimerNotifications.ID_WAITING }?.notification
+        .firstOrNull { it.id == TimerNotifications.ID_RINGING }?.notification
 
     @Test
     fun theTimerRingsAtItsEndAndStops() {
@@ -108,13 +115,15 @@ class ClockTest {
         assertTrue(TimerStore(app).load()!!.leftMs(momentNow(app)) in 50_000..60_000)
     }
 
-    /** The alarm comes first: the timer waits without sound or screen, and goes on afterwards. */
+    private fun shownIds() = notifications.activeNotifications.map { it.id }.toSet()
+
+    /** The alarm comes first: the timer waits without sound, screen or notification, and goes on afterwards. */
     @Test
     fun anAlarmSilencesTheTimerAndNotTheOtherWayRound() {
         timer.start(1_000)
         waitForTimer()
         fireAlarm()
-        waitUntil("the quiet notification") { timerNotification()?.let { it.fullScreenIntent == null } == true }
+        waitUntil("the timer to give way") { TimerService.ringing.value == null && shownIds() == setOf(Notifications.ID_RINGING) }
         waitUntil("the sound of the alarm") { alarmSoundPlaying() }
         assertTrue(RingService.isRinging)
         RingService.dismiss(app)
@@ -122,16 +131,77 @@ class ClockTest {
         waitUntil("the timer to go on") { TimerService.ringing.value != null && timerNotification()?.fullScreenIntent != null && alarmSoundPlaying() }
     }
 
+    /** A grouped notification does not open the screen of the timer, so an older notice goes and comes back. */
     @Test
-    fun aTimerThatEndsDuringAnAlarmStaysQuiet() {
-        fireAlarm()
+    fun aMissedAlarmMakesRoomForTheTimerAndComesBack() {
+        fun missedShown() = notifications.activeNotifications.any { it.notification.channelId == Notifications.CHANNEL_MISSED }
+        Notifications.showMissed(app, 7, java.time.Instant.now(), R.string.missed_unanswered)
+        waitUntil("the missed alarm") { missedShown() }
         timer.start(1_000)
         waitForTimer()
-        assertNull(timerNotification()?.fullScreenIntent)
+        waitUntil("only the timer") { shownIds() == setOf(TimerNotifications.ID_RINGING) }
+        // An alarm takes over. The notice stays away until both are over.
+        fireAlarm()
+        waitUntil("only the alarm") { shownIds() == setOf(Notifications.ID_RINGING) }
+        RingService.dismiss(app)
+        waitForTimer()
+        app.startService(TimerService.intent(app, TimerService.ACTION_STOP))
+        waitUntil("the missed alarm to come back") { TimerService.ringing.value == null && missedShown() }
+    }
+
+    /** Its notification goes when the alarm rings, but the timer itself runs on and is heard after the alarm. */
+    @Test
+    fun aTimerThatEndsDuringAnAlarmRingsAfterIt() {
+        timer.start(6_000)
+        waitUntil("the running timer") { TimerNotifications.ID_RUNNING in shownIds() }
+        fireAlarm()
+        waitUntil("only the alarm") { shownIds() == setOf(Notifications.ID_RINGING) }
+        Thread.sleep(8_000)
+        assertNull(TimerService.ringing.value)
+        assertEquals(setOf(Notifications.ID_RINGING), shownIds())
+        assertTrue(alarmSoundPlaying())
+        RingService.dismiss(app)
+        waitForTimer()
+        waitUntil("the sound of the timer") { alarmSoundPlaying() }
+    }
+
+    @Test
+    fun aRunningTimerShowsAgainAfterTheAlarm() {
+        timer.start(60_000)
+        fireAlarm()
+        waitUntil("only the alarm") { shownIds() == setOf(Notifications.ID_RINGING) }
+        // Changes in the meantime stay away from the alarm too.
+        timer.plusMinute()
+        Thread.sleep(1_000)
+        assertEquals(setOf(Notifications.ID_RINGING), shownIds())
+        RingService.dismiss(app)
+        waitUntil("the running timer") { TimerNotifications.ID_RUNNING in shownIds() }
+        assertTrue(TimerStore(app).load()!!.leftMs(momentNow(app)) in 60_000..120_000)
+    }
+
+    @Test
+    fun aTimerStoppedDuringAnAlarmStaysStopped() {
+        fireAlarm()
+        timer.start(1_000)
+        Thread.sleep(2_000)
         timer.stop()
-        waitUntil("the timer to end") { TimerService.ringing.value == null }
         assertTrue("Stopping the timer stopped the alarm", RingService.isRinging)
-        waitUntil("the sound of the alarm") { alarmSoundPlaying() }
+        RingService.dismiss(app)
+        waitUntil("the alarm to end") { !RingService.isRinging }
+        Thread.sleep(1_500)
+        assertNull(TimerService.ringing.value)
+        assertFalse(TimerNotifications.ID_RUNNING in shownIds())
+    }
+
+    /** The stopwatch has no notification. It only remembers when it began. */
+    @Test
+    fun theStopwatchRunsOnWhileAnAlarmRings() {
+        ClockStore(app).saveStopwatch(Stopwatch().start(momentNow(app)))
+        fireAlarm()
+        assertEquals(setOf(Notifications.ID_RINGING), shownIds())
+        RingService.dismiss(app)
+        waitUntil("the alarm to end") { !RingService.isRinging }
+        assertTrue(ClockStore(app).loadStopwatch().elapsedMs(momentNow(app)) > 0)
     }
 
     @Test
@@ -183,6 +253,39 @@ class ClockTest {
         compose.onNodeWithTag("next_time").assertIsDisplayed()
     }
 
+    /** Both buttons are there and work from the first moment of the animation, on every special day. */
+    @Test
+    fun theSpecialDayNeverCoversSnoozeAndDismiss() {
+        open()
+        for (kind in Solstice.entries) {
+            var snoozed = 0
+            show { RingingScreen(java.time.Instant.now(), 10, 60, { }, { snoozed++ }, { }, solstice = kind, playDay = true) }
+            compose.onNodeWithTag("dismiss").assertIsDisplayed()
+            compose.onNodeWithTag("snooze").assertIsDisplayed().performClick()
+            compose.runOnIdle { assertEquals("$kind", 1, snoozed) }
+        }
+    }
+
+    @Test
+    fun theSpecialDayGoesAwayWithATap() {
+        open()
+        for (day in SolsticeCalculator.following(LocalDate.now(), berlin, ZoneId.systemDefault())) {
+            var ended = false
+            show { SpecialDayOverlay(day, berlin) { ended = true } }
+            compose.onNodeWithTag("special_day").performClick()
+            compose.waitUntil(1_000) { ended }
+        }
+    }
+
+    @Test
+    fun aSpecialDayPlaysByItselfOnlyOnce() {
+        val today = LocalDate.now()
+        val store = SpecialDayStore(app, SpecialDayStore.APP)
+        assertTrue(store.firstTime(today))
+        assertFalse(store.firstTime(today))
+        assertTrue(store.firstTime(today.plusDays(1)))
+    }
+
     @Test
     fun theNewScreensFitEveryDisplay() {
         open()
@@ -208,6 +311,10 @@ class ClockTest {
             }),
             "timer_ended" to (@Composable { TimerEndedScreen(System.currentTimeMillis() - 12_000, { }, { }) } to {
                 compose.onNodeWithTag("timer_stop").performScrollTo().assertIsDisplayed()
+            }),
+            "special_days" to (@Composable { SpecialDaysScreen(berlin) { } } to {
+                compose.onNodeWithTag("special_day_date").assertIsDisplayed()
+                compose.onAllNodes(hasTestTag("solstice"))[3].performScrollTo().assertIsDisplayed()
             }),
             "longest_day" to (@Composable {
                 RingingScreen(java.time.Instant.now(), 10, 60, { }, { }, { }, solstice = Solstice.LONGEST)

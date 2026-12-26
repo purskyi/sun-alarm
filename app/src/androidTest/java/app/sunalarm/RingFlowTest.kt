@@ -88,7 +88,7 @@ class RingFlowTest {
         fire(1)
         waitUntil("the notification") { notifications.activeNotifications.any { it.id == Notifications.ID_RINGING } }
         val shown = notifications.activeNotifications.first { it.id == Notifications.ID_RINGING }.notification
-        assertEquals(listOf("Snooze 5 min", "Dismiss"), shown.actions.map { it.title.toString() })
+        assertEquals(listOf("Snooze 5 min", "Turn off"), shown.actions.map { it.title.toString() })
         assertNotNull(shown.fullScreenIntent)
         (shown.actions.map { it.actionIntent } + shown.fullScreenIntent + shown.contentIntent + shown.deleteIntent)
             .forEach { assertTrue("PendingIntent can be changed", it.isImmutable) }

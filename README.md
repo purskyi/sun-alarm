@@ -82,10 +82,19 @@ your phone**. They come from support pages and guides and were not tried on a re
 
 | Function | Where | What it does |
 |---|---|---|
-| Skip one ring | Edit alarm | Leaves out the next ring only. The day after, it rings as usual |
-| Check that I am awake | Edit alarm, off at first | Asks 5 minutes after Dismiss. Without an answer it rings once more 3 minutes later. The button on the notification needs an unlocked phone |
+| Skip one ring | Home, Skip or pause | Leaves out the next ring only. The day after, it rings as usual |
+| Holiday pause | Home, Skip or pause | No repeating alarm rings from the first to the last day you choose, up to 60 days. It ends by itself |
+| Already up? | Settings, off at first | A silent notification one hour before the alarm. Its button skips only that ring |
+| Ask if I am awake | Edit alarm, off at first | Asks 5 minutes after you turn the alarm off. Without an answer it rings once more 3 minutes later. The button on the notification needs an unlocked phone |
 | Evening check | Settings, on at first | Looks at the phone 9 hours before the alarm and writes only if something could stop it |
 | Raise a low volume | Settings, off at first | Turns the alarm volume up to 70% while it rings, and back down afterwards |
+
+An alarm rings for 10 minutes. Without a reaction it stops and does not ring again that day. The app says so below Snooze.
+
+## Widget
+
+The home screen widget shows the next ring and the next sunrise. It runs in its own process, only reads, and gets its times from the
+same place as Home, so the two cannot differ. After Snooze it says "Rings again".
 
 ## Clock, timer, stopwatch, and the longest and shortest day
 
@@ -93,6 +102,10 @@ your phone**. They come from support pages and guides and were not tried on a re
 - **Longest and shortest day:** the Clock screen always shows the next one. Home speaks of it from 7 days before, and on the day itself
   the sun is larger or smaller, also while the alarm rings. No alarm time depends on it. Closer to the equator than 4.5 degrees no
   day is marked, because all days are nearly the same length there.
+- **The two equal days** in March and September are marked in the same way, on the date on which the sun crosses the equator.
+- **Animations of these four days** (`DayMotion`, `DayScene`), 5 seconds each: once when the app is opened on the day, once behind the
+  buttons while the alarm rings, and any time with a tap on the line about the next special day. With animations switched off a still
+  picture is shown. With a screen reader nothing plays by itself when the app opens. There are no notifications about these days.
 - **Timer:** one at a time. It rings with the screen off, after the app is closed and after a restart, for up to 10 minutes. Its system
   alarms, storage, notifications and service are apart from those of the alarms. While an alarm rings, the timer waits without a sound.
 - **Cities:** up to 30, from the city list in the app. `CityZones` holds the time zone of each one.

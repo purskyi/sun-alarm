@@ -47,12 +47,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
@@ -104,6 +109,13 @@ fun WordButton(text: String, onClick: () -> Unit, color: Color, modifier: Modifi
     modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(horizontal = Look.Margin),
     contentAlignment = Alignment.CenterStart,
 ) { Text(text, color = color, style = MaterialTheme.typography.labelLarge) }
+
+/** An underlined word at the right end of a line, inside the margins. */
+@Composable
+fun InlineButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
+    modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(start = 12.dp),
+    contentAlignment = Alignment.CenterEnd,
+) { Text(text, style = MaterialTheme.typography.titleSmall, textDecoration = TextDecoration.Underline) }
 
 /** A thin rule, a bold label and content below. */
 @Composable
@@ -182,6 +194,30 @@ fun FormRow(label: String, modifier: Modifier = Modifier, control: @Composable (
         Text(label, Modifier.weight(1f).padding(end = 12.dp), style = MaterialTheme.typography.titleSmall)
         control()
     }
+}
+
+/** One line that shows what is chosen. A tap opens the controls below it, and another tap closes them. */
+@Composable
+fun FoldRow(label: String, value: String, open: Boolean, onOpen: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) = Column {
+    Rule()
+    val change = stringResource(R.string.change_time, label)
+    val row = modifier.fillMaxWidth().clickable(onClickLabel = change, role = Role.Button, onClick = onOpen).semantics {
+        val toggle = { onOpen(); true }
+        if (open) collapse(action = toggle) else expand(action = toggle)
+    }.heightIn(min = 52.dp).padding(vertical = 8.dp)
+    // Large text gets the full width, one part below the other.
+    if (LocalDensity.current.fontScale > 1.3f) {
+        Column(row) {
+            Text(label, style = MaterialTheme.typography.titleSmall)
+            Text(value, color = Look.SoftInk)
+        }
+    } else {
+        Row(row, verticalAlignment = Alignment.CenterVertically) {
+            Text(label, Modifier.padding(end = 12.dp), style = MaterialTheme.typography.titleSmall)
+            Text(value, Modifier.weight(1f), textAlign = TextAlign.End)
+        }
+    }
+    if (open) Column(Modifier.padding(bottom = 14.dp), content = content)
 }
 
 /** A switch with a line below it that says what it does. */

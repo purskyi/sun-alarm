@@ -12,10 +12,10 @@ The button "Ring a test in 10 seconds" (Settings, Alarm health check) is enough 
 |---|---|---|---|---|---|---|
 | 1 | Install, open, finish setup with your location | Takes under 1 minute. Every permission is explained first | | | | |
 | 2 | Compare the sunrise time with a weather app | At most 2 minutes apart. Some apps use the city center | | | | |
-| 3 | Ring a test, lock the phone with a PIN, wait | Screen wakes, sound fades in, the sun rises, Snooze and Dismiss are visible | | | | |
+| 3 | Ring a test, lock the phone with a PIN, wait | Screen wakes, sound fades in, the sun rises, Snooze and Turn off are visible | | | | |
 | 4 | While it rings on the lock screen, press Back, Home and swipe around | The phone never opens without the PIN, the sound goes on | | | | |
 | 5 | Slide to turn off | Sound and vibration stop at once | | | | |
-| 6 | Ring a test while you use another app | Notification with Snooze and Dismiss at the top of the screen | | | | |
+| 6 | Ring a test while you use another app | Notification with Snooze and Turn off at the top of the screen | | | | |
 | 7 | Swipe the app away from the recent apps, then wait for the test | Rings | | | | |
 | 8 | Set an alarm, leave the phone unplugged and untouched for a whole night | Rings at the right minute. This is the most important test | | | | |
 | 9 | The same night test with battery saver on | Rings at the right minute | | | | |
@@ -29,17 +29,17 @@ The button "Ring a test in 10 seconds" (Settings, Alarm health check) is enough 
 | 17 | Plug in wired or USB headphones, ring a test | Sound is heard from the phone as well | | | | |
 | 18 | Ring a test during a phone call | Quiet sound and vibration. The call goes on | | | | |
 | 19 | Choose a sound from the phone, delete that file, ring a test | The bundled sunrise sound plays | | | | |
-| 20 | TalkBack on: set an alarm, change the offset, dismiss a test | Every control is read out. Dismiss is a normal button | | | | |
+| 20 | TalkBack on: set an alarm, change the offset, dismiss a test | Every control is read out. Turn off is a normal button | | | | |
 | 21 | Font size and display size at maximum | Nothing important is cut off. Both ringing buttons are visible | | | | |
 | 22 | Remove animations (accessibility settings), ring a test | The final sunrise picture shows at once and stands still | | | | |
 | 23 | Rotate, split screen, fold and unfold if possible | Your input stays, nothing overlaps | | | | |
 | 24 | Travel or change the time zone by hand | Home offers to update the location | | | | |
 | 25 | Turn off notifications for the app | Health check is red, Fix opens the right screen, a test still rings | | | | |
 | 26 | Android 14 or later: turn off full-screen notifications for the app | Health check is red, a test rings and shows a notification | | | | |
-| 27 | Alarm with "Check that I am awake" on. Dismiss it and do nothing | A question comes after 5 minutes. It rings once more 3 minutes later | | | | |
+| 27 | Alarm with "Ask if I am awake" on. Dismiss it and do nothing | A question comes after 5 minutes. It rings once more 3 minutes later | | | | |
 | 28 | The same again, unlock the phone and tap "I am awake" | It does not ring again | | | | |
 | 29 | "Raise a low volume" on, alarm volume at the lowest step, ring a test | Loud while it rings, the old volume afterwards | | | | |
-| 30 | Skip the next ring in Edit alarm | Home says which day is skipped. The day after rings as usual | | | | |
+| 30 | Home, Skip or pause: skip the next ring | Home says which day is skipped. The day after rings as usual | | | | |
 | 31 | Alarm volume to zero in the evening, 9 hours before the alarm | A notification names the problem | | | | |
 | 32 | While it rings with vibration, press the power key | The vibration comes back within 3 seconds | | | | |
 | 33 | Start a timer for 2 minutes, lock the phone and wait | Screen wakes with "Time is up", sound and vibration. Stop ends both | | | | |
@@ -49,12 +49,20 @@ The button "Ring a test in 10 seconds" (Settings, Alarm health check) is enough 
 | 37 | Let an alarm start while the timer rings, once locked and once with the phone in use | The timer goes quiet and its screen closes. The alarm rings as usual | | | | |
 | 38 | Clock: add two cities and compare them with another world clock | Same time and day | | | | |
 | 39 | Run the stopwatch for 10 minutes with the screen off, take laps | Agrees with another stopwatch | | | | |
-| 40 | Set the date to 21 June, then to 21 December, ring a test each time | Home, Clock and the ringing screen name the longest or shortest day. The alarm times stay the same as without it | | | | |
+| 40 | Set the date to 21 June, then to 21 December, ring a test each time | Home, Clock and the ringing screen name the longest or shortest day. The alarm times stay the same as without it. The animation plays once when the app opens and once with the first ring. Snooze and Turn off work from the first moment | | | | |
+| 40a | The same on 20 March and 23 September, and once with animations switched off in the system settings | Day and night are about equal: a light and a dark half, the sun stops on the line. Without animations a still picture | | | | |
 | 41 | Settings, Alarm health check, Settings for your phone | The steps are for this maker. Follow them and note every name that differs | | | | |
 | 42 | Press every button on that screen | Each opens a settings screen, at least the page of the app | | | | |
 | 43 | The morning after step 8, open the health check | "Last alarm" says on time, or how many minutes late | | | | |
 | 44 | Force-stop the app with an alarm on, then open it | Home says that the alarm was removed and is set again. After a tap on Check the message is gone | | | | |
 | 45 | Turn off "Pause app activity if unused" with the Fix button in the health check | The line becomes OK | | | | |
+| 46 | Home, Skip or pause: pause from tomorrow for 2 days, with one repeating and one one-time alarm on the first day | The repeating alarm is silent on both days and rings on the third. The one-time alarm rings | | | | |
+| 47 | Restart the phone during a pause and do not unlock it over the end of the pause | Rings on the first day after the pause | | | | |
+| 48 | Settings: switch on the notice before the alarm. Lock the phone and wait until an hour before the alarm | Silent notification. Its button asks to unlock, skips only this ring, and offers Undo | | | | |
+| 49 | Add the widget, change the alarm, press Snooze, let the snooze ring | The widget shows the same time as Home each time | | | | |
+| 50 | Change an alarm and go back with the button and with the gesture | It asks if the alarm should be saved. After saving it says when it rings | | | | |
+| 51 | Delete an alarm and tap Undo | It is back and rings | | | | |
+| 52 | Read Home, Edit and Setup with the largest text size of the phone | No word is cut off | | | | |
 
 ## 2. Samsung only
 

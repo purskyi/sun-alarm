@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.foundation.background
@@ -39,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -46,12 +48,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.sunalarm.R
+import app.sunalarm.data.AppSettings
+import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.AlarmCalculator
 import app.sunalarm.domain.Place
 import app.sunalarm.health.PhoneMaker
+import java.time.LocalTime
+import java.time.ZoneId
 
 /**
- * Two short steps: where, then how the alarm may show itself. A third one follows on phones whose maker stops apps,
- * because those settings are the main thing a person can do there.
+ * Where, how the alarm may show itself, and when the first one rings. One more step comes before the last on phones
+ * whose maker stops apps, because those settings are the main thing a person can do there.
  */
 @Composable
 fun SetupScreen(
@@ -59,12 +66,14 @@ fun SetupScreen(
     locating: Boolean,
     onLocate: () -> Unit,
     onPlace: (Double, Double, String?, Place.Source) -> Boolean,
-    onFinish: () -> Unit,
+    /** True when the person wants to change the first alarm at once. */
+    onFinish: (change: Boolean) -> Unit,
     maker: PhoneMaker = PhoneMaker.own(),
     onMessage: (Int) -> Unit = { },
+    fallbackTime: LocalTime = AppSettings().fallbackTime,
 ) {
     var step by rememberSaveable { mutableIntStateOf(1) }
-    val steps = if (maker.stopsApps) 3 else 2
+    val steps = if (maker.stopsApps) 4 else 3
     BackHandler(step > 1) { step-- }
     val colors = SunColors.at((step - 1) * 30f)
     val scroll = rememberScrollState()
@@ -84,6 +93,7 @@ fun SetupScreen(
                             when (step) {
                                 1 -> R.string.setup_welcome
                                 2 -> R.string.setup_notifications
+                                steps -> R.string.setup_first
                                 else -> R.string.phone_steps_setup
                             },
                         ),
@@ -100,28 +110,38 @@ fun SetupScreen(
                     Text(stringResource(R.string.location_why))
                     PlacePicker(place, locating, onLocate, onPlace)
                     if (place != null) MainButton(stringResource(R.string.next), { step = 2 }, Modifier.fillMaxWidth())
+                } else if (step == 2) {
+                    PermissionStep { step++ }
+                } else if (step < steps) {
+                    Text(stringResource(R.string.phone_steps_intro))
+                    Text(stringResource(R.string.phone_steps_later))
+                    PhoneSteps(maker, maker, onMessage)
+                    MainButton(stringResource(R.string.next), { step++ })
                 } else {
-                    if (step == 2) {
-                        PermissionStep()
-                    } else {
-                        Text(stringResource(R.string.phone_steps_intro))
-                        Text(stringResource(R.string.phone_steps_later))
-                        PhoneSteps(maker, maker, onMessage)
-                    }
-                    if (step < steps) {
-                        MainButton(stringResource(R.string.next), { step++ }, Modifier.fillMaxWidth())
-                    } else {
-                        Text(stringResource(R.string.setup_first_alarm), Modifier.padding(top = 8.dp))
-                        MainButton(stringResource(R.string.finish_setup), onFinish, Modifier.fillMaxWidth())
-                    }
+                    FirstAlarm(place, fallbackTime)
+                    MainButton(stringResource(R.string.keep_it), { onFinish(false) })
+                    SideButton(stringResource(R.string.change), { onFinish(true) }, Modifier.fillMaxWidth())
                 }
             }
         }
     }
 }
 
+/** The exact time, because in summer it can be before 5 in the morning. */
 @Composable
-private fun PermissionStep() {
+private fun FirstAlarm(place: Place?, fallbackTime: LocalTime) {
+    val context = LocalContext.current
+    val zone = ZoneId.systemDefault()
+    val now by currentTime()
+    val alarm = Alarm(id = 1)
+    val ring = remember(place, now, zone) { AlarmCalculator.upcoming(alarm, now, place, zone, fallbackTime, 1, pause = null).first() }
+    Text(formatDayAndTime(context, ring.trigger, zone), Modifier.testTag("first_alarm"), style = MaterialTheme.typography.headlineMedium)
+    if (ring.sunrise == null) Text(spokenLine(context, alarm, ring, zone)) else Text(stringResource(R.string.setup_first_alarm))
+}
+
+/** The permission is the strong button until it is given. "Not now" stays possible. */
+@Composable
+private fun PermissionStep(onDone: () -> Unit) {
     val context = LocalContext.current
     val manager = remember { context.getSystemService(NotificationManager::class.java) }
     val hasNotifications = {
@@ -136,29 +156,41 @@ private fun PermissionStep() {
         notifications = hasNotifications()
         fullScreen = hasFullScreen()
     }
-    val ask = rememberLauncherForActivityResult(RequestPermission()) { notifications = it }
+    var refused by rememberSaveable { mutableStateOf(false) }
+    val ask = rememberLauncherForActivityResult(RequestPermission()) {
+        notifications = it
+        refused = !it
+    }
+    val activity = LocalActivity.current
+    val allow = {
+        // After two refusals Android stops asking, so the settings screen is the only way left.
+        if (refused && activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == false) {
+            openSafely(context, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
+        } else {
+            ask.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        Unit
+    }
 
     Text(stringResource(R.string.setup_notifications_why))
-    if (!notifications) {
-        SideButton(
-            stringResource(R.string.allow_notifications), { ask.launch(Manifest.permission.POST_NOTIFICATIONS) },
-            Modifier.fillMaxWidth(),
-        )
+    when {
+        !notifications -> MainButton(stringResource(R.string.allow_notifications), allow)
+        !fullScreen && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> {
+            Text(stringResource(R.string.setup_full_screen_why))
+            MainButton(
+                stringResource(R.string.allow_full_screen),
+                {
+                    openSafely(
+                        context,
+                        Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.fromParts("package", context.packageName, null)),
+                    )
+                },
+            )
+        }
+        else -> {
+            MainButton(stringResource(R.string.next), onDone)
+            return
+        }
     }
-    if (!fullScreen && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-        Text(stringResource(R.string.setup_full_screen_why))
-        SideButton(
-            stringResource(R.string.allow_full_screen),
-            {
-                openSafely(
-                    context,
-                    Intent(
-                        Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
-                        Uri.fromParts("package", context.packageName, null),
-                    ),
-                )
-            },
-            Modifier.fillMaxWidth(),
-        )
-    }
+    SideButton(stringResource(R.string.not_now), onDone, Modifier.fillMaxWidth())
 }

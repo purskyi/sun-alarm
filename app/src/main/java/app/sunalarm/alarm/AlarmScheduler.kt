@@ -18,14 +18,17 @@ import app.sunalarm.data.SettingsStore
 import app.sunalarm.data.valueOrNull
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.AlarmEdits
+import app.sunalarm.domain.EarlyNotice
 import app.sunalarm.domain.PlanRules
 import app.sunalarm.domain.PlannedRing
 import app.sunalarm.domain.Promise
 import app.sunalarm.domain.RingPlan
 import app.sunalarm.domain.Snooze
 import app.sunalarm.domain.WakeCheck
+import app.sunalarm.widget.SunWidget
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 /** What comes next, as it is really planned. */
@@ -38,6 +41,8 @@ data class Upcoming(
     val waitingForAnswer: Int? = null,
     /** Alarms that ring again after Snooze, or without an answer. */
     val snoozed: Set<Int> = emptySet(),
+    /** Rings that were planned and then skipped or paused, as long as they could still be brought back. */
+    val silenced: Map<Int, PlannedRing> = emptyMap(),
 ) {
     /** The switch on Home. A one-time alarm stays on until its snooze is over, or until a ring that a new time zone delayed. */
     fun showsOn(alarm: Alarm, now: Instant, zone: ZoneId): Boolean =
@@ -79,7 +84,9 @@ class AlarmScheduler(context: Context) {
         (stored.map { it.alarmId } + listOfNotNull(changed) - plans.map { it.alarmId }.toSet()).forEach(::cancel)
         plans.forEach { arm(it, now) }
         armEveningCheck(plans, now)
+        armEarlyNotices(plans, now)
         planStore.keepReserve()
+        SunWidget.refresh(context)
     }
 
     /** Calculates the days of an alarm the user has just changed anew. A snooze that is waiting stays. */
@@ -96,6 +103,7 @@ class AlarmScheduler(context: Context) {
         planStore.delete()
         settingsStore.delete()
         PhoneLogStore(context).delete()
+        SunWidget.refresh(context)
     }
 
     fun scheduleTest(delayMs: Long, base: Alarm) = synchronized(LOCK) {
@@ -130,7 +138,7 @@ class AlarmScheduler(context: Context) {
                 plan != null && planned != null && isLost(plan, planned, limit) ->
                     fire(plan.copy(rings = listOf(planned) + plan.rings.filter { it.date != planned.date }), stored.value, limit, startRinging)
                 plan != null -> fire(plan, stored.value, limit, startRinging)
-                planned != null && isWanted(id) -> {
+                planned != null && isWanted(id, planned.date) -> {
                     val lost = defaultPlan(id).copy(rings = listOf(planned))
                     fire(lost, stored.value + lost, limit, startRinging)
                 }
@@ -138,7 +146,7 @@ class AlarmScheduler(context: Context) {
             }
             reschedule(changed = null, ringing = id)
             if (promise != null && delay != null) {
-                val first = planned != null && PlanRules.isFirstDelivery(plan, planned, rang) && isWanted(id)
+                val first = planned != null && PlanRules.isFirstDelivery(plan, planned, rang) && isWanted(id, planned.date)
                 if (first) runCatching { PhoneLogStore(context).addDelay(delay) }
                 if (rang && delay >= Promise.WORTH_TELLING) Notifications.showLate(context, id, promise.at, delay)
                 if (first && !rang) Notifications.showMissed(context, id, promise.at, R.string.missed_too_late)
@@ -151,11 +159,15 @@ class AlarmScheduler(context: Context) {
      * so a ring that is missing from the plan still rings.
      */
     private fun isLost(plan: RingPlan, planned: PlannedRing, limit: Duration): Boolean = plan.alarmId != RingPlan.TEST_ID &&
-        isWanted(plan.alarmId) && PlanRules.isLost(plan, planned, Instant.now().plusSeconds(1), limit)
+        plan.pause?.contains(planned.date) != true && isWanted(plan.alarmId, planned.date) &&
+        PlanRules.isLost(plan, planned, Instant.now().plusSeconds(1), limit)
 
-    /** False only when the settings can be read and say that this alarm is off or gone. */
-    private fun isWanted(id: Int): Boolean =
-        settingsStore.load().valueOrNull()?.alarms?.any { it.id == id && it.enabled } != false
+    /** False only when the settings can be read and say that this alarm is off or gone, or that this day is skipped or paused. */
+    private fun isWanted(id: Int, date: LocalDate): Boolean {
+        val settings = settingsStore.load().valueOrNull() ?: return true
+        // A one-time alarm rings during a pause too.
+        return settings.alarms.any { it.id == id && it.enabled && it.skipDate != date && settings.pause?.silences(it, date) != true }
+    }
 
     /** Returns false when nothing is due. */
     private fun fire(plan: RingPlan, all: List<RingPlan>, limit: Duration, startRinging: (Int) -> Unit): Boolean {
@@ -206,12 +218,12 @@ class AlarmScheduler(context: Context) {
         val now = Instant.now()
         val plans = planStore.load().valueOrNull().orEmpty()
         val rings = plans.filter { it.alarmId != RingPlan.TEST_ID }.mapNotNull { plan ->
-            plan.rings.firstOrNull { it.date != plan.handledDate }?.let { plan.alarmId to it }
+            plan.next?.let { plan.alarmId to it }
         }
         val snoozed = plans.filter { it.snooze != null }
         return Upcoming(
             rings.toMap(), snoozed.mapNotNull { it.snooze }.minOfOrNull { wallTime(it, now) }, waitingForAnswer(),
-            snoozed.map { it.alarmId }.toSet(),
+            snoozed.map { it.alarmId }.toSet(), plans.mapNotNull { plan -> plan.silenced?.let { plan.alarmId to it } }.toMap(),
         )
     }
 
@@ -230,7 +242,7 @@ class AlarmScheduler(context: Context) {
     fun systemAlarmIsLost(): Boolean = synchronized(LOCK) {
         val now = Instant.now()
         val armed = planStore.load().valueOrNull().orEmpty().flatMap { plan ->
-            listOfNotNull(plan.rings.firstOrNull { it.date != plan.handledDate }?.trigger, plan.snooze?.let { wallTime(it, now) })
+            listOfNotNull(plan.next?.trigger, plan.snooze?.let { wallTime(it, now) })
         }
         PlanRules.systemAlarmIsLost(armed, alarmManager.nextAlarmClock?.let { Instant.ofEpochMilli(it.triggerTime) }, now)
     }
@@ -248,6 +260,7 @@ class AlarmScheduler(context: Context) {
         if (plan != null) {
             savePlans(all.map { if (it.alarmId == id) plan else it })
             arm(plan, Instant.now())
+            SunWidget.refresh(context)
         }
     }
 
@@ -258,6 +271,7 @@ class AlarmScheduler(context: Context) {
         val plan = old.copy(snooze = snooze, check = check ?: old.check)
         savePlans(all.filter { it.alarmId != id } + plan)
         arm(plan, Instant.now())
+        SunWidget.refresh(context)
     }
 
     /** The plan used for sound and vibration. Falls back to safe defaults when nothing is stored. */
@@ -278,11 +292,11 @@ class AlarmScheduler(context: Context) {
         settings.alarms.filter { it.enabled }.mapNotNull { alarm ->
             val before = old.firstOrNull { it.alarmId == alarm.id }
             // The days of a changed alarm start afresh, so a later time today still rings.
-            val start = if (alarm.id == changed) before?.copy(rings = emptyList(), handledDate = null, handledAt = null) else before
+            val start = if (alarm.id == changed) before?.copy(rings = emptyList(), handledDate = null, handledAt = null, silenced = null) else before
             val planned = if (alarm.id == changed) emptyList() else stored.firstOrNull { it.alarmId == alarm.id }?.rings.orEmpty()
             // A mistake in one alarm must not take the others with it.
             runCatching {
-                PlanRules.refresh(start, alarm, settings.place, zone, settings.fallbackTime, settings.loud, now, planned)
+                PlanRules.refresh(start, alarm, settings.place, zone, settings.fallbackTime, settings.loud, now, planned, settings.pause)
                     .also { plan ->
                         PlanRules.overtaken(planned, alarm, plan, zone, now)
                             ?.let { Notifications.showMissed(context, alarm.id, it, R.string.missed_overtaken) }
@@ -307,7 +321,7 @@ class AlarmScheduler(context: Context) {
     }
 
     private fun arm(plan: RingPlan, now: Instant) {
-        val next = plan.rings.firstOrNull { it.date != plan.handledDate }
+        val next = plan.next
         val ring = next?.trigger
         val snooze = plan.snooze?.let { wallTime(it, now) }
         // A time that has already passed says nothing about how late the phone delivers.
@@ -328,6 +342,20 @@ class AlarmScheduler(context: Context) {
         // Before the first unlock the choice of the person is not readable, so nothing changes.
         val wanted = settingsStore.load().valueOrNull()?.eveningCheck ?: return
         setHelper(AlarmReceiver.ACTION_EVENING, 0, if (wanted) PlanRules.nextEveningCheck(ordinaryRings(plans), now) else null)
+    }
+
+    private fun armEarlyNotices(plans: List<RingPlan>, now: Instant) {
+        // Before the first unlock no notice comes. The alarm just rings.
+        val settings = settingsStore.load().valueOrNull() ?: return
+        plans.filter { it.alarmId != RingPlan.TEST_ID }.forEach { plan ->
+            val at = if (settings.earlyNotice) plan.next?.let { EarlyNotice.dueAt(it.trigger, now) } else null
+            setHelper(AlarmReceiver.ACTION_EARLY, plan.alarmId, at)
+            EarlyNotices(context).refresh(plan, settings)
+        }
+    }
+
+    fun showEarlyNotice(id: Int) = synchronized(LOCK) {
+        if (settingsStore.load().valueOrNull()?.earlyNotice == true) EarlyNotices(context).show(planFor(id))
     }
 
     /**
@@ -388,7 +416,9 @@ class AlarmScheduler(context: Context) {
         cancel(id, snooze = true)
         setHelper(AlarmReceiver.ACTION_FIRE_AGAIN, id, null)
         setHelper(AlarmReceiver.ACTION_ASK, id, null)
+        setHelper(AlarmReceiver.ACTION_EARLY, id, null)
         Notifications.cancelQuestion(context, id)
+        EarlyNotices(context).cancel(id)
     }
 
     private fun cancel(id: Int, snooze: Boolean) {

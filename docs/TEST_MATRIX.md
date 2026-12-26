@@ -37,7 +37,7 @@ Notes
 |---|---|---|---|
 | Cities in both hemispheres, every season | PC | Within 2 minutes of the NOAA Solar Calculator | `SolarCalculatorTest.everyDayIsWithinTwoMinutesOfNoaa` |
 | Polar day and polar night | PC | No sunrise, and the two are told apart | `SolarCalculatorTest.daysWithoutSunriseMatchNoaa`, `polarDayAndNightAreToldApart` |
-| No sunrise that day | PC | Rings at the fallback time | `AlarmCalculatorTest.fallbackIsUsedWithoutSunrise` |
+| No sunrise that day | PC | Rings at the time for days without a sunrise | `AlarmCalculatorTest.fallbackIsUsedWithoutSunrise` |
 | Leap day | PC | Fits between 28 February and 1 March | `SolarCalculatorTest.leapDayFitsBetweenItsNeighbours` |
 
 ### 2. Time
@@ -57,7 +57,7 @@ Notes
 
 | Scenario | Android | Expected result | Test name |
 |---|---|---|---|
-| Unlocked, app closed | All | Rings, notification with Snooze and Dismiss | *Phone unlocked, app closed* |
+| Unlocked, app closed | All | Rings, notification with Snooze and Turn off | *Phone unlocked, app closed* |
 | Locked with a PIN | All | Ringing screen over the lock, phone stays locked | *Locked with a PIN, screen off*, *Snooze from the lock screen* |
 | Doze, battery saver | All | Rings on time | *Doze (deep idle)*, *Battery saver* |
 | App swiped away | All | Rings on time | *App swiped away and process gone* |
@@ -141,7 +141,7 @@ Notes
 
 ### 10. Clock, timer, stopwatch, longest and shortest day
 
-Added on 26 December 2026. On the PC: **88 of 88 unit tests** passed (21 of them new), lint for release without errors, the manifest check
+Added on 26 December 2026. On the PC, together with fixed-time alarms and section 11: **130 of 130 unit tests** passed, lint without errors, the manifest check
 without a new permission, and an unsigned release build. **`ClockTest` compiles and has not been run on any emulator or phone**, and nobody has seen
 these screens in the running app yet. The results in the summary above are from before this change.
 
@@ -149,6 +149,9 @@ these screens in the running app yet. The results in the summary above are from 
 |---|---|---|---|
 | Moments of the solstices 2024 to 2026 | PC | Within 20 minutes of the published ones | `SolsticeTest.solsticesMatchThePublishedMoments` |
 | Both halves of the earth, equator, polar circles | PC | Right day, no day, or no sunset and sunrise | `SolsticeTest` |
+| Moments of the equal days 2024 to 2026 | PC | Within 20 minutes of the published ones | `SolsticeTest.equalDaysMatchThePublishedMoments` |
+| Animations of the four days: nothing jumps, right last picture, words readable | PC | As designed | `DayMotionTest` |
+| Snooze and Turn off during the animation, a tap closes it, once a day | not run | Buttons work from the first moment | `ClockTest.theSpecialDayNeverCoversSnoozeAndDismiss`, `theSpecialDayGoesAwayWithATap`, `aSpecialDayPlaysByItselfOnlyOnce` |
 | Timer and stopwatch: pause, restart, clock change, laps | PC | Time stays right | `TimerAndStopwatchTest` |
 | Time zone of every city | PC | Exists and has the right difference | `CityZonesTest` |
 | Timer rings, stops, one more minute | not run | Sound starts and ends | `ClockTest.theTimerRingsAtItsEndAndStops`, `oneMoreMinuteStopsTheSoundAndRunsOn` |
@@ -179,7 +182,7 @@ Run on the PC only. The tests in `PhoneMakersTest` are written and compile, but 
   mode of Android 17 the sound plays in both cases.
 - **Total silence** in Do Not Disturb mutes every alarm app. The health check shows it in red.
 - **Force stop** cancels all alarms of an app until it is opened again.
-- **Phone awake and unlocked**: Android shows a notification with Snooze and Dismiss instead of the full screen.
+- **Phone awake and unlocked**: Android shows a notification with Snooze and Turn off instead of the full screen.
 - **Android 13 and 14**: if the power key is pressed within about two seconds after an alarm was dismissed, the screen may light up once more.
 
 ## Not tested

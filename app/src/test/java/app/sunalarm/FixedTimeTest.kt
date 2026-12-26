@@ -5,9 +5,11 @@ import app.sunalarm.alarm.Upcoming
 import app.sunalarm.data.AppSettings
 import app.sunalarm.data.PlanCodec
 import app.sunalarm.data.SettingsCodec
+import app.sunalarm.data.withSkip
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.AlarmCalculator
 import app.sunalarm.domain.AlarmEdits
+import app.sunalarm.domain.Pause
 import app.sunalarm.domain.PlanRules
 import app.sunalarm.domain.PlannedRing
 import app.sunalarm.domain.RingPlan
@@ -40,6 +42,7 @@ class FixedTimeTest {
     /** Does what AlarmScheduler does with the plan of one alarm, without Android. */
     private class Phone(var alarm: Alarm, var zone: ZoneId, var now: Instant) {
         var plan: RingPlan? = null
+        var pause: Pause? = null
         val rang = mutableListOf<Instant>()
         val reported = mutableListOf<Instant>()
 
@@ -55,7 +58,7 @@ class FixedTimeTest {
                 reported += PlanRules.missed(it, now).map(PlannedRing::trigger)
                 PlanRules.withoutMissed(it, now, zone)
             }
-            val new = PlanRules.refresh(old, alarm, null, zone, LocalTime.NOON, false, now, planned)
+            val new = PlanRules.refresh(old, alarm, null, zone, LocalTime.NOON, false, now, planned, pause)
             PlanRules.overtaken(planned, alarm, new, zone, now)?.let(reported::add)
             plan = new
         }
@@ -103,14 +106,14 @@ class FixedTimeTest {
     fun aFixedTimeIgnoresSunOffsetLimitsAndPlace() {
         val alarm = Alarm(1, offsetMinutes = 90, notBefore = LocalTime.of(9, 0), notAfter = LocalTime.of(8, 0), fixedTime = seven)
         assertTrue(alarm.isValid)
-        val rings = AlarmCalculator.upcoming(alarm, at("2026-06-01T12:00"), null, berlin, LocalTime.NOON, 7)
+        val rings = AlarmCalculator.upcoming(alarm, at("2026-06-01T12:00"), null, berlin, LocalTime.NOON, 7, pause = null)
         assertEquals((2..8).map { at("2026-06-0${it}T07:00") }, rings.map { it.trigger })
     }
 
     @Test
     fun onlyTheChosenDaysRing() {
         val alarm = Alarm(1, days = setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY), fixedTime = seven, skipDate = LocalDate.parse("2026-12-28"))
-        val rings = AlarmCalculator.upcoming(alarm, at("2026-12-25T07:00"), null, berlin, seven, 3)
+        val rings = AlarmCalculator.upcoming(alarm, at("2026-12-25T07:00"), null, berlin, seven, 3, pause = null)
         assertEquals(listOf("2027-01-01", "2027-01-04", "2027-01-08"), rings.map { it.date.toString() })
     }
 
@@ -118,7 +121,7 @@ class FixedTimeTest {
     fun theTimeStaysTheSameWhenSummerTimeStartsAndEnds() {
         val alarm = Alarm(1, fixedTime = seven)
         for (start in listOf("2026-03-27T12:00", "2026-10-23T12:00")) {
-            val rings = AlarmCalculator.upcoming(alarm, at(start), null, berlin, seven, 7)
+            val rings = AlarmCalculator.upcoming(alarm, at(start), null, berlin, seven, 7, pause = null)
             assertTrue(rings.all { it.trigger.atZone(berlin).toLocalTime() == seven })
         }
     }
@@ -228,6 +231,61 @@ class FixedTimeTest {
             for (days in 0L..8L) for (minutes in listOf(5L, 45L, 700L)) phone.goTo(arrives.plus(Duration.ofDays(days)).plusSeconds(minutes * 60))
             assertEquals("$name, afterwards", if (late <= 180) 1 else 0, phone.rang.size)
         }
+    }
+
+    /** The person chose that day on purpose, so a pause leaves a one-time alarm alone. */
+    @Test
+    fun aOneTimeAlarmRingsDuringAPause() {
+        val pause = Pause.create(LocalDate.parse("2026-12-20"), LocalDate.parse("2027-01-05"))
+        for (unlocked in listOf(true, false)) for (late in listOf(0L, 60L)) {
+            val phone = phone(once("2026-12-24T20:00"), "2026-12-24T20:00")
+            val planned = phone.next!!
+            phone.pause = pause
+            phone.reschedule()
+            assertEquals(planned, phone.next)
+            phone.deliver(planned, planned.trigger.plusSeconds(late * 60), unlocked)
+            assertEquals("$unlocked $late", 1, phone.rang.size)
+            phone.goTo(at("2026-12-26T07:00"))
+            assertEquals(1, phone.rang.size)
+        }
+        // A new time zone moves its time into the past. The ring is near, so it is kept, pause or not.
+        val near = phone(once("2026-12-24T20:00"), "2026-12-24T20:00")
+        near.pause = pause
+        near.zone = ZoneId.of("Europe/Helsinki")
+        near.goTo(at("2026-12-25T07:20", near.zone))
+        assertEquals(at("2026-12-25T07:00"), near.next?.trigger)
+        // A repeating alarm at the same time stays quiet.
+        assertTrue(pause!!.silences(Alarm(1, fixedTime = seven), LocalDate.parse("2026-12-25")))
+        assertFalse(pause.silences(near.alarm, LocalDate.parse("2026-12-25")))
+    }
+
+    /** "Already up?" leaves out the only ring. The alarm then shows as off, and Undo brings back the same date. */
+    @Test
+    fun aSkippedOneTimeAlarmIsOffAndUndoBringsItBack() {
+        val alarm = once("2026-12-24T20:00")
+        fun skipped(date: LocalDate?) = AppSettings(true, alarms = listOf(alarm)).withSkip(1, date).alarms.single()
+        val phone = phone(alarm, "2026-12-24T20:00")
+        val planned = phone.next!!
+        phone.now = at("2026-12-25T06:30")
+        phone.alarm = SettingsCodec.decode(SettingsCodec.encode(AppSettings(true, alarms = listOf(skipped(alarm.onceDate))))).alarms.single()
+        phone.reschedule()
+        assertNull(phone.next)
+        assertTrue("A skip is not a missed alarm", phone.reported.isEmpty())
+        assertFalse(AlarmEdits.isOn(phone.alarm, phone.now, berlin))
+        assertFalse(Upcoming().showsOn(phone.alarm, phone.now, berlin))
+        phone.alarm = skipped(null)
+        phone.reschedule()
+        assertEquals(planned, phone.next)
+        phone.goTo(planned.trigger)
+        assertEquals(1, phone.rang.size)
+
+        // Without Undo it stays silent, and the switch on Home gives it a new date.
+        val quiet = phone(skipped(alarm.onceDate), "2026-12-25T06:30")
+        for (time in listOf("2026-12-25T07:00", "2026-12-25T07:10", "2026-12-26T07:00")) quiet.goTo(at(time))
+        assertTrue(quiet.rang.isEmpty() && quiet.reported.isEmpty())
+        val again = AlarmEdits.switched(quiet.alarm, true, at("2026-12-25T06:40"), berlin)
+        assertTrue(AlarmEdits.isOn(again, at("2026-12-25T06:40"), berlin))
+        assertNull(again.skipDate)
     }
 
     @Test
@@ -342,7 +400,7 @@ class FixedTimeTest {
         // What AlarmScheduler hands over for an alarm that was just changed.
         val start = phone.plan!!.copy(snooze = snooze, rings = emptyList(), handledDate = null, handledAt = null)
         val saved = AlarmEdits.prepared(phone.alarm.copy(label = "Work"), at("2026-12-25T07:02"), berlin)
-        val new = PlanRules.refresh(start, saved, null, berlin, seven, false, at("2026-12-25T07:02"), emptyList())
+        val new = PlanRules.refresh(start, saved, null, berlin, seven, false, at("2026-12-25T07:02"), emptyList(), pause = null)
         assertEquals(snooze, new.snooze)
         assertEquals(listOf(at("2026-12-26T07:00")), new.rings.map { it.trigger })
     }
@@ -411,7 +469,7 @@ class FixedTimeTest {
 
     @Test
     fun theOpenPlanHoldsNoLabel() {
-        val plan = PlanRules.refresh(null, Alarm(1, fixedTime = seven, label = "Doctor"), null, berlin, seven, false, at("2026-12-24T20:00"))
+        val plan = PlanRules.refresh(null, Alarm(1, fixedTime = seven, label = "Doctor"), null, berlin, seven, false, at("2026-12-24T20:00"), pause = null)
         assertFalse("Doctor" in PlanCodec.encode(listOf(plan)))
     }
 

@@ -36,7 +36,7 @@ class AlarmCalculatorTest {
 
     private fun next(alarm: Alarm, after: String, zone: ZoneId = berlin, place: Place? = berlinPlace, handled: String? = null) =
         AlarmCalculator.upcoming(
-            alarm, LocalDateTime.parse(after).atZone(zone).toInstant(), place, zone, fallback, 7, handled?.let(LocalDate::parse),
+            alarm, LocalDateTime.parse(after).atZone(zone).toInstant(), place, zone, fallback, 7, handled?.let(LocalDate::parse), pause = null
         )
 
     @Test

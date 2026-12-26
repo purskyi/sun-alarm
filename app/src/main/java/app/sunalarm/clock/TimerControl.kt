@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import app.sunalarm.alarm.RingService
 import app.sunalarm.domain.Countdown
 import app.sunalarm.domain.Moment
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -56,7 +57,15 @@ class TimerControl(context: Context) {
     fun refresh() = synchronized(LOCK) {
         val now = now()
         val countdown = store.load()
-        when (countdown?.phase(now)) {
+        val phase = countdown?.phase(now)
+        if (RingService.isRinging && (phase == Countdown.Phase.ENDED || phase == Countdown.Phase.MISSED)) {
+            // The alarm comes first. RingService calls this again at its end, and so does the system alarm in a minute.
+            mutableState.value = countdown
+            set(ACTION_AGAIN, now.plus(Countdown.MINUTE_MS))
+            TimerNotifications.cancelRunning(context)
+            return@synchronized
+        }
+        when (phase) {
             null -> apply(null)
             Countdown.Phase.PAUSED, Countdown.Phase.RUNNING -> apply(countdown.rebased(now))
             Countdown.Phase.ENDED -> {

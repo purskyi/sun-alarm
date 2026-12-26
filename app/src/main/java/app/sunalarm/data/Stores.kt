@@ -110,9 +110,22 @@ class SettingsStore(private val context: Context) {
         runCatching { copy.write(text) }
     }
 
-    fun delete() {
+    /**
+     * Reads, changes and saves in one step, so that the app and a button on a notification cannot undo each other's change.
+     * [ifMissing] is used when nothing can be read. Returns null, and saves nothing, when there is nothing to change.
+     */
+    fun edit(ifMissing: AppSettings? = null, change: (AppSettings) -> AppSettings?): AppSettings? = synchronized(EDITING) {
+        val current = load().valueOrNull() ?: ifMissing
+        current?.let(change)?.also(::save)
+    }
+
+    fun delete() = synchronized(EDITING) {
         copy.delete()
         file.delete()
+    }
+
+    private companion object {
+        val EDITING = Any()
     }
 }
 

@@ -5,6 +5,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 data class PlannedRing(val date: LocalDate, val trigger: Instant)
 
@@ -35,7 +36,7 @@ enum class WakeCheck {
 
 /**
  * All that is needed to ring one alarm before the first unlock after a reboot.
- * It holds no location, sunrise time, offset or limit.
+ * It holds no location, sunrise time, offset or limit. It does hold the dates of a pause.
  */
 data class RingPlan(
     val alarmId: Int,
@@ -53,7 +54,14 @@ data class RingPlan(
     val handledAt: Instant? = null,
     /** Rings on one date only, so no ring is added for the week after. */
     val once: Boolean = false,
+    /** Needed before the first unlock too, when next week's ring is added without the settings. */
+    val pause: Pause? = null,
+    /** The next planned ring that was skipped or paused. It comes back at this moment if the person changes their mind. */
+    val silenced: PlannedRing? = null,
 ) {
+    /** The ring that comes next, without a snooze. */
+    val next: PlannedRing? get() = rings.firstOrNull { it.date != handledDate }
+
     companion object {
         /** Enough for a week of a locked phone without keeping a long list of dawn times. */
         const val RINGS_KEPT = 7
@@ -126,14 +134,15 @@ object PlanRules {
 
     private val RING_IN_PROGRESS: Duration = Duration.ofMinutes(5)
 
-    /** Marks [date] as done. While the phone is still locked the same weekday next week is added. */
+    /** Marks [date] as done. While the phone is still locked the same weekday next week is added, or the first one after a pause. */
     fun afterRing(plan: RingPlan, date: LocalDate, zone: ZoneId): RingPlan {
         val done = plan.rings.firstOrNull { it.date == date } ?: return plan.copy(handledDate = date, handledAt = null)
         return moveOn(plan, done, zone).copy(handledDate = date, handledAt = done.trigger)
     }
 
     private fun moveOn(plan: RingPlan, done: PlannedRing, zone: ZoneId): RingPlan {
-        val nextWeek = PlannedRing(done.date.plusWeeks(1), done.trigger.atZone(zone).plusWeeks(1).toInstant())
+        val nextDate = nextOpenWeek(done.date, plan.pause)
+        val nextWeek = PlannedRing(nextDate, done.trigger.atZone(zone).plusDays(ChronoUnit.DAYS.between(done.date, nextDate)).toInstant())
         val rest = plan.rings.filter { it.date != done.date && it.trigger > done.trigger }
         val extended = if (plan.once || rest.any { it.date == nextWeek.date }) rest else rest + nextWeek
         return plan.copy(rings = extended.sortedBy { it.trigger })
@@ -171,23 +180,32 @@ object PlanRules {
         now: Instant,
         /** The rings as they were planned, without the estimates of [withoutMissed]. */
         planned: List<PlannedRing> = old?.rings.orEmpty(),
+        pause: Pause?,
     ): RingPlan {
+        val quiet = pause.takeUnless { alarm.isOnce }
         val before = old?.let { plan ->
             withValidMark(plan, now) { AlarmCalculator.occurrence(alarm, it, place, zone, fallback).trigger }
-        }
+        }?.withoutQuietDays(alarm, quiet)
         // Its new time has just passed without a ring, so it comes at the moment that was planned.
-        val overtaken = planned.filter {
+        val known = (planned + listOfNotNull(old?.silenced)).distinctBy { it.date }
+        val overtaken = known.filter {
             it.date != before?.handledDate && it.trigger > now && it.trigger <= now + RingPlan.KEEP_AHEAD &&
-                alarm.ringsOn(it.date) &&
+                alarm.ringsOn(it.date) && quiet?.contains(it.date) != true &&
                 AlarmCalculator.occurrence(alarm, it.date, place, zone, fallback).trigger <= now
         }
-        val upcoming = AlarmCalculator.upcoming(alarm, now, place, zone, fallback, RingPlan.RINGS_KEPT, before?.handledDate)
+        val silenced = known.filter { it.trigger > now && (it.date == alarm.skipDate || quiet?.contains(it.date) == true) }.minByOrNull { it.trigger }
+        fun upcoming(count: Int) = AlarmCalculator.upcoming(alarm, now, place, zone, fallback, count, before?.handledDate, quiet)
             .map { PlannedRing(it.date, it.trigger) }
+        var upcoming = upcoming(RingPlan.RINGS_KEPT)
+        // A phone that stays locked repeats these rings every week. If a pause comes in between, the rings after it
+        // must hold every weekday on their own.
+        val beforePause = upcoming.count { quiet != null && it.date < quiet.from }
+        if (beforePause in 1..<upcoming.size) upcoming = upcoming(beforePause + RingPlan.RINGS_KEPT)
         val rings = (overtaken + upcoming).sortedBy { it.trigger }.ifEmpty { listOfNotNull(onceDueNow(alarm, before, zone, now)) }
         val fresh = RingPlan(
             alarm.id, rings, alarm.soundUri, alarm.vibrate, alarm.snoozeMinutes, alarm.fadeSeconds,
             check = if (alarm.wakeCheck) WakeCheck.READY else WakeCheck.OFF, loud = loud,
-            once = alarm.isOnce,
+            once = alarm.isOnce, pause = quiet, silenced = silenced,
         )
         return merge(before, fresh, now)
     }
@@ -198,7 +216,7 @@ object PlanRules {
      */
     private fun onceDueNow(alarm: Alarm, old: RingPlan?, zone: ZoneId, now: Instant): PlannedRing? {
         val trigger = AlarmEdits.onceTrigger(alarm, zone) ?: return null
-        val date = alarm.onceDate?.takeIf { it != old?.handledDate } ?: return null
+        val date = alarm.onceDate?.takeIf { alarm.ringsOn(it) && it != old?.handledDate } ?: return null
         return PlannedRing(date, trigger).takeIf { due(trigger, now) == Due.RING }
     }
 
@@ -208,9 +226,12 @@ object PlanRules {
      */
     fun overtaken(planned: List<PlannedRing>, alarm: Alarm, new: RingPlan, zone: ZoneId, now: Instant): Instant? {
         val trigger = AlarmEdits.onceTrigger(alarm, zone) ?: return null
-        val waiting = planned.any { it.date == alarm.onceDate && it.date != new.handledDate && it.trigger > now }
+        val waiting = planned.any { alarm.ringsOn(it.date) && it.date != new.handledDate && it.trigger > now }
         return trigger.takeIf { waiting && new.rings.isEmpty() }
     }
+    /** A ring of the old plan that is due right now is kept, but not on a day that has become quiet. */
+    private fun RingPlan.withoutQuietDays(alarm: Alarm, pause: Pause?): RingPlan =
+        copy(rings = rings.filter { it.date != alarm.skipDate && (pause == null || it.date !in pause) })
 
     /** The state of the wake-up question after the system alarm fired. [ordinary] is false for a snooze. */
     fun checkAfterFiring(check: WakeCheck, ordinary: Boolean): WakeCheck = when {

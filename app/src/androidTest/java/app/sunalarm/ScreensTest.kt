@@ -33,6 +33,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -56,6 +57,7 @@ import app.sunalarm.data.PlanStore
 import app.sunalarm.data.SettingsStore
 import app.sunalarm.data.valueOrNull
 import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.Pause
 import app.sunalarm.domain.Place
 import app.sunalarm.domain.RingPlan
 import app.sunalarm.domain.Snooze
@@ -66,6 +68,7 @@ import app.sunalarm.ui.Banner
 import app.sunalarm.ui.EditScreen
 import app.sunalarm.ui.HealthScreen
 import app.sunalarm.ui.HomeScreen
+import app.sunalarm.ui.PauseScreen
 import app.sunalarm.ui.PhoneStepsScreen
 import app.sunalarm.ui.PrivacyScreen
 import app.sunalarm.ui.SettingsScreen
@@ -113,7 +116,7 @@ class ScreensTest {
     }
 
     @Test
-    fun setupWithACityTakesFourTaps() {
+    fun setupWithACityShowsTheFirstAlarm() {
         open()
         waitFor(hasText(text(R.string.setup_welcome)))
         compose.onNodeWithText(text(R.string.choose_city)).performScrollTo().performClick()
@@ -123,9 +126,11 @@ class ScreensTest {
         compose.onNode(hasText("Berlin", substring = true) and hasClickAction() and !hasTestTag("city_search")).performClick()
         waitFor(hasTestTag("place"))
         compose.onNodeWithText(text(R.string.next)).performScrollTo().performClick()
-        // Phones whose maker stops apps have a third step.
+        compose.onNode(hasText(text(R.string.next)) or hasText(text(R.string.not_now))).performScrollTo().performClick()
+        // Phones whose maker stops apps have one more step.
         if (PhoneMaker.own().stopsApps) compose.onNodeWithText(text(R.string.next)).performScrollTo().performClick()
-        compose.onNodeWithText(text(R.string.finish_setup)).performScrollTo().performClick()
+        compose.onNodeWithTag("first_alarm").performScrollTo().assert(hasText(":", substring = true))
+        compose.onNodeWithText(text(R.string.keep_it)).performScrollTo().performClick()
         waitFor(hasTestTag("next_time"))
         waitUntil("the first alarm") { settings().alarms.size == 1 && plans().single().rings.isNotEmpty() }
         assertEquals(52.52, settings().place!!.latitude, 0.0)
@@ -167,6 +172,61 @@ class ScreensTest {
         compose.onNodeWithText(text(R.string.save)).performClick()
         waitUntil("the saved offset") { settings().alarms.single().offsetMinutes == 50 }
         waitFor(hasTestTag("alarm_1"))
+        // It says when it rings.
+        waitFor(hasText("Rings ", substring = true))
+    }
+
+    @Test
+    fun backAsksOnlyWhenSomethingChanged() {
+        saveSettings(Alarm(id = 1, offsetMinutes = -30))
+        open()
+        fun openEdit() {
+            waitFor(hasTestTag("alarm_1"))
+            compose.onNodeWithTag("alarm_1").performScrollTo().performClick()
+            waitFor(hasTestTag("offset"))
+        }
+        openEdit()
+        compose.onNodeWithText(text(R.string.back)).performClick()
+        openEdit()
+        compose.onNodeWithTag("offset").performSemanticsAction(SemanticsActions.SetProgress) { it(45f) }
+        compose.onNodeWithText(text(R.string.back)).performClick()
+        waitFor(hasText(text(R.string.save_question)))
+        compose.onNodeWithText(text(R.string.do_not_save)).performClick()
+        openEdit()
+        compose.onNodeWithTag("offset").assert(hasRange(-30f))
+        compose.onNodeWithTag("offset").performSemanticsAction(SemanticsActions.SetProgress) { it(45f) }
+        // The back gesture asks too.
+        scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        waitFor(hasText(text(R.string.save_question)))
+        assertEquals(-30, settings().alarms.single().offsetMinutes)
+        compose.onAllNodes(hasText(text(R.string.save)) and hasClickAction()).onLast().performClick()
+        waitUntil("the saved offset") { settings().alarms.single().offsetMinutes == 45 }
+    }
+
+    @Test
+    fun aDeletedAlarmComesBackWithUndo() {
+        val alarm = Alarm(id = 2, offsetMinutes = 20, label = "Swim")
+        saveSettings(Alarm(id = 1), alarm)
+        open()
+        waitFor(hasTestTag("alarm_2"))
+        compose.onNodeWithTag("alarm_2").performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.delete)).performScrollTo().performClick()
+        waitUntil("the deletion") { settings().alarms.size == 1 && !AlarmScheduler(app).isArmed(2) }
+        waitFor(hasText(text(R.string.undo)))
+        compose.onNodeWithText(text(R.string.undo)).performClick()
+        waitUntil("the alarm") { settings().alarms.lastOrNull() == alarm && AlarmScheduler(app).isArmed(2) }
+    }
+
+    @Test
+    fun thePreviewSaysSoAndBackClosesIt() {
+        saveSettings(Alarm(id = 1))
+        open()
+        waitFor(hasTestTag("alarm_1"))
+        compose.onNodeWithTag("alarm_1").performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.preview)).performClick()
+        waitFor(hasText(text(R.string.preview_silent)))
+        scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        waitFor(hasTestTag("edit_time"))
     }
 
     @Test
@@ -223,37 +283,57 @@ class ScreensTest {
     private fun switch(label: String) =
         compose.onNode(hasContentDescription(label) and SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState))
 
+    private fun openSkipOrPause() {
+        waitFor(hasText(text(R.string.skip_or_pause)))
+        compose.onNodeWithText(text(R.string.skip_or_pause)).performScrollTo().performClick()
+        waitFor(hasText(text(R.string.pause_title)))
+    }
+
     @Test
-    fun skipOneDayAndWakeCheckAreSavedFromTheEditScreen() {
+    fun wakeCheckIsSavedFromTheEditScreen() {
         saveSettings(Alarm(id = 1))
         open()
         waitFor(hasTestTag("alarm_1"))
+        compose.onNodeWithTag("alarm_1").performScrollTo().performClick()
+        switch(text(R.string.wake_check)).performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.save)).performClick()
+        waitUntil("the saved alarm") { settings().alarms.single().wakeCheck }
+    }
+
+    @Test
+    fun oneRingIsSkippedAndBroughtBackFromSkipOrPause() {
+        saveSettings(Alarm(id = 1))
+        open()
         waitUntil("the plan") { plans().singleOrNull()?.rings?.size == 7 }
         val first = plans().single().rings.first()
-        compose.onNodeWithTag("alarm_1").performScrollTo().performClick()
-        val skip = text(R.string.skip_ring, shortDate(app, first.date))
-        switch(text(R.string.wake_check)).performScrollTo().performClick()
-        switch(skip).performScrollTo().performClick()
-        // The label keeps naming the skipped day, although the next ring is now a day later.
-        switch(skip).assertIsOn()
-        compose.onNodeWithText(text(R.string.save)).performClick()
-        waitUntil("the saved alarm") { settings().alarms.single().let { it.skipDate == first.date && it.wakeCheck } }
+        openSkipOrPause()
+        val row = hasContentDescription(shortDate(app, first.date), substring = true) and SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState)
+        compose.onNode(row).performScrollTo().assertIsOff().performClick()
+        waitUntil("the saved skip") { settings().alarms.single().skipDate == first.date }
         waitUntil("the new plan") { plans().single().rings.first().date > first.date }
-        waitFor(hasText(text(R.string.skips, shortDate(app, first.date))))
-
-        // Switching it off brings the day back.
-        compose.onNodeWithTag("alarm_1").performScrollTo().performClick()
-        switch(skip).performScrollTo().performClick()
-        compose.onNodeWithText(text(R.string.save)).performClick()
+        // The label keeps naming the skipped day, although the next ring is now a day later.
+        waitFor(row)
+        compose.onNode(row).assertIsOn().performClick()
         waitUntil("the old plan") { plans().single().rings.first() == first }
     }
 
     @Test
-    fun aNewAlarmHasNothingToSkip() {
+    fun aPauseIsStartedShownOnHomeAndEnded() {
+        saveSettings(Alarm(id = 1))
         open()
-        saveDraftWith(Alarm(id = 0))
-        switch(text(R.string.wake_check)).assertExists()
-        compose.onNodeWithText(text(R.string.skip_ring_why)).assertDoesNotExist()
+        waitUntil("the plan") { plans().singleOrNull()?.rings?.size == 7 }
+        val before = plans().single().rings
+        val pause = Pause.suggested(java.time.LocalDate.now())
+        openSkipOrPause()
+        compose.onNodeWithText(text(R.string.pause_start, shortDate(app, pause.until))).performScrollTo().performClick()
+        waitUntil("the saved pause") { settings().pause == pause }
+        waitUntil("a plan without quiet days") { plans().single().let { it.pause == pause && it.rings.none { ring -> ring.date in pause } } }
+        assertTrue(plans().single().rings.any { it.date > pause.until })
+        waitFor(hasText(text(R.string.paused)))
+
+        openSkipOrPause()
+        compose.onNodeWithText(text(R.string.pause_end)).performScrollTo().performClick()
+        waitUntil("no pause") { settings().pause == null && plans().single().rings == before }
     }
 
     @Test
@@ -302,9 +382,10 @@ class ScreensTest {
         val day = soon.atZone(java.time.ZoneId.systemDefault()).toLocalDate()
         val alarm = Alarm(id = 1)
         val planned = Upcoming(mapOf(1 to PlannedRing(day, soon)))
-        show { HomeScreen(AppSettings(true, berlin, alarms = listOf(alarm)), planned, emptyList(), { }, { }, { }, { }) }
+        show { HomeScreen(AppSettings(true, berlin, alarms = listOf(alarm)), planned, emptyList(), { }, { }, { }, { }, { }, { _, _ -> }, { }) }
         val label = text(R.string.next_alarm, formatDayAndTime(app, soon, java.time.ZoneId.systemDefault()))
         compose.onNodeWithTag("next_time").assert(hasContentDescription(label))
+        compose.onNodeWithText(app.getString(R.string.next_today).substringBefore(","), substring = true).assertIsDisplayed()
     }
 
     @Test
@@ -345,7 +426,7 @@ class ScreensTest {
     }
 
     @Test
-    fun healthScreenListsEveryCheckWithAFixButton() {
+    fun healthScreenListsEveryCheckAndFixesOnlyProblems() {
         saveSettings(Alarm(id = 1))
         open()
         waitFor(hasText(text(R.string.settings)))
@@ -353,9 +434,11 @@ class ScreensTest {
         compose.onNodeWithText(text(R.string.check)).performScrollTo().performClick()
         val items = HealthCheck(app).run(settings())
         assertTrue(items.size >= 8)
+        compose.onNodeWithTag("health_summary").performScrollTo().assertIsDisplayed()
         items.forEach { item ->
             compose.onNodeWithTag("health_${item.title}").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithContentDescription("${text(R.string.fix)} ${text(item.title)}").assertHeightIsAtLeast(48.dp)
+            val fix = compose.onNodeWithContentDescription("${text(R.string.fix)} ${text(item.title)}")
+            if (item.ok) fix.assertDoesNotExist() else fix.assertHeightIsAtLeast(48.dp)
         }
     }
 
@@ -443,23 +526,34 @@ class ScreensTest {
             setupDone = true, place = berlin,
             alarms = listOf(Alarm(id = 1, skipDate = java.time.LocalDate.now().plusDays(1)), Alarm(id = 2, offsetMinutes = 20, enabled = false), Alarm(id = 3, days = setOf(java.time.DayOfWeek.SATURDAY))),
         )
+        val paused = settings.copy(pause = Pause.create(java.time.LocalDate.now(), java.time.LocalDate.now().plusDays(9)))
         val health = HealthCheck(app).run(settings)
         val screens = mapOf<String, Pair<@Composable () -> Unit, () -> Unit>>(
             "setup" to (@Composable { SetupScreen(null, false, { }, { _, _, _, _ -> true }, { }) } to {
                 compose.onNodeWithText(text(R.string.enter_coordinates)).performScrollTo().assertIsDisplayed()
             }),
-            "home" to (@Composable { HomeScreen(settings, Upcoming(), listOf(Banner.AWAKE, Banner.VOLUME), { }, { }, { }, { }) } to {
+            "home" to (@Composable { HomeScreen(settings, Upcoming(), listOf(Banner.AWAKE, Banner.VOLUME), { }, { }, { }, { }, { }, { _, _ -> }, { }) } to {
                 compose.onNodeWithTag("next_time").assertIsDisplayed()
                 compose.onNodeWithText(text(R.string.add_alarm)).assertIsDisplayed()
                 compose.onNodeWithText(text(R.string.awake_yes)).assertIsDisplayed()
-                compose.onNodeWithText(text(R.string.fix)).performScrollTo().assertIsDisplayed()
+                // One row, and only the most urgent message.
+                compose.onNodeWithText(text(R.string.fix)).assertDoesNotExist()
+                compose.onNodeWithText(text(R.string.skip_or_pause)).performScrollTo().assertIsDisplayed()
                 compose.onNodeWithTag("alarm_3").performScrollTo().assertIsDisplayed()
+            }),
+            "home_paused" to (@Composable { HomeScreen(paused, Upcoming(), emptyList(), { }, { }, { }, { }, { }, { _, _ -> }, { }) } to {
+                compose.onNodeWithTag("next_time").assertIsDisplayed()
+                compose.onNodeWithText(text(R.string.pause_end)).assertIsDisplayed()
+                compose.onNodeWithText(text(R.string.add_alarm)).assertIsDisplayed()
+            }),
+            "skip_or_pause" to (@Composable { PauseScreen(paused, Upcoming(), { _, _ -> }, { }, { }) } to {
+                compose.onNodeWithText(text(R.string.pause_end)).performScrollTo().assertIsDisplayed()
             }),
             "edit" to (@Composable { EditScreen(settings.alarms[0], settings, { }, { }, { }, { }, { }, { }) } to {
                 compose.onNodeWithText(text(R.string.save)).assertIsDisplayed()
                 compose.onNodeWithText(text(R.string.delete)).performScrollTo().assertIsDisplayed()
             }),
-            "settings" to (@Composable { SettingsScreen(settings, false, { }, { _, _, _, _ -> true }, { }, { }, { }, { }, { }, { }, { }) } to {
+            "settings" to (@Composable { SettingsScreen(settings, false, { }, { _, _, _, _ -> true }, { }, { }, { }, { }, { }, { }, { }, { }) } to {
                 compose.onNodeWithText(text(R.string.delete_data)).performScrollTo().assertIsDisplayed()
             }),
             "privacy" to (@Composable { PrivacyScreen { } } to {

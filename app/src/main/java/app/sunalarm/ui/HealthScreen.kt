@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -61,16 +62,24 @@ fun HealthScreen(
             Fix.ChoosePlace -> onChoosePlace()
             Fix.Reschedule -> onReschedule()
             Fix.PhoneSteps -> onPhoneSteps()
+            null -> Unit
         }
         onRefresh()
     }
 
     Sheet(stringResource(R.string.health_check), onBack) {
-        items.forEach { item -> HealthRow(item) { fix(item) } }
+        val problems = items.count { !it.ok }
+        Text(
+            if (problems == 0) stringResource(R.string.health_all_fine) else pluralStringResource(R.plurals.health_to_fix, problems, problems),
+            Modifier.padding(horizontal = Look.Margin).testTag("health_summary"), if (problems == 0) Look.Good else Look.Bad,
+            style = MaterialTheme.typography.titleLarge,
+        )
+        MainButton(stringResource(R.string.test_alarm), onTest, Modifier.padding(horizontal = Look.Margin, vertical = 16.dp))
+        // What needs attention comes first.
+        items.sortedBy { it.ok }.forEach { item -> HealthRow(item) { fix(item) } }
         Section(null, Modifier.padding(top = 4.dp)) {
             Text(stringResource(R.string.phone_steps_why), Modifier.padding(vertical = 12.dp), Look.SoftInk, style = MaterialTheme.typography.bodyMedium)
             SideButton(stringResource(R.string.phone_steps_open), onPhoneSteps, Modifier.fillMaxWidth())
-            MainButton(stringResource(R.string.test_alarm), onTest, Modifier.fillMaxWidth().padding(top = 8.dp))
         }
     }
 }
@@ -92,7 +101,9 @@ private fun HealthRow(item: HealthItem, onFix: () -> Unit) {
             )
             Text(item.detail, color = Look.SoftInk, style = MaterialTheme.typography.bodyMedium)
         }
-        val label = stringResource(R.string.fix) + " " + title
-        SideButton(stringResource(R.string.fix), onFix, Modifier.semantics { contentDescription = label })
+        if (!item.ok && item.fix != null) {
+            val label = stringResource(R.string.fix) + " " + title
+            SideButton(stringResource(R.string.fix), onFix, Modifier.semantics { contentDescription = label })
+        }
     }
 }

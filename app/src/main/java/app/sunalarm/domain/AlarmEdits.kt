@@ -17,9 +17,9 @@ object AlarmEdits {
         return if (today.at(time, zone) > now) today else today.plusDays(1)
     }
 
-    /** False for an alarm that is switched off, and for a one-time alarm whose time has passed. */
+    /** False for an alarm that is switched off, and for a one-time alarm whose only ring has passed or is skipped. */
     fun isOn(alarm: Alarm, now: Instant, zone: ZoneId): Boolean =
-        alarm.enabled && (!alarm.isOnce || onceTrigger(alarm, zone)?.let { it > now } == true)
+        alarm.enabled && (!alarm.isOnce || alarm.skipDate != alarm.onceDate && onceTrigger(alarm, zone)?.let { it > now } == true)
 
     /** The moment of a one-time alarm. Null for every other alarm. */
     fun onceTrigger(alarm: Alarm, zone: ZoneId): Instant? {

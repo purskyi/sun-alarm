@@ -64,7 +64,7 @@ class RandomDataTest {
             val alarm = random.alarm().copy(skipDate = today.plusDays(random.nextLong(0, 9)).takeIf { random.nextBoolean() })
             val handled = today.minusDays(random.nextLong(0, 2)).takeIf { random.nextBoolean() }
             val fallback = random.time()
-            val rings = AlarmCalculator.upcoming(alarm, now, random.place(), zone, fallback, RingPlan.RINGS_KEPT, handled)
+            val rings = AlarmCalculator.upcoming(alarm, now, random.place(), zone, fallback, RingPlan.RINGS_KEPT, handled, pause = null)
             val name = "case $case: $alarm in $zone at $now, handled $handled"
 
             assertEquals(name, RingPlan.RINGS_KEPT, rings.size)
@@ -102,7 +102,7 @@ class RandomDataTest {
                 old,
                 RingPlan(
                     1,
-                    AlarmCalculator.upcoming(alarm, now, place, zone, fallback, RingPlan.RINGS_KEPT, old?.handledDate)
+                    AlarmCalculator.upcoming(alarm, now, place, zone, fallback, RingPlan.RINGS_KEPT, old?.handledDate, pause = null)
                         .map { PlannedRing(it.date, it.trigger) },
                     null, true, 10, 60,
                 ),
@@ -172,7 +172,7 @@ class RandomDataTest {
                 assertTrue(name, value.alarms.all { it.isValid } && value.alarms.size <= Alarm.MAX_ALARMS)
                 value.place?.let { assertTrue(name, it.latitude in -90.0..90.0 && it.longitude in -180.0..180.0) }
                 // What was read must also be usable: this is what runs right after loading.
-                value.alarms.forEach { AlarmCalculator.upcoming(it, Instant.now(), value.place, ZoneId.of("Europe/Kyiv"), value.fallbackTime, 7) }
+                value.alarms.forEach { AlarmCalculator.upcoming(it, Instant.now(), value.place, ZoneId.of("Europe/Kyiv"), value.fallbackTime, 7, pause = null) }
             }
             accept { PlanCodec.decode(random.damage(plans)) }?.forEach {
                 assertTrue(name, (it.alarmId in 1..Alarm.MAX_ID || it.alarmId == RingPlan.TEST_ID) && it.fadeSeconds in 0..Alarm.MAX_FADE)

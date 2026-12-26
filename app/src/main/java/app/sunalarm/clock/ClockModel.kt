@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import app.sunalarm.domain.Countdown
 import app.sunalarm.domain.Stopwatch
 import app.sunalarm.location.City
+import app.sunalarm.ui.SpecialDayStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -76,6 +77,9 @@ class ClockModel(application: Application) : AndroidViewModel(application) {
         mutableStopwatch.value = Stopwatch()
         mutableCities.value = emptyList()
         onTimer { deleteEverything() }
-        viewModelScope.launch(background) { store.delete() }
+        viewModelScope.launch(background) {
+            store.delete()
+            listOf(SpecialDayStore.APP, SpecialDayStore.RINGING).forEach { SpecialDayStore(getApplication(), it).delete() }
+        }
     }
 }

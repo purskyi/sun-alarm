@@ -1,6 +1,7 @@
 package app.sunalarm.data
 
 import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.Pause
 import app.sunalarm.domain.Place
 import app.sunalarm.domain.PlannedRing
 import app.sunalarm.domain.RingPlan
@@ -23,6 +24,10 @@ data class AppSettings(
     val eveningCheck: Boolean = true,
     /** Raises a low alarm volume while an alarm rings, and puts it back afterwards. */
     val loud: Boolean = false,
+    /** No alarm rings on these days. A pause that is over has no effect. */
+    val pause: Pause? = null,
+    /** A silent notice one hour before each alarm, with a button that turns off only that ring. */
+    val earlyNotice: Boolean = false,
 )
 
 /** Alarms that are ringing now. Lets a ring continue after the process or the phone restarts. */
@@ -42,6 +47,7 @@ object SettingsCodec {
         .put("setupDone", settings.setupDone)
         .put("fallback", settings.fallbackTime.toSecondOfDay() / 60)
         .put("evening", settings.eveningCheck).put("loud", settings.loud)
+        .put("early", settings.earlyNotice).putPause(settings.pause)
         .put("alarms", JSONArray(settings.alarms.map(::alarm)))
         .apply {
             settings.place?.let {
@@ -64,6 +70,8 @@ object SettingsCodec {
                 .distinctBy { it.id }.take(Alarm.MAX_ALARMS),
             eveningCheck = json.optBoolean("evening", true),
             loud = json.optBoolean("loud"),
+            pause = json.pause(),
+            earlyNotice = json.optBoolean("early"),
         )
     }
 
@@ -124,7 +132,8 @@ object PlanCodec {
                     .putOpt("sound", plan.soundUri).put("vibrate", plan.vibrate)
                     .put("snooze", plan.snoozeMinutes).put("fade", plan.fadeSeconds)
                     .putOpt("handled", plan.handledDate?.toEpochDay()).putOpt("handledAt", plan.handledAt?.toEpochMilli())
-                    .put("check", plan.check.name).put("loud", plan.loud).put("once", plan.once)
+                    .put("check", plan.check.name).put("loud", plan.loud).put("once", plan.once).putPause(plan.pause)
+                    .putOpt("silencedDay", plan.silenced?.date?.toEpochDay()).putOpt("silencedAt", plan.silenced?.trigger?.toEpochMilli())
                     .apply {
                         plan.snooze?.let {
                             put("snoozeAt", it.until.toEpochMilli())
@@ -139,17 +148,19 @@ object PlanCodec {
     fun decode(text: String): List<RingPlan> =
         JSONObject(text).getJSONArray("plans").objects().mapNotNull(::plan).distinctBy { it.alarmId }
 
+    private fun ring(json: JSONObject, dayKey: String, atKey: String): PlannedRing? {
+        val day = json.optLong(dayKey, Long.MIN_VALUE)
+        val at = json.optLong(atKey, Long.MIN_VALUE)
+        if (day !in 0..MAX_EPOCH_DAY || at !in 0..MAX_EPOCH_SECOND * 1000) return null
+        return PlannedRing(LocalDate.ofEpochDay(day), Instant.ofEpochMilli(at))
+    }
+
     private fun plan(json: JSONObject): RingPlan? {
         val id = json.optInt("id")
         if (id !in 1..Alarm.MAX_ID && id != RingPlan.TEST_ID) return null
         return RingPlan(
             alarmId = id,
-            rings = json.optJSONArray("rings").objects().mapNotNull {
-                val day = it.optLong("day", Long.MIN_VALUE)
-                val at = it.optLong("at", Long.MIN_VALUE)
-                if (day !in 0..MAX_EPOCH_DAY || at !in 0..MAX_EPOCH_SECOND * 1000) return@mapNotNull null
-                PlannedRing(LocalDate.ofEpochDay(day), Instant.ofEpochMilli(at))
-            }.sortedBy { it.trigger },
+            rings = json.optJSONArray("rings").objects().mapNotNull { ring(it, "day", "at") }.sortedBy { it.trigger },
             soundUri = json.string("sound")?.takeIf(Alarm::isAllowedSound),
             vibrate = json.optBoolean("vibrate", true),
             snoozeMinutes = json.optInt("snooze").takeIf { it in Alarm.SNOOZE_CHOICES } ?: 10,
@@ -162,6 +173,8 @@ object PlanCodec {
             loud = json.optBoolean("loud"),
             handledAt = json.optLong("handledAt", -1).takeIf { it in 0..MAX_EPOCH_SECOND * 1000 }?.let(Instant::ofEpochMilli),
             once = json.optBoolean("once"),
+            pause = json.pause(),
+            silenced = ring(json, "silencedDay", "silencedAt"),
         )
     }
 }
@@ -194,6 +207,14 @@ private fun JSONObject.string(key: String): String? = if (isNull(key)) null else
 
 private fun JSONObject.day(key: String): LocalDate? =
     optLong(key, -1).takeIf { it in 0..MAX_EPOCH_DAY }?.let(LocalDate::ofEpochDay)
+
+/** Without a last day, or with impossible days, there is no pause and the alarms ring. */
+private fun JSONObject.pause(): Pause? {
+    return Pause.create(day("pauseFrom") ?: return null, day("pauseUntil") ?: return null)
+}
+
+private fun JSONObject.putPause(pause: Pause?): JSONObject =
+    putOpt("pauseFrom", pause?.from?.toEpochDay()).putOpt("pauseUntil", pause?.until?.toEpochDay())
 
 private fun JSONObject.minuteOfDay(key: String): LocalTime? =
     if (has(key)) optInt(key, -1).takeIf { it in 0..1439 }?.let { LocalTime.of(it / 60, it % 60) } else null
