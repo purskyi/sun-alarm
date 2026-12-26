@@ -37,7 +37,7 @@ class ClockAndTravelTest {
                 missed += PlanRules.missed(it, now)
                 PlanRules.withoutMissed(it, now, zone)
             }
-            plan = PlanRules.refresh(old, alarm, place, zone, fallback, false, now)
+            plan = PlanRules.refresh(old, alarm, place, zone, fallback, false, now, plan?.rings.orEmpty())
         }
 
         /** Sets the clock. The system then delivers an alarm that is due. */
@@ -154,6 +154,12 @@ class ClockAndTravelTest {
             .minBy { it.trigger }
     }
 
+    /** A ring that was less than three hours away still comes at its old moment when its new time has just passed. */
+    private fun Phone.overtaken(before: PlannedRing): PlannedRing? = before.takeIf {
+        it.trigger > now && it.trigger <= now.plus(Duration.ofHours(3)) &&
+            AlarmCalculator.occurrence(alarm, it.date, place, zone, fallback).trigger <= now
+    }
+
     @Test
     fun aYearOfTravelNeverLosesAMorning() {
         val random = Random(2026)
@@ -161,9 +167,10 @@ class ClockAndTravelTest {
             val phone = random.phone()
             val end = phone.now.plus(Duration.ofDays(370))
             var moved = false
+            var kept: PlannedRing? = null
             while (phone.now < end) {
                 // The app remembers the last ring. An older one can only come again after two long flights within hours.
-                val expected = phone.expected { ring ->
+                val expected = kept ?: phone.expected { ring ->
                     phone.rang.lastOrNull()?.let { it.date == ring.date && ring.trigger < it.trigger.plus(Duration.ofHours(12)) } == true
                 }
                 assertEquals("case $case: ${phone.alarm} in ${phone.zone} at ${phone.now}, last ${phone.rang.lastOrNull()}", expected, phone.next)
@@ -172,12 +179,15 @@ class ClockAndTravelTest {
                     moved = true
                     val wait = Duration.between(phone.now, phone.next.trigger).seconds
                     phone.now = phone.now.plusSeconds(random.nextLong(0, wait.coerceAtLeast(1)))
+                    val before = phone.next
                     phone.zone = zones.random(random)
                     if (random.nextBoolean()) phone.place = random.place()
+                    kept = phone.overtaken(before)
                     phone.reschedule()
                 } else {
                     phone.ringNext()
                     moved = false
+                    kept = null
                 }
             }
             assertTrue("case $case", phone.missed.isEmpty())

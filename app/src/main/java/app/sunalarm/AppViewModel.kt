@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import app.sunalarm.alarm.AlarmScheduler
 import app.sunalarm.alarm.Notifications
 import app.sunalarm.alarm.RingService
+import app.sunalarm.alarm.Upcoming
 import app.sunalarm.data.AppSettings
 import app.sunalarm.data.SettingsStore
 import app.sunalarm.data.valueOrNull
@@ -36,8 +37,8 @@ data class UiState(
     val message: Int? = null,
     /** Goes up whenever system alarms were set again. */
     val scheduleVersion: Int = 0,
-    /** The alarm that rings again unless the person says that they are awake. */
-    val waitingForAnswer: Int? = null,
+    /** What is really planned, read from the scheduler. */
+    val upcoming: Upcoming = Upcoming(),
 )
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
@@ -63,9 +64,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             withContext(Dispatchers.IO) {
                 val value = store.load().valueOrNull() ?: AppSettings()
                 scheduler.rescheduleAll()
-                val waiting = scheduler.waitingForAnswer()
+                val upcoming = scheduler.upcoming()
                 mutableState.update {
-                    it.copy(loaded = true, settings = value, scheduleVersion = it.scheduleVersion + 1, waitingForAnswer = waiting)
+                    it.copy(loaded = true, settings = value, scheduleVersion = it.scheduleVersion + 1, upcoming = upcoming)
                 }
                 value
             }
@@ -108,8 +109,16 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun confirmAwake() {
         viewModelScope.launch {
             withContext(Dispatchers.IO) { scheduler.waitingForAnswer()?.let(scheduler::confirmAwake) }
-            mutableState.update { it.copy(waitingForAnswer = null) }
+            readUpcoming()
         }
+    }
+
+    /** A ring, a snooze or a new time zone can change the plan while the app is open. */
+    fun onPlanMayHaveChanged() = viewModelScope.launch { readUpcoming() }
+
+    private suspend fun readUpcoming() = writes.withLock {
+        val upcoming = withContext(Dispatchers.IO) { scheduler.upcoming() }
+        mutableState.update { it.copy(upcoming = upcoming) }
     }
 
     fun finishSetup() = change(afterSave = { scheduler.onAlarmChanged(1) }) { settings ->
@@ -162,6 +171,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun reschedule() {
         viewModelScope.launch {
             withContext(Dispatchers.IO) { scheduler.rescheduleAll() }
+            readUpcoming()
             mutableState.update { it.copy(scheduleVersion = it.scheduleVersion + 1) }
         }
     }
@@ -198,10 +208,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         edit(state.value.settings).also {
                             store.save(it)
                             afterSave(it)
-                        }
+                        } to scheduler.upcoming()
                     }.getOrNull()
                 }
-                if (saved != null) mutableState.update { it.copy(settings = saved) } else show(R.string.save_failed)
+                if (saved != null) {
+                    mutableState.update { it.copy(settings = saved.first, upcoming = saved.second) }
+                } else {
+                    show(R.string.save_failed)
+                }
             }
         }
     }

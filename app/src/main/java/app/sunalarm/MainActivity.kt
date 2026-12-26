@@ -51,6 +51,7 @@ import app.sunalarm.ui.SetupScreen
 import app.sunalarm.ui.StatusIcons
 import app.sunalarm.ui.SunAlarmTheme
 import app.sunalarm.ui.SunColors
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -74,7 +75,17 @@ class MainActivity : ComponentActivity() {
                         startActivity(
                             RingingActivity.intent(this@MainActivity, ring.startedAt, ring.snoozeMinutes, ring.fadeSeconds),
                         )
+                    } else {
+                        model.onPlanMayHaveChanged()
                     }
+                }
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    delay(PLAN_CHECK_MS)
+                    model.onPlanMayHaveChanged()
                 }
             }
         }
@@ -84,6 +95,10 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         model.onOpen()
+    }
+
+    private companion object {
+        const val PLAN_CHECK_MS = 15_000L
     }
 }
 
@@ -109,7 +124,7 @@ private fun SunAlarmRoot(model: AppViewModel) {
     var refresh by remember { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh++ }
     val health = remember(refresh, settings, state.scheduleVersion) { HealthCheck(context).run(settings) }
-    val homeBanners = remember(health, state.waitingForAnswer) { banners(settings, context, state.waitingForAnswer != null) }
+    val homeBanners = remember(health, state.upcoming) { banners(settings, context, state.upcoming.waitingForAnswer != null) }
     val sky = when {
         !settings.setupDone -> 0f
         route == Route.EDIT -> draft?.offsetMinutes?.toFloat()
@@ -138,7 +153,8 @@ private fun SunAlarmRoot(model: AppViewModel) {
             route == Route.EDIT && alarm != null -> EditScreen(
                 alarm, settings, model::setDraft, model::show,
                 onSave = {
-                    model.saveAlarm(alarm)
+                    // The screen shows when it rings, so a saved alarm is on, as in every clock app.
+                    model.saveAlarm(alarm.copy(enabled = true))
                     route = Route.HOME
                 },
                 onDelete = if (alarm.id == 0) {
@@ -166,7 +182,7 @@ private fun SunAlarmRoot(model: AppViewModel) {
                 onBack = { route = Route.SETTINGS },
             )
             else -> HomeScreen(
-                settings, homeBanners,
+                settings, state.upcoming, homeBanners,
                 onBanner = {
                     when (it) {
                         Banner.AWAKE -> model.confirmAwake()

@@ -110,4 +110,11 @@ class CodecsTest {
         listOf("file:///sdcard/a.mp3", "http://example.com/a.mp3", "content://", "", "content://" + "a".repeat(2_000))
             .forEach { assertFalse(it.take(40), Alarm.isAllowedSound(it)) }
     }
+
+    @Test
+    fun aNewAlarmRingsAtSunriseAndSavedAlarmsKeepTheirOffset() {
+        assertEquals(0, Alarm(id = 1).offsetMinutes)
+        val saved = AppSettings(setupDone = true, alarms = listOf(Alarm(id = 1, offsetMinutes = -30), Alarm(id = 2)))
+        assertEquals(listOf(-30, 0), SettingsCodec.decode(SettingsCodec.encode(saved)).alarms.map { it.offsetMinutes })
+    }
 }

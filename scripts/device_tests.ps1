@@ -307,8 +307,11 @@ try {
     if ($Long) {
         Test 'Real 5 min snooze' 'Rings again after 5 min' {
             $at = Plant; Lock-Screen; $null = Ring-Soon $at; $null = Wait-For 8 { Screen-Shown }
-            $b = Bounds 'Snooze'; $null = Sh "input tap $([int](($b[0] + $b[2]) / 2)) $([int](($b[1] + $b[3]) / 2))"
-            $null = Wait-For 8 { -not (Is-Ringing) }; $start = Get-Date; $back = Wait-For 330 { Is-Ringing }
+            $b = Bounds 'Snooze'; if (-not $b) { Start-Sleep 2; $b = Bounds 'Snooze' }
+            if (-not $b) { throw 'the Snooze button was not found on the screen' }
+            $null = Sh "input tap $([int](($b[0] + $b[2]) / 2)) $([int](($b[1] + $b[3]) / 2))"
+            if (-not (Wait-For 8 { -not (Is-Ringing) })) { throw 'still ringing 8 s after the tap on Snooze' }
+            $start = Get-Date; $back = Wait-For 330 { Is-Ringing }
             $s = Wait-Sound; $took = [int]((Get-Date) - $start).TotalSeconds; Dismiss; Unlock
             ($back -and $s -eq 'playing' -and $took -ge 280); "rang again after about $took s, sound: $s"
         }

@@ -20,9 +20,11 @@ import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.PlanRules
 import app.sunalarm.domain.PlannedRing
 import app.sunalarm.domain.RingPlan
+import app.sunalarm.domain.WakeCheck
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -350,5 +352,93 @@ class RingFlowTest {
         saveSettings(Alarm(id = 1, enabled = false))
         scheduler.onAlarmChanged(1)
         assertFalse(scheduler.isArmed(1))
+    }
+
+    @Test
+    fun savingAnAlarmKeepsItsSnooze() {
+        saveSettings(Alarm(id = 1, snoozeMinutes = 5))
+        planDueNow(1)
+        fire(1)
+        waitForRing()
+        command(RingService.ACTION_SNOOZE)
+        waitForSilence()
+        val snooze = checkNotNull(plans().single().snooze)
+        // The person opens the alarm and presses Save, first without a change and then with one.
+        scheduler.onAlarmChanged(1)
+        assertEquals(snooze, plans().single().snooze)
+        saveSettings(Alarm(id = 1, offsetMinutes = 45))
+        scheduler.onAlarmChanged(1)
+        assertEquals(snooze, plans().single().snooze)
+        val next = app.getSystemService(android.app.AlarmManager::class.java).nextAlarmClock.triggerTime
+        assertTrue("The next alarm of the phone is not the snooze", Math.abs(next - snooze.until.toEpochMilli()) < 2_000)
+        // Switching the alarm off still cancels it.
+        saveSettings(Alarm(id = 1, enabled = false))
+        scheduler.onAlarmChanged(1)
+        assertTrue(plans().isEmpty())
+    }
+
+    @Test
+    fun savingAnAlarmKeepsTheRingAfterTheQuestion() {
+        val alarm = Alarm(id = 1, wakeCheck = true, fadeSeconds = 0)
+        planDueNow(1)
+        saveSettings(alarm)
+        PlanStore(app).save(plans().map { it.copy(check = WakeCheck.READY) })
+        fire(1)
+        waitForRing()
+        command(RingService.ACTION_DISMISS)
+        waitForSilence()
+        waitUntil("the question") { plans().single().check == WakeCheck.ASKING }
+        val again = plans().single().snooze
+        scheduler.onAlarmChanged(1)
+        assertEquals(WakeCheck.ASKING, plans().single().check)
+        assertEquals(again, plans().single().snooze)
+        // Without the question the extra ring makes no sense any more.
+        saveSettings(alarm.copy(wakeCheck = false))
+        scheduler.onAlarmChanged(1)
+        assertNull(plans().single().snooze)
+    }
+
+    @Test
+    fun theTestAlarmUsesTheSettingsOfTheAlarm() {
+        saveSettings(Alarm(id = 1))
+        scheduler.scheduleTest(1_500, Alarm(id = 1, vibrate = false, snoozeMinutes = 15, fadeSeconds = 20))
+        waitForRing()
+        val ring = RingService.ring.value!!
+        assertEquals(15 to 20, ring.snoozeMinutes to ring.fadeSeconds)
+        assertEquals(false, scheduler.planFor(RingPlan.TEST_ID).vibrate)
+    }
+
+    @Test
+    fun snoozeStaysWithTheAlarmThatIsLeft() {
+        planDueNow(1, 2)
+        fire(1)
+        fire(2)
+        waitUntil("both alarms") { RingService.ring.value?.alarmIds?.size == 2 }
+        saveSettings(Alarm(id = 2, snoozeMinutes = 5))
+        scheduler.onAlarmChanged(1)
+        RingService.remove(app, 1)
+        waitUntil("one alarm") { RingService.ring.value?.alarmIds?.contains(1) != true }
+        command(RingService.ACTION_SNOOZE)
+        waitForSilence()
+        scheduler.rescheduleAll()
+        assertNotNull(plans().single { it.alarmId == 2 }.snooze)
+    }
+
+    /** One alarm is dismissed at the moment another one starts. */
+    @Test
+    fun anAlarmThatStartsDuringDismissStillRings() {
+        repeat(8) { round ->
+            planDueNow(1)
+            fire(1)
+            waitForRing()
+            command(RingService.ACTION_DISMISS)
+            RingService.start(app, 2)
+            Thread.sleep(700)
+            assertEquals("Round $round", listOf(2), RingService.ring.value?.alarmIds)
+            waitUntil("the sound") { alarmSoundPlaying() }
+            command(RingService.ACTION_DISMISS)
+            waitForSilence()
+            scheduler.cancelEverything()
+        }
     }
 }

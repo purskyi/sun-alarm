@@ -69,6 +69,9 @@ data class RingPlan(
 
         /** After flying west the same date can have a second morning. It counts as a new one from here on. */
         val NEW_MORNING: Duration = Duration.ofHours(12)
+
+        /** A ring this close is kept when a new place or time zone would move it into the past. */
+        val KEEP_AHEAD: Duration = Duration.ofHours(3)
     }
 }
 
@@ -123,12 +126,21 @@ object PlanRules {
         fallback: LocalTime,
         loud: Boolean,
         now: Instant,
+        /** The rings as they were planned, without the estimates of [withoutMissed]. */
+        planned: List<PlannedRing> = old?.rings.orEmpty(),
     ): RingPlan {
         val before = old?.let { plan ->
             withValidMark(plan, now) { AlarmCalculator.occurrence(alarm, it, place, zone, fallback).trigger }
         }
-        val rings = AlarmCalculator.upcoming(alarm, now, place, zone, fallback, RingPlan.RINGS_KEPT, before?.handledDate)
+        // Its new time has just passed without a ring, so it comes at the moment that was planned.
+        val overtaken = planned.filter {
+            it.date != before?.handledDate && it.trigger > now && it.trigger <= now + RingPlan.KEEP_AHEAD &&
+                it.date.dayOfWeek in alarm.days && it.date != alarm.skipDate &&
+                AlarmCalculator.occurrence(alarm, it.date, place, zone, fallback).trigger <= now
+        }
+        val upcoming = AlarmCalculator.upcoming(alarm, now, place, zone, fallback, RingPlan.RINGS_KEPT, before?.handledDate)
             .map { PlannedRing(it.date, it.trigger) }
+        val rings = (overtaken + upcoming).sortedBy { it.trigger }
         val fresh = RingPlan(
             alarm.id, rings, alarm.soundUri, alarm.vibrate, alarm.snoozeMinutes, alarm.fadeSeconds,
             check = if (alarm.wakeCheck) WakeCheck.READY else WakeCheck.OFF, loud = loud,
@@ -162,6 +174,8 @@ object PlanRules {
         val dueNow = old.rings.firstOrNull { it.date != old.handledDate && due(it.trigger, now) == Due.RING }
         val rings = if (dueNow == null) fresh.rings else listOf(dueNow) + fresh.rings.filter { it.date != dueNow.date }
         val check = if (fresh.check == WakeCheck.OFF || old.check == WakeCheck.OFF) fresh.check else old.check
-        return fresh.copy(rings = rings, handledDate = old.handledDate, handledAt = old.handledAt, snooze = old.snooze, check = check)
+        // Without the question, the ring that waits for its answer makes no sense any more.
+        val snooze = old.snooze.takeUnless { old.check == WakeCheck.ASKING && check == WakeCheck.OFF }
+        return fresh.copy(rings = rings, handledDate = old.handledDate, handledAt = old.handledAt, snooze = snooze, check = check)
     }
 }

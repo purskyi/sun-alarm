@@ -103,6 +103,8 @@ object Notifications {
         notify(context, ID_BACKUP, notification)
     }
 
+    fun cancelBackup(context: Context) = manager(context).cancel(ID_BACKUP)
+
     fun showMissed(context: Context, alarmId: Int, at: Instant) {
         val notification = Notification.Builder(context, CHANNEL_MISSED)
             .setSmallIcon(R.drawable.ic_notification)

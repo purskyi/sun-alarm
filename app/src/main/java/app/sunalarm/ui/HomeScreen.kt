@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.sunalarm.R
+import app.sunalarm.alarm.Upcoming
 import app.sunalarm.data.AppSettings
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.AlarmCalculator
@@ -55,6 +56,7 @@ enum class Banner(val text: Int, val action: Int) {
 @Composable
 fun HomeScreen(
     settings: AppSettings,
+    upcoming: Upcoming,
     banners: List<Banner>,
     onBanner: (Banner) -> Unit,
     onEdit: (Alarm?) -> Unit,
@@ -64,13 +66,18 @@ fun HomeScreen(
     val context = LocalContext.current
     val now by currentTime()
     val zone = ZoneId.systemDefault()
-    val rings = remember(settings, now, zone) {
-        settings.alarms.associateWith {
-            AlarmCalculator.upcoming(it, now, settings.place, zone, settings.fallbackTime, 1).firstOrNull()
+    // What the scheduler has planned counts. Only an alarm that has no plan is calculated here.
+    val rings = remember(settings, upcoming, now, zone) {
+        settings.alarms.associateWith { alarm ->
+            upcoming.rings[alarm.id]?.takeIf { alarm.enabled && it.trigger > now }?.let {
+                val fresh = AlarmCalculator.occurrence(alarm, it.date, settings.place, zone, settings.fallbackTime)
+                fresh.copy(trigger = it.trigger, kept = it.trigger != fresh.trigger)
+            } ?: AlarmCalculator.upcoming(alarm, now, settings.place, zone, settings.fallbackTime, 1).firstOrNull()
         }
     }
     val next = rings.entries.filter { it.key.enabled }.mapNotNull { (alarm, ring) -> ring?.let { alarm to it } }
         .minByOrNull { it.second.trigger }
+    val again = upcoming.again?.takeIf { it > now && (next == null || it < next.second.trigger) }
 
     // The sun stands where it is now. Sliding it looks at another hour, and letting go brings it back.
     val today = now.atZone(zone).toLocalDate()
@@ -100,12 +107,26 @@ fun HomeScreen(
         header = { clockSize ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (sliding) formatTime(context, shownTime, zone) else next?.let { dayName(context, it.second, zone) }.orEmpty(),
+                    when {
+                        sliding -> formatTime(context, shownTime, zone)
+                        again != null -> stringResource(R.string.rings_again)
+                        else -> next?.let { dayName(context, it.second, zone) }.orEmpty()
+                    },
                     Modifier.weight(1f).padding(start = Look.Margin), colors.ink, style = MaterialTheme.typography.labelLarge,
                 )
                 WordButton(stringResource(R.string.settings), onSettings, colors.ink)
             }
-            if (next == null) {
+            if (again != null) {
+                val label = stringResource(R.string.next_alarm, formatDayAndTime(context, again, zone))
+                BigClock(
+                    formatTime(context, again, zone), colors.ink, clockSize,
+                    Modifier.testTag("next_time").clearAndSetSemantics { contentDescription = label },
+                )
+                Text(
+                    stringResource(if (upcoming.waitingForAnswer != null) R.string.again_no_answer else R.string.again_snoozed),
+                    Modifier.padding(horizontal = Look.Margin), colors.ink, style = MaterialTheme.typography.titleMedium,
+                )
+            } else if (next == null) {
                 Text(
                     stringResource(R.string.no_alarm_on), Modifier.padding(horizontal = Look.Margin, vertical = 16.dp),
                     colors.ink, style = MaterialTheme.typography.headlineMedium,

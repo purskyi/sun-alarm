@@ -38,21 +38,23 @@ class RingService : Service() {
     private var vibrating = false
     private var wakeLock: PowerManager.WakeLock? = null
     private var volumeBefore: Int? = null
+    private var lastStart = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        lastStart = startId
         val id = intent?.let(::validAlarmId)
         when (intent?.action) {
             ACTION_RING -> if (id != null) ring(id, continued = flags and START_FLAG_REDELIVERY != 0)
             ACTION_CONTINUE -> if (id != null) ring(id, continued = true)
             ACTION_SNOOZE -> if (ringingIds.isNotEmpty()) snooze()
             ACTION_DISMISS -> if (ringingIds.isNotEmpty()) dismissed()
-            ACTION_REMOVE -> if (ringingIds.remove(id) && ringingIds.isEmpty()) finish()
+            ACTION_REMOVE -> if (ringingIds.remove(id)) if (ringingIds.isEmpty()) finish() else keepOthers()
             ACTION_SHOW -> if (ringingIds.isNotEmpty()) showAgain()
             ACTION_CHECK -> if (ringingIds.isEmpty()) closeScreen()
         }
-        if (ringingIds.isEmpty()) stopSelf()
+        if (ringingIds.isEmpty()) stop()
         // After a kill for memory, Android starts the service again with the same alarm.
         return START_REDELIVER_INTENT
     }
@@ -146,6 +148,16 @@ class RingService : Service() {
         finish()
     }
 
+    /** One of several alarms was deleted or switched off. Snooze now belongs to one that is left. */
+    private fun keepOthers() {
+        val current = AlarmScheduler(this).planFor(ringingIds.first())
+        plan = current
+        val ring = ActiveRing(ringingIds.toList(), startedAt, current.snoozeMinutes, current.fadeSeconds, volumeBefore)
+        runCatching { store.saveActive(ring) }
+        mutableRing.value = ring
+        showAgain()
+    }
+
     private fun dismissed() {
         val ids = ringingIds.toList()
         finish()
@@ -168,8 +180,12 @@ class RingService : Service() {
         mutableRing.value = null
         closeScreen()
         stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf()
+        Notifications.cancelBackup(this)
+        stop()
     }
+
+    /** Does nothing when another alarm has been started in the meantime. A plain stopSelf() would cut that one off. */
+    private fun stop() = stopSelf(lastStart)
 
     private fun closeScreen() = sendBroadcast(Intent(ACTION_ENDED).setPackage(packageName))
 

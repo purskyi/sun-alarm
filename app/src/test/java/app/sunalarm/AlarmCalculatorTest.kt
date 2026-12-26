@@ -22,7 +22,7 @@ import java.time.ZoneId
 class AlarmCalculatorTest {
     private val berlin = ZoneId.of("Europe/Berlin")
     private val fallback = LocalTime.of(7, 0)
-    private val alarm = Alarm(id = 1)
+    private val alarm = Alarm(id = 1, offsetMinutes = -30)
 
     private fun place(lat: Double, lon: Double) =
         Place.create(lat, lon, null, Place.Source.MANUAL, Instant.EPOCH, 0)!!

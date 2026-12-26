@@ -24,6 +24,16 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
+/** What comes next, as it is really planned. */
+data class Upcoming(
+    /** The next ordinary ring of each alarm that is on. */
+    val rings: Map<Int, PlannedRing> = emptyMap(),
+    /** When a snoozed alarm, or one that waits for an answer, rings again. */
+    val again: Instant? = null,
+    /** The alarm that rings again unless the person says that they are awake. */
+    val waitingForAnswer: Int? = null,
+)
+
 /**
  * Keeps AlarmManager in step with the saved alarms. Each alarm has its own system alarm.
  * Every method can be called again at any time without creating a second ring.
@@ -38,17 +48,17 @@ class AlarmScheduler(context: Context) {
     fun rescheduleAll() = reschedule(changed = null)
 
     /** The new plan replaces the old one in one step, so an alarm is never missing if the phone kills the app right now. */
-    private fun reschedule(changed: Int?) = synchronized(LOCK) {
+    private fun reschedule(changed: Int?, ringing: Int? = null) = synchronized(LOCK) {
         val now = Instant.now()
         val zone = ZoneId.systemDefault()
         val stored = planStore.load().valueOrNull().orEmpty()
-        val old = stored.filter { it.alarmId != changed }.map { settleMissed(it, now, zone) }
+        val old = stored.map { settleMissed(it, now, zone) }
         val activeIds = planStore.loadActive()?.alarmIds.orEmpty()
 
         val plans = when (val settings = settingsStore.load()) {
-            is Loaded.Value -> plansFrom(settings.value, old, now, zone) + old.filter {
+            is Loaded.Value -> plansFrom(settings.value, stored, old, changed, now, zone) + old.filter {
                 it.alarmId == RingPlan.TEST_ID &&
-                    (it.rings.isNotEmpty() || it.snooze != null || it.alarmId in activeIds)
+                    (it.rings.isNotEmpty() || it.snooze != null || it.alarmId in activeIds || it.alarmId == ringing)
             }
             // Locked, or the settings file is damaged: keep ringing from the plan that already exists.
             Loaded.Unavailable -> old
@@ -62,10 +72,10 @@ class AlarmScheduler(context: Context) {
         planStore.keepReserve()
     }
 
-    /** Forgets old state for an alarm the user has just changed, then recalculates. */
+    /** Calculates the days of an alarm the user has just changed anew. A snooze that is waiting stays. */
     fun onAlarmChanged(id: Int) = synchronized(LOCK) {
-        Notifications.cancelQuestion(context, id)
         reschedule(changed = id)
+        if (waitingForAnswer() != id) Notifications.cancelQuestion(context, id)
     }
 
     fun cancelEverything() = synchronized(LOCK) {
@@ -110,7 +120,7 @@ class AlarmScheduler(context: Context) {
                 }
             }
         }
-        rescheduleAll()
+        reschedule(changed = null, ringing = id)
     }
 
     /**
@@ -167,6 +177,16 @@ class AlarmScheduler(context: Context) {
     /** The alarm that waits for the answer to "Are you awake?", if there is one. */
     fun waitingForAnswer(): Int? = planStore.load().valueOrNull().orEmpty().firstOrNull { it.check == WakeCheck.ASKING }?.alarmId
 
+    /** Read by the screens, so that they show what is planned and not what a new calculation would give. */
+    fun upcoming(): Upcoming {
+        val now = Instant.now()
+        val plans = planStore.load().valueOrNull().orEmpty()
+        val rings = plans.filter { it.alarmId != RingPlan.TEST_ID }.mapNotNull { plan ->
+            plan.rings.firstOrNull { it.date != plan.handledDate }?.let { plan.alarmId to it }
+        }
+        return Upcoming(rings.toMap(), plans.mapNotNull { it.snooze }.minOfOrNull { wallTime(it, now) }, waitingForAnswer())
+    }
+
     /** The next ordinary ring of all alarms. */
     fun nextRing(): Instant? = nextRing(planStore.load().valueOrNull().orEmpty())
 
@@ -205,12 +225,22 @@ class AlarmScheduler(context: Context) {
     /** True when Android still holds a pending system alarm for this id. */
     fun isArmed(id: Int): Boolean = firePendingIntent(id, snooze = false, PendingIntent.FLAG_NO_CREATE) != null
 
-    private fun plansFrom(settings: AppSettings, old: List<RingPlan>, now: Instant, zone: ZoneId): List<RingPlan> =
+    private fun plansFrom(
+        settings: AppSettings,
+        stored: List<RingPlan>,
+        old: List<RingPlan>,
+        changed: Int?,
+        now: Instant,
+        zone: ZoneId,
+    ): List<RingPlan> =
         settings.alarms.filter { it.enabled }.mapNotNull { alarm ->
             val before = old.firstOrNull { it.alarmId == alarm.id }
+            // The days of a changed alarm start afresh, so a later time today still rings.
+            val start = if (alarm.id == changed) before?.copy(rings = emptyList(), handledDate = null, handledAt = null) else before
+            val planned = if (alarm.id == changed) emptyList() else stored.firstOrNull { it.alarmId == alarm.id }?.rings.orEmpty()
             // A mistake in one alarm must not take the others with it.
             runCatching {
-                PlanRules.refresh(before, alarm, settings.place, zone, settings.fallbackTime, settings.loud, now)
+                PlanRules.refresh(start, alarm, settings.place, zone, settings.fallbackTime, settings.loud, now, planned)
             }.getOrDefault(before)
         }
 

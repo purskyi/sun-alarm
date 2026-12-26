@@ -1,5 +1,7 @@
 package app.sunalarm
 
+import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.Place
 import app.sunalarm.domain.PlanRules
 import app.sunalarm.domain.PlanRules.Due
 import app.sunalarm.domain.PlannedRing
@@ -9,8 +11,10 @@ import app.sunalarm.domain.WakeCheck
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 
 class PlanRulesTest {
@@ -107,5 +111,60 @@ class PlanRulesTest {
         val snooze = Snooze(now, 1, 1)
         assertEquals(snooze, PlanRules.merge(plan(snooze = snooze), plan(), now).snooze)
         assertNull(PlanRules.merge(null, plan(), now).snooze)
+    }
+
+    private fun refreshed(old: RingPlan?, at: Instant, place: Place?, zone: ZoneId, alarm: Alarm = Alarm(1)) =
+        PlanRules.refresh(old, alarm, place, zone, LocalTime.of(7, 0), false, at)
+
+    private fun place(lon: Double) = Place.create(52.52, lon, null, Place.Source.DEVICE, Instant.EPOCH, 0)!!
+
+    /** The weekly update of the position can move sunrise from "in five minutes" to "eleven minutes ago". */
+    @Test
+    fun aNewPlaceShortlyBeforeTheAlarmDoesNotSwallowIt() {
+        val old = refreshed(null, now.minusSeconds(8 * 3600), place(13.4), zone)
+        val ring = old.rings.first()
+        val just = ring.trigger.minusSeconds(300)
+        val moved = refreshed(old, just, place(17.4), zone)
+        assertEquals(ring, moved.rings.first())
+        // It stays through every further recalculation, rings once, and tomorrow follows the new place.
+        val again = refreshed(moved, just.plusSeconds(60), place(17.4), zone)
+        assertEquals(ring, again.rings.first())
+        val after = refreshed(PlanRules.afterRing(again, ring.date, zone), ring.trigger, place(17.4), zone)
+        assertEquals(ring.date.plusDays(1), after.rings.first().date)
+        assertEquals(refreshed(null, ring.trigger, place(17.4), zone).rings.first(), after.rings.first())
+    }
+
+    @Test
+    fun aNewTimeZoneShortlyBeforeTheAlarmDoesNotSwallowIt() {
+        val london = ZoneId.of("Europe/London")
+        val sixFifty = today.atTime(6, 50).atZone(london).toInstant()
+        val old = refreshed(null, sixFifty, null, london)
+        assertEquals(sixFifty.plusSeconds(600), old.rings.first().trigger)
+        // In Berlin it is 07:50 now, and seven o'clock has passed.
+        assertEquals(old.rings.first(), refreshed(old, sixFifty, null, zone).rings.first())
+    }
+
+    @Test
+    fun aRingIsNotKeptWhenItsDayIsNoLongerWantedOrFarAhead() {
+        val old = refreshed(null, now.minusSeconds(8 * 3600), place(13.4), zone)
+        val ring = old.rings.first()
+        val just = ring.trigger.minusSeconds(300)
+        val otherDays = Alarm(1, days = DayOfWeek.entries.toSet() - ring.date.dayOfWeek)
+        assertEquals(false, refreshed(old, just, place(17.4), zone, otherDays).rings.any { it.date == ring.date })
+        val skipped = Alarm(1, skipDate = ring.date)
+        assertEquals(false, refreshed(old, just, place(17.4), zone, skipped).rings.any { it.date == ring.date })
+        // Tokyo is eight hours ahead of Berlin: that morning is over there, and the old moment would be in the afternoon.
+        val tokyo = ZoneId.of("Asia/Tokyo")
+        val far = refreshed(null, now.minusSeconds(4 * 3600), null, zone)
+        val there = refreshed(far, far.rings.first().trigger.minusSeconds(4 * 3600), null, tokyo)
+        assertEquals(today.plusDays(1), there.rings.first().date)
+    }
+
+    @Test
+    fun switchingTheQuestionOffCancelsOnlyTheRingThatBelongsToIt() {
+        val snooze = Snooze(now.plusSeconds(300), 1, 1)
+        fun merged(old: WakeCheck) = PlanRules.merge(plan(snooze = snooze).copy(check = old), plan(), now).snooze
+        assertNull(merged(WakeCheck.ASKING))
+        assertEquals(snooze, merged(WakeCheck.READY))
     }
 }

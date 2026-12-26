@@ -43,6 +43,7 @@ fun shortDate(context: Context, date: LocalDate): String = DateTimeFormatter
 fun sunriseLine(context: Context, alarm: Alarm, next: Occurrence, zone: ZoneId, spoken: Boolean = false): String {
     val ring = formatTime(context, next.trigger, zone)
     val sunrise = next.sunrise
+    val kept = context.getString(R.string.kept_time).takeIf { next.kept }
     if (sunrise == null) {
         val reason = context.getString(
             when (next.noSunrise) {
@@ -51,10 +52,10 @@ fun sunriseLine(context: Context, alarm: Alarm, next: Occurrence, zone: ZoneId, 
                 else -> R.string.no_place
             },
         )
-        val detail = limitText(context, next, ring) ?: context.getString(R.string.fallback_used)
+        val detail = kept ?: limitText(context, next, ring) ?: context.getString(R.string.fallback_used)
         return context.getString(if (spoken) R.string.no_sunrise_line_spoken else R.string.no_sunrise_line, reason, ring, detail)
     }
-    val detail = limitText(context, next, ring) ?: offsetText(context, alarm.offsetMinutes)
+    val detail = kept ?: limitText(context, next, ring) ?: offsetText(context, alarm.offsetMinutes)
     return context.getString(
         if (spoken) R.string.sunrise_line_spoken else R.string.sunrise_line,
         formatTime(context, sunrise, zone), ring, detail,

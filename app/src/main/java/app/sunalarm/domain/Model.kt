@@ -50,7 +50,7 @@ data class Place private constructor(
 data class Alarm(
     val id: Int,
     val enabled: Boolean = true,
-    val offsetMinutes: Int = -30,
+    val offsetMinutes: Int = 0,
     val days: Set<DayOfWeek> = DayOfWeek.entries.toSet(),
     val notBefore: LocalTime? = null,
     val notAfter: LocalTime? = null,
@@ -101,4 +101,6 @@ data class Occurrence(
     val sunrise: Instant?,
     val noSunrise: NoSunrise? = null,
     val limitHit: LimitHit? = null,
+    /** True when the planned moment was kept although the place or time zone has changed. */
+    val kept: Boolean = false,
 )

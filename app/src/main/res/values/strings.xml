@@ -38,6 +38,10 @@
     <string name="day_and_time">%1$s, %2$s</string>
 
     <!-- Home -->
+    <string name="rings_again">Rings again</string>
+    <string name="again_snoozed">Snoozed</string>
+    <string name="again_no_answer">If you do not say that you are awake</string>
+    <string name="kept_time">planned before your location or time zone changed</string>
     <string name="next_alarm">Next alarm: %1$s</string>
     <string name="no_alarm_on">No alarm is on</string>
     <string name="add_alarm">Add alarm</string>
@@ -122,7 +126,7 @@
     <string name="allow_notifications">Allow notifications</string>
     <string name="setup_full_screen_why">Your phone also needs permission to open the alarm over the lock screen.</string>
     <string name="allow_full_screen">Allow full-screen alarms</string>
-    <string name="setup_first_alarm">Your first alarm rings 30 min before sunrise, every day. You can change it at any time.</string>
+    <string name="setup_first_alarm">Your first alarm rings at sunrise, every day. You can change it at any time.</string>
     <string name="finish_setup">Start using Sun Alarm</string>
     <string name="next">Next</string>
 

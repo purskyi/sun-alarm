@@ -61,6 +61,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -70,6 +71,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -268,7 +270,7 @@ private fun RoundButton(text: String, onClick: () -> Unit, modifier: Modifier = 
 
 private val PRESS_KEYS = setOf(Key.Enter, Key.NumPadEnter, Key.Spacebar, Key.DirectionCenter)
 
-/** A sun to slide to the right. Switch and keyboard users get it as a normal button. */
+/** A sun to slide to the other side. Switch and keyboard users get it as a normal button. */
 @Composable
 private fun SlideToDismiss(sun: () -> Color, onSlide: (Float) -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.dismiss)
@@ -310,6 +312,8 @@ private fun SlideToDismiss(sun: () -> Color, onSlide: (Float) -> Unit, onDismiss
                         onSlide(moved / limit)
                     },
                     Orientation.Horizontal,
+                    // On a right-to-left phone the sun starts at the right, so sliding to the left counts as forward.
+                    reverseDirection = LocalLayoutDirection.current == LayoutDirection.Rtl,
                     onDragStopped = {
                         if (moved > limit * 0.8f && !done) {
                             done = true

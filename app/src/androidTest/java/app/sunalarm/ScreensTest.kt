@@ -5,7 +5,11 @@ import android.os.SystemClock
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -42,6 +46,10 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.sunalarm.domain.PlannedRing
+import app.sunalarm.ui.formatDayAndTime
+import app.sunalarm.alarm.Upcoming
+import app.sunalarm.alarm.AlarmScheduler
 import app.sunalarm.alarm.RingingScreen
 import app.sunalarm.data.AppSettings
 import app.sunalarm.data.PlanStore
@@ -117,7 +125,7 @@ class ScreensTest {
         waitFor(hasTestTag("next_time"))
         waitUntil("the first alarm") { settings().alarms.size == 1 && plans().single().rings.isNotEmpty() }
         assertEquals(52.52, settings().place!!.latitude, 0.0)
-        assertEquals(-30, settings().alarms.single().offsetMinutes)
+        assertEquals(0, settings().alarms.single().offsetMinutes)
     }
 
     @Test
@@ -142,7 +150,7 @@ class ScreensTest {
 
     @Test
     fun editChangesTheOffsetAndSaves() {
-        saveSettings(Alarm(id = 1))
+        saveSettings(Alarm(id = 1, offsetMinutes = -30))
         open()
         waitFor(hasTestTag("alarm_1"))
         compose.onNodeWithTag("alarm_1").performScrollTo().performClick()
@@ -272,6 +280,40 @@ class ScreensTest {
     }
 
     @Test
+    fun homeShowsAWaitingSnooze() {
+        saveSettings(Alarm(id = 1))
+        AlarmScheduler(app).rescheduleAll()
+        AlarmScheduler(app).snooze(1, 10)
+        val again = checkNotNull(plans().single().snooze).until
+        open()
+        waitFor(hasText(text(R.string.again_snoozed)))
+        waitFor(hasContentDescription(text(R.string.next_alarm, formatDayAndTime(app, again, java.time.ZoneId.systemDefault()))))
+    }
+
+    /** After a new location the scheduler can keep a moment that a fresh calculation would not give. */
+    @Test
+    fun homeShowsWhatIsPlannedAndNotANewCalculation() {
+        open()
+        val soon = Instant.now().plusSeconds(7_200)
+        val day = soon.atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+        val alarm = Alarm(id = 1)
+        val planned = Upcoming(mapOf(1 to PlannedRing(day, soon)))
+        show { HomeScreen(AppSettings(true, berlin, alarms = listOf(alarm)), planned, emptyList(), { }, { }, { }, { }) }
+        val label = text(R.string.next_alarm, formatDayAndTime(app, soon, java.time.ZoneId.systemDefault()))
+        compose.onNodeWithTag("next_time").assert(hasContentDescription(label))
+    }
+
+    @Test
+    fun savingAnAlarmThatIsOffSwitchesItOn() {
+        saveSettings(Alarm(id = 1, enabled = false))
+        open()
+        waitFor(hasTestTag("alarm_1"))
+        compose.onNodeWithTag("alarm_1").performScrollTo().performClick()
+        compose.onNodeWithText(text(R.string.save)).performClick()
+        waitUntil("the alarm to be on") { settings().alarms.single().enabled && plans().singleOrNull()?.rings?.isNotEmpty() == true }
+    }
+
+    @Test
     fun deleteAllMyDataAsksFirstAndGoesBackToSetup() {
         saveSettings(Alarm(id = 1))
         open()
@@ -359,6 +401,36 @@ class ScreensTest {
         compose.runOnIdle { assertEquals(2, dismissed) }
     }
 
+    /** On a phone set to Arabic or Hebrew everything is mirrored, so the sun starts at the right and slides to the left. */
+    @Test
+    fun theSlideWorksOnARightToLeftPhone() {
+        open()
+        var dismissed = 0
+        show {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                RingingScreen(Instant.now(), 10, 60, { }, { }, { dismissed++ })
+            }
+        }
+        compose.onNodeWithTag("dismiss").performTouchInput { down(centerRight.copy(x = right - 30f)); moveBy(-center.copy(y = 0f) / 2f); up() }
+        compose.runOnIdle { assertEquals("A short slide", 0, dismissed) }
+        compose.onNodeWithTag("dismiss").performTouchInput { swipeLeft(startX = right - 30f, endX = 5f, durationMillis = 400) }
+        compose.runOnIdle { assertEquals("A full slide", 1, dismissed) }
+    }
+
+    @Test
+    fun slidingTheSunWorksOnARightToLeftPhone() {
+        open()
+        var alarm = Alarm(id = 1, offsetMinutes = 0)
+        show {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                EditScreen(alarm, AppSettings(true, berlin, alarms = listOf(alarm)), { alarm = it }, { }, { }, null, { }, { })
+            }
+        }
+        // The path of the sun is a picture of the morning and is not mirrored: later is always to the right.
+        compose.onNodeWithTag("offset").performTouchInput { swipeRight(startX = center.x, endX = center.x + width / 5f, durationMillis = 400) }
+        compose.runOnIdle { assertTrue("Offset ${alarm.offsetMinutes}", alarm.offsetMinutes > 0) }
+    }
+
     /** Draws each screen in each size, checks that the main parts can be reached, and saves a picture. */
     @Test
     fun everyScreenFitsEveryDisplay() {
@@ -372,7 +444,7 @@ class ScreensTest {
             "setup" to (@Composable { SetupScreen(null, false, { }, { _, _, _, _ -> true }, { }) } to {
                 compose.onNodeWithText(text(R.string.enter_coordinates)).performScrollTo().assertIsDisplayed()
             }),
-            "home" to (@Composable { HomeScreen(settings, listOf(Banner.AWAKE, Banner.VOLUME), { }, { }, { }, { }) } to {
+            "home" to (@Composable { HomeScreen(settings, Upcoming(), listOf(Banner.AWAKE, Banner.VOLUME), { }, { }, { }, { }) } to {
                 compose.onNodeWithTag("next_time").assertIsDisplayed()
                 compose.onNodeWithText(text(R.string.add_alarm)).assertIsDisplayed()
                 compose.onNodeWithText(text(R.string.awake_yes)).assertIsDisplayed()
