@@ -360,7 +360,7 @@ try {
         $ok; "next ring planned: $ok"
     }
     # Last, because Android remembers a force stop for some seconds even after the app was opened again.
-    Test 'Force stop' 'Android cancels all alarms of the app until it is opened again. No app can avoid this.' {
+    Test 'Force stop' 'Android 14 and newer cancel all alarms of the app until it is opened again. No app can avoid this. On Android 13 the alarm still rang.' {
         $at = Plant; $null = Sh "am force-stop $App"; $late = Ring-Soon $at; Real-Clock
         $null = Sh "am start -W -n $App/$Code.MainActivity"; Start-Sleep 2; $armed = (Sh 'dumpsys alarm') -match "$App"; $null = Sh 'input keyevent KEYCODE_HOME'
         $(if ($armed) { 'expected' } else { $false }); "rang: $($null -ne $late), set again after opening: $([bool]$armed)"

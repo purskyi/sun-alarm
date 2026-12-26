@@ -269,7 +269,7 @@ private fun FiveDays(settings: AppSettings, now: Instant, zone: ZoneId) {
                 val size = TextAutoSize.StepBased(6.sp, 16.sp, 0.5.sp)
                 Text(day, fontWeight = FontWeight.Bold, maxLines = 1, autoSize = size)
                 Text(alarm, maxLines = 1, autoSize = size)
-                Text("↑ $rise", color = Look.SoftInk, maxLines = 1, autoSize = TextAutoSize.StepBased(7.sp, 13.sp, 0.5.sp))
+                Text("↑ $rise", color = Look.SoftInk, maxLines = 1, autoSize = TextAutoSize.StepBased(6.sp, 13.sp, 0.5.sp))
             }
         }
     }

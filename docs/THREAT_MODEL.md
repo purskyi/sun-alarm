@@ -77,5 +77,5 @@ Out of scope: a rooted phone, a hacked Android system, and a person who knows th
   intent is not possible. The intents carry only this app's package name or the current sound address.
 - **Phone makers can stop apps.** Samsung, Xiaomi and others have their own battery rules that no app can read. The health check
   has steps for each maker, and it shows how late the last alarm came. The test button cannot show what happens after a whole night.
-- **Force stop.** After "Force stop" Android cancels all alarms of an app until it is opened again. No app can avoid this. When it is opened, Home says that the alarm was removed and set again.
+- **Force stop.** After "Force stop" Android 14 and newer cancel all alarms of an app until it is opened again. No app can avoid this. On the Android 13 emulator the alarm still rang. When it is opened, Home says that the alarm was removed and set again.
 - **A volume of zero or total silence.** The app cannot be louder than the person allowed. It warns and vibrates where Android lets it.
