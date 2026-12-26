@@ -11,13 +11,14 @@ import android.net.Uri
 import app.sunalarm.MainActivity
 import app.sunalarm.R
 import app.sunalarm.ui.formatTime
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 
 object Notifications {
     const val CHANNEL_RINGING = "ringing"
     const val CHANNEL_MISSED = "missed"
-    private const val CHANNEL_BACKUP = "backup"
+    const val CHANNEL_BACKUP = "backup"
     const val CHANNEL_QUESTION = "question"
     const val CHANNEL_EVENING = "evening"
     const val ID_RINGING = 1
@@ -26,8 +27,10 @@ object Notifications {
     private const val ID_MISSED_BASE = 100
     private const val ID_QUESTION_BASE = 20_000
 
-    fun bundledSound(context: Context): Uri = Uri.Builder().scheme("android.resource")
-        .authority(context.packageName).appendPath(R.raw.sunrise.toString()).build()
+    fun bundledSound(context: Context): Uri = rawSound(context, R.raw.sunrise)
+
+    fun rawSound(context: Context, id: Int): Uri = Uri.Builder().scheme("android.resource")
+        .authority(context.packageName).appendPath(id.toString()).build()
 
     fun createChannels(context: Context) {
         val ringing = NotificationChannel(
@@ -61,14 +64,14 @@ object Notifications {
         manager(context).createNotificationChannels(listOf(ringing, backup, missed, question, evening))
     }
 
-    fun ringing(context: Context, startedAt: Instant, snoozeMinutes: Int, fadeSeconds: Int): Notification {
+    fun ringing(context: Context, startedAt: Instant, snoozeMinutes: Int, fadeSeconds: Int, title: String): Notification {
         val fullScreen = PendingIntent.getActivity(
-            context, 1, RingingActivity.intent(context, startedAt, snoozeMinutes, fadeSeconds),
+            context, 1, RingingActivity.intent(context, startedAt, snoozeMinutes, fadeSeconds, title),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         return Notification.Builder(context, CHANNEL_RINGING)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(context.getString(R.string.ringing_title))
+            .setContentTitle(title)
             .setContentText(formatTime(context, startedAt, ZoneId.systemDefault()))
             .setCategory(Notification.CATEGORY_ALARM)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -105,13 +108,29 @@ object Notifications {
 
     fun cancelBackup(context: Context) = manager(context).cancel(ID_BACKUP)
 
-    fun showMissed(context: Context, alarmId: Int, at: Instant) {
+    /** [reason] is a text with the time in it: did it ring in vain, was it cut off, or did it not ring at all? */
+    fun showMissed(context: Context, alarmId: Int, at: Instant, reason: Int) {
+        val text = context.getString(reason, formatTime(context, at, ZoneId.systemDefault()))
         val notification = Notification.Builder(context, CHANNEL_MISSED)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.missed_title))
-            .setContentText(
-                context.getString(R.string.missed_text, formatTime(context, at, ZoneId.systemDefault())),
-            )
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setContentIntent(openApp(context))
+            .build()
+        notify(context, ID_MISSED_BASE + alarmId, notification)
+    }
+
+    /** The alarm rings, but the phone delivered it late. Takes the place of a missed-alarm notification for the same alarm. */
+    fun showLate(context: Context, alarmId: Int, planned: Instant, delay: Duration) {
+        val time = formatTime(context, planned, ZoneId.systemDefault())
+        val text = context.getString(R.string.late_text, time, delay.toMinutes().toInt())
+        val notification = Notification.Builder(context, CHANNEL_MISSED)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.late_title))
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
             .setAutoCancel(true)
             .setContentIntent(openApp(context))
             .build()

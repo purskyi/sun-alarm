@@ -8,20 +8,24 @@ import android.content.Intent
 import android.os.SystemClock
 import android.provider.Settings
 import app.sunalarm.MainActivity
+import app.sunalarm.R
+import app.sunalarm.alarm.AlarmReceiver.Companion.carry
 import app.sunalarm.data.AppSettings
 import app.sunalarm.data.Loaded
+import app.sunalarm.data.PhoneLogStore
 import app.sunalarm.data.PlanStore
 import app.sunalarm.data.SettingsStore
 import app.sunalarm.data.valueOrNull
 import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.AlarmEdits
 import app.sunalarm.domain.PlanRules
 import app.sunalarm.domain.PlannedRing
+import app.sunalarm.domain.Promise
 import app.sunalarm.domain.RingPlan
 import app.sunalarm.domain.Snooze
 import app.sunalarm.domain.WakeCheck
 import java.time.Duration
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 
 /** What comes next, as it is really planned. */
@@ -32,7 +36,13 @@ data class Upcoming(
     val again: Instant? = null,
     /** The alarm that rings again unless the person says that they are awake. */
     val waitingForAnswer: Int? = null,
-)
+    /** Alarms that ring again after Snooze, or without an answer. */
+    val snoozed: Set<Int> = emptySet(),
+) {
+    /** The switch on Home. A one-time alarm stays on until its snooze is over, or until a ring that a new time zone delayed. */
+    fun showsOn(alarm: Alarm, now: Instant, zone: ZoneId): Boolean =
+        AlarmEdits.isOn(alarm, now, zone) || alarm.enabled && (alarm.id in rings || alarm.id in snoozed)
+}
 
 /**
  * Keeps AlarmManager in step with the saved alarms. Each alarm has its own system alarm.
@@ -85,6 +95,7 @@ class AlarmScheduler(context: Context) {
         setHelper(AlarmReceiver.ACTION_EVENING, 0, null)
         planStore.delete()
         settingsStore.delete()
+        PhoneLogStore(context).delete()
     }
 
     fun scheduleTest(delayMs: Long, base: Alarm) = synchronized(LOCK) {
@@ -102,47 +113,59 @@ class AlarmScheduler(context: Context) {
      * Called when the system alarm fires. [startRinging] runs before anything is written,
      * so a storage problem can never prevent the sound.
      */
-    fun onFired(id: Int, planned: PlannedRing?, startRinging: (Int) -> Unit) = synchronized(LOCK) {
-        val stored = planStore.load()
-        if (stored !is Loaded.Value) {
-            // The plan is damaged or gone, yet the system says an alarm is due. Ring with safe defaults.
-            startRinging(id)
-            keepRingingDaily(id)
-        } else {
-            val plan = stored.value.firstOrNull { it.alarmId == id }
-            when {
-                plan != null && planned != null && isLost(plan, planned) ->
-                    fire(plan.copy(rings = listOf(planned) + plan.rings.filter { it.date != planned.date }), stored.value, startRinging)
-                plan != null -> fire(plan, stored.value, startRinging)
+    fun onFired(id: Int, planned: PlannedRing?, promise: Promise? = null, startRinging: (Int) -> Unit) {
+        // Measured first, because waiting for the lock is not the fault of the phone.
+        val delay = promise?.delay(Instant.now(), SystemClock.elapsedRealtime(), bootCount())
+        val limit = PlanRules.lateLimit(delay)
+        synchronized(LOCK) {
+            val stored = planStore.load()
+            val plan = stored.valueOrNull()?.firstOrNull { it.alarmId == id }
+            val rang = when {
+                stored !is Loaded.Value -> {
+                    // The plan is damaged or gone, yet the system says an alarm is due. Ring with safe defaults.
+                    startRinging(id)
+                    keepRingingDaily(id)
+                    true
+                }
+                plan != null && planned != null && isLost(plan, planned, limit) ->
+                    fire(plan.copy(rings = listOf(planned) + plan.rings.filter { it.date != planned.date }), stored.value, limit, startRinging)
+                plan != null -> fire(plan, stored.value, limit, startRinging)
                 planned != null && isWanted(id) -> {
                     val lost = defaultPlan(id).copy(rings = listOf(planned))
-                    fire(lost, stored.value + lost, startRinging)
+                    fire(lost, stored.value + lost, limit, startRinging)
                 }
+                else -> false
+            }
+            reschedule(changed = null, ringing = id)
+            if (promise != null && delay != null) {
+                val first = planned != null && PlanRules.isFirstDelivery(plan, planned, rang) && isWanted(id)
+                if (first) runCatching { PhoneLogStore(context).addDelay(delay) }
+                if (rang && delay >= Promise.WORTH_TELLING) Notifications.showLate(context, id, promise.at, delay)
+                if (first && !rang) Notifications.showMissed(context, id, promise.at, R.string.missed_too_late)
             }
         }
-        reschedule(changed = null, ringing = id)
     }
 
     /**
      * An old plan can stay behind when the storage was full. The system alarm carries its own time,
      * so a ring that is missing from the plan still rings.
      */
-    private fun isLost(plan: RingPlan, planned: PlannedRing): Boolean = plan.alarmId != RingPlan.TEST_ID &&
-        planned.date != plan.handledDate && isWanted(plan.alarmId) &&
-        plan.rings.none { it.date == planned.date && PlanRules.due(it.trigger, Instant.now().plusSeconds(1)) == PlanRules.Due.RING }
+    private fun isLost(plan: RingPlan, planned: PlannedRing, limit: Duration): Boolean = plan.alarmId != RingPlan.TEST_ID &&
+        isWanted(plan.alarmId) && PlanRules.isLost(plan, planned, Instant.now().plusSeconds(1), limit)
 
     /** False only when the settings can be read and say that this alarm is off or gone. */
     private fun isWanted(id: Int): Boolean =
         settingsStore.load().valueOrNull()?.alarms?.any { it.id == id && it.enabled } != false
 
-    private fun fire(plan: RingPlan, all: List<RingPlan>, startRinging: (Int) -> Unit) {
+    /** Returns false when nothing is due. */
+    private fun fire(plan: RingPlan, all: List<RingPlan>, limit: Duration, startRinging: (Int) -> Unit): Boolean {
         // System alarms can arrive a moment before the wall clock shows the exact time.
         val now = Instant.now().plusSeconds(1)
         val ring = plan.rings.firstOrNull {
-            it.date != plan.handledDate && PlanRules.due(it.trigger, now) == PlanRules.Due.RING
+            it.date != plan.handledDate && PlanRules.due(it.trigger, now, limit) == PlanRules.Due.RING
         }
-        val snoozeDue = plan.snooze?.let { PlanRules.due(wallTime(it, now), now) == PlanRules.Due.RING } == true
-        if (ring == null && !snoozeDue) return
+        val snoozeDue = plan.snooze?.let { PlanRules.snoozeDue(plan.check, wallTime(it, now), now, limit) == PlanRules.Due.RING } == true
+        if (ring == null && !snoozeDue) return false
 
         startRinging(plan.alarmId)
         Notifications.cancelQuestion(context, plan.alarmId)
@@ -153,6 +176,7 @@ class AlarmScheduler(context: Context) {
             if (plan.alarmId == RingPlan.TEST_ID) next = next.copy(rings = emptyList())
         }
         savePlans(all.map { if (it.alarmId == plan.alarmId) next else it })
+        return true
     }
 
     /** With a damaged plan and locked settings, the same time every day is better than no alarm at all. */
@@ -184,14 +208,32 @@ class AlarmScheduler(context: Context) {
         val rings = plans.filter { it.alarmId != RingPlan.TEST_ID }.mapNotNull { plan ->
             plan.rings.firstOrNull { it.date != plan.handledDate }?.let { plan.alarmId to it }
         }
-        return Upcoming(rings.toMap(), plans.mapNotNull { it.snooze }.minOfOrNull { wallTime(it, now) }, waitingForAnswer())
+        val snoozed = plans.filter { it.snooze != null }
+        return Upcoming(
+            rings.toMap(), snoozed.mapNotNull { it.snooze }.minOfOrNull { wallTime(it, now) }, waitingForAnswer(),
+            snoozed.map { it.alarmId }.toSet(),
+        )
     }
 
     /** The next ordinary ring of all alarms. */
     fun nextRing(): Instant? = nextRing(planStore.load().valueOrNull().orEmpty())
 
-    private fun nextRing(plans: List<RingPlan>): Instant? = plans.filter { it.alarmId != RingPlan.TEST_ID }
-        .mapNotNull { plan -> plan.rings.firstOrNull { it.date != plan.handledDate }?.trigger }.minOrNull()
+    private fun nextRing(plans: List<RingPlan>): Instant? = ordinaryRings(plans).minOrNull()
+
+    private fun ordinaryRings(plans: List<RingPlan>): List<Instant> = plans.filter { it.alarmId != RingPlan.TEST_ID }
+        .flatMap { plan -> plan.rings.filter { it.date != plan.handledDate } }.map { it.trigger }
+
+    /**
+     * True when Android no longer holds the next system alarm of the stored plan, for example because a battery manager
+     * stopped the app. Only useful before [rescheduleAll], which sets it again.
+     */
+    fun systemAlarmIsLost(): Boolean = synchronized(LOCK) {
+        val now = Instant.now()
+        val armed = planStore.load().valueOrNull().orEmpty().flatMap { plan ->
+            listOfNotNull(plan.rings.firstOrNull { it.date != plan.handledDate }?.trigger, plan.snooze?.let { wallTime(it, now) })
+        }
+        PlanRules.systemAlarmIsLost(armed, alarmManager.nextAlarmClock?.let { Instant.ofEpochMilli(it.triggerTime) }, now)
+    }
 
     fun askIfAwake(id: Int) = synchronized(LOCK) {
         val plan = planStore.load().valueOrNull()?.firstOrNull { it.alarmId == id && it.check == WakeCheck.ASKING }
@@ -241,6 +283,10 @@ class AlarmScheduler(context: Context) {
             // A mistake in one alarm must not take the others with it.
             runCatching {
                 PlanRules.refresh(start, alarm, settings.place, zone, settings.fallbackTime, settings.loud, now, planned)
+                    .also { plan ->
+                        PlanRules.overtaken(planned, alarm, plan, zone, now)
+                            ?.let { Notifications.showMissed(context, alarm.id, it, R.string.missed_overtaken) }
+                    }
             }.getOrDefault(before)
         }
 
@@ -254,7 +300,7 @@ class AlarmScheduler(context: Context) {
         // The person had already dismissed the alarm when the question was asked, so nothing was missed.
         val latest = (missed.map { it.trigger } + listOfNotNull(snooze?.until.takeIf { !question })).maxOrNull()
         if (latest != null) {
-            Notifications.showMissed(context, plan.alarmId, latest)
+            Notifications.showMissed(context, plan.alarmId, latest, R.string.missed_silent)
             if (plan.alarmId == RingPlan.TEST_ID) result = result.copy(rings = emptyList())
         }
         return result
@@ -264,11 +310,16 @@ class AlarmScheduler(context: Context) {
         val next = plan.rings.firstOrNull { it.date != plan.handledDate }
         val ring = next?.trigger
         val snooze = plan.snooze?.let { wallTime(it, now) }
-        set(plan.alarmId, snooze = false, ring, now, next?.date)
-        set(plan.alarmId, snooze = true, snooze, now)
+        // A time that has already passed says nothing about how late the phone delivers.
+        val promise = { at: Instant? -> at?.takeIf { it > now }?.let(::promiseFor) }
+        set(plan.alarmId, snooze = false, ring, now, next, promise(ring))
+        set(plan.alarmId, snooze = true, snooze, now, promise = promise(snooze))
         // A second system alarm one minute later. It moves on when the first one worked, and rings when that one got lost.
-        val first = listOfNotNull(ring, snooze).minOrNull()?.let { maxOf(it, now) }
-        setHelper(AlarmReceiver.ACTION_FIRE_AGAIN, plan.alarmId, first?.plusSeconds(60))
+        val first = listOfNotNull(ring, snooze).minOrNull()
+        setHelper(
+            AlarmReceiver.ACTION_FIRE_AGAIN, plan.alarmId, first?.let { maxOf(it, now) }?.plusSeconds(60),
+            next?.takeIf { it.trigger == first }, promise(first),
+        )
         val question = snooze?.takeIf { plan.check == WakeCheck.ASKING }?.minus(RingPlan.ASK_WAIT)?.takeIf { it > now }
         setHelper(AlarmReceiver.ACTION_ASK, plan.alarmId, question)
     }
@@ -276,7 +327,7 @@ class AlarmScheduler(context: Context) {
     private fun armEveningCheck(plans: List<RingPlan>, now: Instant) {
         // Before the first unlock the choice of the person is not readable, so nothing changes.
         val wanted = settingsStore.load().valueOrNull()?.eveningCheck ?: return
-        setHelper(AlarmReceiver.ACTION_EVENING, 0, if (wanted) PlanRules.eveningCheck(nextRing(plans), now) else null)
+        setHelper(AlarmReceiver.ACTION_EVENING, 0, if (wanted) PlanRules.nextEveningCheck(ordinaryRings(plans), now) else null)
     }
 
     /**
@@ -295,7 +346,7 @@ class AlarmScheduler(context: Context) {
             if (age < RingService.RING_LIMIT_MS) {
                 active.alarmIds.forEach(startRinging)
             } else {
-                Notifications.showMissed(context, id, active.startedAt)
+                Notifications.showMissed(context, id, active.startedAt, R.string.missed_cut_off)
                 AlarmVolume.restore(context, active.volumeBefore)
                 planStore.saveActive(null)
             }
@@ -305,9 +356,10 @@ class AlarmScheduler(context: Context) {
 
     /** System alarms beside the ring itself. They are not shown as the next alarm of the phone. */
     @SuppressLint("MissingPermission") // USE_EXACT_ALARM is granted at install and cannot be switched off.
-    private fun setHelper(action: String, id: Int, at: Instant?) {
+    private fun setHelper(action: String, id: Int, at: Instant?, planned: PlannedRing? = null, promise: Promise? = null) {
         val flag = if (at == null) PendingIntent.FLAG_NO_CREATE else PendingIntent.FLAG_UPDATE_CURRENT
         val intent = Intent(context, AlarmReceiver::class.java).setAction(action).putExtra(AlarmReceiver.EXTRA_ID, id)
+            .carry(planned, promise)
         val pending = PendingIntent.getBroadcast(context, id, intent, flag or PendingIntent.FLAG_IMMUTABLE) ?: return
         if (at == null) {
             alarmManager.cancel(pending)
@@ -318,7 +370,7 @@ class AlarmScheduler(context: Context) {
     }
 
     @SuppressLint("MissingPermission") // USE_EXACT_ALARM is granted at install and cannot be switched off.
-    private fun set(id: Int, snooze: Boolean, at: Instant?, now: Instant, day: LocalDate? = null) {
+    private fun set(id: Int, snooze: Boolean, at: Instant?, now: Instant, planned: PlannedRing? = null, promise: Promise? = null) {
         if (at == null) {
             cancel(id, snooze)
             return
@@ -327,8 +379,7 @@ class AlarmScheduler(context: Context) {
         val show = PendingIntent.getActivity(
             context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
         )
-        val planned = day?.let { PlannedRing(it, at) }
-        val fire = checkNotNull(firePendingIntent(id, snooze, PendingIntent.FLAG_UPDATE_CURRENT, planned))
+        val fire = checkNotNull(firePendingIntent(id, snooze, PendingIntent.FLAG_UPDATE_CURRENT, planned, promise))
         alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(trigger, show), fire)
     }
 
@@ -347,12 +398,22 @@ class AlarmScheduler(context: Context) {
         }
     }
 
-    private fun firePendingIntent(id: Int, snooze: Boolean, flag: Int, planned: PlannedRing? = null) = PendingIntent.getBroadcast(
+    private fun firePendingIntent(
+        id: Int,
+        snooze: Boolean,
+        flag: Int,
+        planned: PlannedRing? = null,
+        promise: Promise? = null,
+    ) = PendingIntent.getBroadcast(
         context,
         id * 2 + if (snooze) 1 else 0,
-        AlarmReceiver.fireIntent(context, id, planned),
+        AlarmReceiver.fireIntent(context, id, planned, promise),
         flag or PendingIntent.FLAG_IMMUTABLE,
     )
+
+    /** The same moment on both clocks of the phone. */
+    private fun promiseFor(at: Instant) =
+        Promise(at, SystemClock.elapsedRealtime() + Duration.between(Instant.now(), at).toMillis(), bootCount())
 
     private fun savePlans(plans: List<RingPlan>) {
         // A full disk must not stop the system alarms from being set.

@@ -139,6 +139,38 @@ Notes
 | Reduced motion | 14 | Final picture at once | Looked at by hand |
 | TalkBack itself | none | See the manual checklist, step 20 | **Not tested** |
 
+### 10. Clock, timer, stopwatch, longest and shortest day
+
+Added on 26 December 2026. On the PC: **88 of 88 unit tests** passed (21 of them new), lint for release without errors, the manifest check
+without a new permission, and an unsigned release build. **`ClockTest` compiles and has not been run on any emulator or phone**, and nobody has seen
+these screens in the running app yet. The results in the summary above are from before this change.
+
+| Scenario | Android | Expected result | Test name |
+|---|---|---|---|
+| Moments of the solstices 2024 to 2026 | PC | Within 20 minutes of the published ones | `SolsticeTest.solsticesMatchThePublishedMoments` |
+| Both halves of the earth, equator, polar circles | PC | Right day, no day, or no sunset and sunrise | `SolsticeTest` |
+| Timer and stopwatch: pause, restart, clock change, laps | PC | Time stays right | `TimerAndStopwatchTest` |
+| Time zone of every city | PC | Exists and has the right difference | `CityZonesTest` |
+| Timer rings, stops, one more minute | not run | Sound starts and ends | `ClockTest.theTimerRingsAtItsEndAndStops`, `oneMoreMinuteStopsTheSoundAndRunsOn` |
+| Timer and alarm together | not run | The alarm rings, the timer waits | `ClockTest.anAlarmSilencesTheTimerAndNotTheOtherWayRound`, `aTimerThatEndsDuringAnAlarmStaysQuiet` |
+| New screens on 7 displays | not run | Nothing important cut off | `ClockTest.theNewScreensFitEveryDisplay` |
+| Timer in Doze, after a restart, after a kill | none | See the manual checklist, steps 33 to 37 | **Not tested** |
+
+### 11. Phone makers (added on 26 December 2026)
+
+Run on the PC only. The tests in `PhoneMakersTest` are written and compile, but **they have not run on an emulator or a phone yet**.
+
+| Scenario | Android | Expected result | Test name |
+|---|---|---|---|
+| Delivered 29, 31, 180 and 181 minutes late | PC | Rings up to 3 hours | `LatePhoneTest.aRingThatThePhoneDeliversLateStillRingsForThreeHours` |
+| The same with a changed clock or a restart | PC | Rings up to 30 minutes, then missed | `LatePhoneTest.aChangedClockKeepsTheShortLimit`, `aRestartKeepsTheShortLimit` |
+| Another alarm fires on time | PC | An old ring does not come back | `LatePhoneTest.calculatingAgainNeverBringsBackARingFromHoursAgo` |
+| Both system alarms of one ring come late | PC | Counted once | `LatePhoneTest.oneRingCountsOnce` |
+| System alarm gone: none, earlier, same, later | PC | Noticed only when none or a later one is left | `LatePhoneTest.aLostSystemAlarmIsNoticed` |
+| Late alarms during travel, 40,000 random cases | PC | No ring comes twice | `LateTravelTest.noMorningRingsTwiceOnALatePhoneThatTravels` |
+| Maker names, also unknown ones | PC | The right steps | `LatePhoneTest.theMakerIsFoundByItsFirstWord` |
+| Rings, notifications, buttons and screens of all this | none | See the names in the class | `PhoneMakersTest`, **not run** |
+
 ## Expected limits
 
 - **Strict audio mode on Android 17** (`adb shell cmd audio set-enable-hardening enable`; on the emulator image used here only

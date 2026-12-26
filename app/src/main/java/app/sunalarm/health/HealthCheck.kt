@@ -17,7 +17,12 @@ import app.sunalarm.R
 import app.sunalarm.alarm.AlarmScheduler
 import app.sunalarm.alarm.Notifications
 import app.sunalarm.data.AppSettings
+import app.sunalarm.data.PhoneLog
+import app.sunalarm.data.PhoneLogStore
+import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.AlarmEdits
 import app.sunalarm.ui.formatDayAndTime
+import java.time.Instant
 import java.time.ZoneId
 
 /** What the Fix button does. */
@@ -27,6 +32,7 @@ sealed interface Fix {
     data object RaiseVolume : Fix
     data object ChoosePlace : Fix
     data object Reschedule : Fix
+    data object PhoneSteps : Fix
 }
 
 data class HealthItem(val title: Int, val ok: Boolean, val detail: String, val fix: Fix)
@@ -37,12 +43,17 @@ class HealthCheck(private val context: Context) {
 
     fun run(settings: AppSettings): List<HealthItem> = listOfNotNull(
         notificationItem(), fullScreenItem(), exactAlarmItem(), volumeItem(), doNotDisturbItem(),
-        batteryItem(), backgroundItem(), storageItem(), placeItem(settings), nextAlarmItem(settings),
+        batteryItem(), backgroundItem(), unusedItem(), storageItem(), placeItem(settings), nextAlarmItem(settings), lastAlarmItem(),
     )
 
     /** Only the problems that can really silence or stop an alarm. Battery optimization alone does not stop setAlarmClock. */
     fun serious(settings: AppSettings): List<HealthItem> = run(settings).filter {
-        !it.ok && (it.title in SERIOUS || it.title == R.string.health_next && settings.alarms.any { alarm -> alarm.enabled })
+        !it.ok && (it.title in SERIOUS || it.title == R.string.health_next && alarmsOn(settings).isNotEmpty())
+    }
+
+    private fun alarmsOn(settings: AppSettings): List<Alarm> {
+        val upcoming = AlarmScheduler(context).upcoming()
+        return settings.alarms.filter { AlarmEdits.isOn(it, Instant.now(), ZoneId.systemDefault()) || it.enabled && it.id in upcoming.rings }
     }
 
     private fun notificationItem(): HealthItem {
@@ -106,6 +117,12 @@ class HealthCheck(private val context: Context) {
         R.string.health_background_ok, R.string.health_background_bad, Fix.Open(appDetails()),
     )
 
+    /** Android 12 and later stop apps that nobody has used for months. Daily users are safe, so this is never serious. */
+    private fun unusedItem(): HealthItem = item(
+        R.string.health_unused, context.packageManager.isAutoRevokeWhitelisted,
+        R.string.health_unused_ok, R.string.health_unused_bad, Fix.Open(PhoneMaker.appInfo(context.packageName)),
+    )
+
     private fun storageItem(): HealthItem = item(
         R.string.health_storage, context.filesDir.usableSpace > ENOUGH_STORAGE,
         R.string.health_storage_ok, R.string.health_storage_bad, Fix.Open(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)),
@@ -118,7 +135,7 @@ class HealthCheck(private val context: Context) {
 
     private fun nextAlarmItem(settings: AppSettings): HealthItem {
         val scheduler = AlarmScheduler(context)
-        val enabled = settings.alarms.filter { it.enabled }
+        val enabled = alarmsOn(settings)
         val next = scheduler.nextRing()
         val ok = enabled.isNotEmpty() && next != null && enabled.all { scheduler.isArmed(it.id) }
         val detail = when {
@@ -127,6 +144,20 @@ class HealthCheck(private val context: Context) {
             else -> context.getString(R.string.health_next_bad)
         }
         return HealthItem(R.string.health_next, ok, detail, Fix.Reschedule)
+    }
+
+    /** The battery rules of a phone maker cannot be read, but what they do to an alarm can be measured. */
+    private fun lastAlarmItem(): HealthItem? {
+        val log = PhoneLogStore(context).load()
+        val last = log.delays.lastOrNull() ?: return null
+        val ok = !PhoneLog.isLate(last)
+        val minutes = (last / 60).toInt()
+        val detail = when {
+            ok -> context.getString(R.string.health_last_ok)
+            log.delays.size == 1 -> context.getString(R.string.health_last_bad, minutes)
+            else -> context.getString(R.string.health_last_bad_count, minutes, log.delays.size, log.lateCount)
+        }
+        return HealthItem(R.string.health_last, ok, detail, Fix.PhoneSteps)
     }
 
     private fun item(title: Int, ok: Boolean, good: Int, bad: Int, fix: Fix) =
@@ -139,8 +170,7 @@ class HealthCheck(private val context: Context) {
     private fun fullScreenSettings() =
         Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.fromParts("package", context.packageName, null))
 
-    private fun appDetails() =
-        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+    private fun appDetails() = PhoneMaker.appInfo(context.packageName)
 
     private companion object {
         const val ENOUGH_STORAGE = 10_000_000L

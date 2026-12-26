@@ -3,10 +3,12 @@ package app.sunalarm.alarm
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import app.sunalarm.R
 import app.sunalarm.data.PlanStore
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.PlanRules
 import app.sunalarm.domain.PlannedRing
+import app.sunalarm.domain.Promise
 import app.sunalarm.domain.RingPlan
 import app.sunalarm.health.EveningCheck
 import java.time.Instant
@@ -20,7 +22,7 @@ class AlarmReceiver : BroadcastReceiver() {
         val scheduler = AlarmScheduler(context)
         when (intent.action) {
             ACTION_FIRE, ACTION_FIRE_AGAIN -> validAlarmId(intent)?.let { id ->
-                scheduler.onFired(id, plannedRing(intent)) { RingService.start(context, it) }
+                scheduler.onFired(id, plannedRing(intent), promise(intent)) { RingService.start(context, it) }
             }
             ACTION_GUARD -> if (RingService.isRinging) {
                 scheduler.keepGuard(true)
@@ -47,14 +49,34 @@ class AlarmReceiver : BroadcastReceiver() {
         const val EXTRA_ID = "alarm_id"
         private const val EXTRA_AT = "ring_at"
         private const val EXTRA_DAY = "ring_day"
+        private const val EXTRA_PROMISED_AT = "promised_at"
+        private const val EXTRA_PROMISED_ELAPSED = "promised_elapsed"
+        private const val EXTRA_PROMISED_BOOT = "promised_boot"
 
-        fun fireIntent(context: Context, id: Int, planned: PlannedRing?): Intent =
-            Intent(context, AlarmReceiver::class.java).setAction(ACTION_FIRE).putExtra(EXTRA_ID, id).apply {
-                if (planned != null) {
-                    putExtra(EXTRA_AT, planned.trigger.toEpochMilli())
-                    putExtra(EXTRA_DAY, planned.date.toEpochDay())
-                }
+        fun fireIntent(context: Context, id: Int, planned: PlannedRing?, promise: Promise? = null): Intent =
+            Intent(context, AlarmReceiver::class.java).setAction(ACTION_FIRE).putExtra(EXTRA_ID, id).carry(planned, promise)
+
+        /** Adds what the system alarm was set for, so that it is known even if the stored plan is old. */
+        fun Intent.carry(planned: PlannedRing?, promise: Promise?): Intent = apply {
+            if (planned != null) {
+                putExtra(EXTRA_AT, planned.trigger.toEpochMilli())
+                putExtra(EXTRA_DAY, planned.date.toEpochDay())
             }
+            if (promise != null) {
+                putExtra(EXTRA_PROMISED_AT, promise.at.toEpochMilli())
+                putExtra(EXTRA_PROMISED_ELAPSED, promise.elapsedMs)
+                putExtra(EXTRA_PROMISED_BOOT, promise.bootCount)
+            }
+        }
+
+        /** Null when the system alarm carries no promise, for example because its time had already passed when it was set. */
+        fun promise(intent: Intent): Promise? = runCatching {
+            if (!intent.hasExtra(EXTRA_PROMISED_AT) || !intent.hasExtra(EXTRA_PROMISED_ELAPSED)) return@runCatching null
+            Promise(
+                Instant.ofEpochMilli(intent.getLongExtra(EXTRA_PROMISED_AT, 0)),
+                intent.getLongExtra(EXTRA_PROMISED_ELAPSED, 0), intent.getIntExtra(EXTRA_PROMISED_BOOT, -1),
+            )
+        }.getOrNull()
 
         /** The ring that a system alarm was set for. Null when it is missing or makes no sense. */
         fun plannedRing(intent: Intent): PlannedRing? = runCatching {
@@ -89,7 +111,7 @@ class SystemEventReceiver : BroadcastReceiver() {
         val id = ring.alarmIds.firstOrNull() ?: return
         when (PlanRules.due(ring.startedAt, Instant.now())) {
             PlanRules.Due.RING -> AlarmScheduler(context).resume(id)
-            PlanRules.Due.MISSED -> Notifications.showMissed(context, id, ring.startedAt)
+            PlanRules.Due.MISSED -> Notifications.showMissed(context, id, ring.startedAt, R.string.missed_cut_off)
             // The clock moved backwards during the restart, so the age is unknown. Ringing is the safe choice.
             PlanRules.Due.NOT_YET -> AlarmScheduler(context).resume(id)
         }

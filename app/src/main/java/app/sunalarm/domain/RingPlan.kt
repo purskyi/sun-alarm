@@ -51,6 +51,8 @@ data class RingPlan(
     val loud: Boolean = false,
     /** When the ring of [handledDate] was planned. Null in files of the first version. */
     val handledAt: Instant? = null,
+    /** Rings on one date only, so no ring is added for the week after. */
+    val once: Boolean = false,
 ) {
     companion object {
         /** Enough for a week of a locked phone without keeping a long list of dawn times. */
@@ -63,6 +65,9 @@ data class RingPlan(
 
         /** A ring that is later than this is reported as missed instead of ringing. */
         val LATE_LIMIT: Duration = Duration.ofMinutes(30)
+
+        /** The limit when the phone was on all the time and simply delivered the system alarm late. */
+        val LATE_DELIVERY: Duration = Duration.ofHours(3)
 
         /** The same ring does not come twice if the clock goes back by less than this. */
         val CLOCK_CORRECTION: Duration = Duration.ofHours(3)
@@ -79,11 +84,47 @@ data class RingPlan(
 object PlanRules {
     enum class Due { NOT_YET, RING, MISSED }
 
-    fun due(trigger: Instant, now: Instant): Due = when {
+    fun due(trigger: Instant, now: Instant, limit: Duration = RingPlan.LATE_LIMIT): Due = when {
         trigger > now -> Due.NOT_YET
-        Duration.between(trigger, now) <= RingPlan.LATE_LIMIT -> Due.RING
+        Duration.between(trigger, now) <= limit -> Due.RING
         else -> Due.MISSED
     }
+
+    /**
+     * How late the ring of one system alarm may be. [delay] comes from the [Promise] of that alarm, and null means that
+     * nothing is known. It says nothing about other alarms, which may have rung already.
+     */
+    fun lateLimit(delay: Duration?): Duration = if (delay == null) RingPlan.LATE_LIMIT else RingPlan.LATE_DELIVERY
+
+    /** The person had already dismissed the alarm when "Are you awake?" was asked, so that ring never comes hours later. */
+    fun snoozeDue(check: WakeCheck, until: Instant, now: Instant, limit: Duration): Due =
+        due(until, now, if (check == WakeCheck.ASKING) RingPlan.LATE_LIMIT else limit)
+
+    /**
+     * True when the [planned] ring that a system alarm carries is missing from the plan, although it has not rung yet.
+     * A later ring that is done stands for it too. After a flight over the date line two dates can ring within hours,
+     * and the plan only remembers the last one.
+     */
+    fun isLost(plan: RingPlan, planned: PlannedRing, now: Instant, limit: Duration): Boolean {
+        val done = planned.date == plan.handledDate || plan.handledAt?.let { it >= planned.trigger && it <= now } == true
+        return !done && plan.rings.none { it.date == planned.date && due(it.trigger, now, limit) == Due.RING }
+    }
+
+    /** True when a delivered system alarm is the first one for its ring. A second one for the same ring must not count again. */
+    fun isFirstDelivery(plan: RingPlan?, planned: PlannedRing, rang: Boolean): Boolean =
+        planned.date != plan?.handledDate && (rang || plan?.rings?.any { it.date == planned.date } == true)
+
+    /**
+     * True when the system no longer holds the first of the times it was given. [system] is the next alarm clock of all apps,
+     * so an earlier one proves nothing, but none or only a later one does. Around the time of a ring nothing can be said.
+     */
+    fun systemAlarmIsLost(armed: List<Instant>, system: Instant?, now: Instant): Boolean {
+        val first = armed.minOrNull() ?: return false
+        if (armed.any { it > now - RING_IN_PROGRESS && it < now.plusSeconds(5) }) return false
+        return system == null || system > first.plusSeconds(1)
+    }
+
+    private val RING_IN_PROGRESS: Duration = Duration.ofMinutes(5)
 
     /** Marks [date] as done. While the phone is still locked the same weekday next week is added. */
     fun afterRing(plan: RingPlan, date: LocalDate, zone: ZoneId): RingPlan {
@@ -94,7 +135,7 @@ object PlanRules {
     private fun moveOn(plan: RingPlan, done: PlannedRing, zone: ZoneId): RingPlan {
         val nextWeek = PlannedRing(done.date.plusWeeks(1), done.trigger.atZone(zone).plusWeeks(1).toInstant())
         val rest = plan.rings.filter { it.date != done.date && it.trigger > done.trigger }
-        val extended = if (rest.any { it.date == nextWeek.date }) rest else rest + nextWeek
+        val extended = if (plan.once || rest.any { it.date == nextWeek.date }) rest else rest + nextWeek
         return plan.copy(rings = extended.sortedBy { it.trigger })
     }
 
@@ -105,7 +146,9 @@ object PlanRules {
     private fun withValidMark(plan: RingPlan, now: Instant, triggerOn: (LocalDate) -> Instant): RingPlan {
         val date = plan.handledDate ?: return plan
         val at = plan.handledAt ?: return plan
-        val outdated = now < at - RingPlan.CLOCK_CORRECTION || triggerOn(date) >= at + RingPlan.NEW_MORNING
+        // A one-time alarm has had its ring, also when a flight brings the same date again.
+        val secondMorning = !plan.once && triggerOn(date) >= at + RingPlan.NEW_MORNING
+        val outdated = now < at - RingPlan.CLOCK_CORRECTION || secondMorning
         return if (outdated) plan.copy(handledDate = null, handledAt = null) else plan
     }
 
@@ -135,17 +178,38 @@ object PlanRules {
         // Its new time has just passed without a ring, so it comes at the moment that was planned.
         val overtaken = planned.filter {
             it.date != before?.handledDate && it.trigger > now && it.trigger <= now + RingPlan.KEEP_AHEAD &&
-                it.date.dayOfWeek in alarm.days && it.date != alarm.skipDate &&
+                alarm.ringsOn(it.date) &&
                 AlarmCalculator.occurrence(alarm, it.date, place, zone, fallback).trigger <= now
         }
         val upcoming = AlarmCalculator.upcoming(alarm, now, place, zone, fallback, RingPlan.RINGS_KEPT, before?.handledDate)
             .map { PlannedRing(it.date, it.trigger) }
-        val rings = (overtaken + upcoming).sortedBy { it.trigger }
+        val rings = (overtaken + upcoming).sortedBy { it.trigger }.ifEmpty { listOfNotNull(onceDueNow(alarm, before, zone, now)) }
         val fresh = RingPlan(
             alarm.id, rings, alarm.soundUri, alarm.vibrate, alarm.snoozeMinutes, alarm.fadeSeconds,
             check = if (alarm.wakeCheck) WakeCheck.READY else WakeCheck.OFF, loud = loud,
+            once = alarm.isOnce,
         )
         return merge(before, fresh, now)
+    }
+
+    /**
+     * A one-time alarm has no later ring to fall back on. So it still rings when its minute began while it was being saved,
+     * or when a new time zone has just moved the clock past it.
+     */
+    private fun onceDueNow(alarm: Alarm, old: RingPlan?, zone: ZoneId, now: Instant): PlannedRing? {
+        val trigger = AlarmEdits.onceTrigger(alarm, zone) ?: return null
+        val date = alarm.onceDate?.takeIf { it != old?.handledDate } ?: return null
+        return PlannedRing(date, trigger).takeIf { due(trigger, now) == Due.RING }
+    }
+
+    /**
+     * The moment of a one-time ring that was still ahead in [planned], but that a new time zone has moved into the past,
+     * and that is not in the [new] plan. It will not ring, so the person must be told. Null when there is no such ring.
+     */
+    fun overtaken(planned: List<PlannedRing>, alarm: Alarm, new: RingPlan, zone: ZoneId, now: Instant): Instant? {
+        val trigger = AlarmEdits.onceTrigger(alarm, zone) ?: return null
+        val waiting = planned.any { it.date == alarm.onceDate && it.date != new.handledDate && it.trigger > now }
+        return trigger.takeIf { waiting && new.rings.isEmpty() }
     }
 
     /** The state of the wake-up question after the system alarm fired. [ordinary] is false for a snooze. */
@@ -163,7 +227,18 @@ object PlanRules {
     fun eveningCheck(nextRing: Instant?, now: Instant): Instant? =
         nextRing?.minus(EVENING_CHECK_BEFORE)?.takeIf { it > now }
 
+    /**
+     * The next check for all [rings] together. Rings that follow each other closely share the check of the first one,
+     * and an alarm in the evening does not take the check away from the one in the morning.
+     */
+    fun nextEveningCheck(rings: List<Instant>, now: Instant): Instant? {
+        val sorted = rings.sorted()
+        return sorted.filterIndexed { index, ring -> index == 0 || Duration.between(sorted[index - 1], ring) >= SAME_MORNING }
+            .firstNotNullOfOrNull { eveningCheck(it, now) }
+    }
+
     private val EVENING_CHECK_BEFORE: Duration = Duration.ofHours(9)
+    private val SAME_MORNING: Duration = Duration.ofHours(3)
 
     /**
      * Merges fresh ring times into an old plan. A ring that is due right now is kept first,

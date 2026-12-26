@@ -96,7 +96,7 @@ fun PlacePicker(
 
 /** Has the whole screen, so that the results stay visible above the keyboard. */
 @Composable
-private fun CitySearch(onClose: () -> Unit, onCity: (City) -> Unit) = Dialog(
+fun CitySearch(onClose: () -> Unit, onCity: (City) -> Unit) = Dialog(
     onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
 ) {
     var query by rememberSaveable { mutableStateOf("") }

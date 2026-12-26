@@ -15,6 +15,7 @@ import android.os.PowerManager
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.VibratorManager
+import app.sunalarm.R
 import app.sunalarm.data.ActiveRing
 import app.sunalarm.data.PlanStore
 import app.sunalarm.domain.RingPlan
@@ -71,6 +72,8 @@ class RingService : Service() {
         } else if (!continued) {
             startedAt = Instant.now()
         }
+        // The second alarm joins the sound of the first one, but it may be the only one that vibrates.
+        if (!first && current.vibrate) vibrate()
         ringingIds += id
 
         try {
@@ -82,12 +85,13 @@ class RingService : Service() {
 
         val left = RING_LIMIT_MS - Duration.between(startedAt, Instant.now()).toMillis().coerceAtLeast(0)
         if (left <= 0) {
-            missed()
+            // Cut off, and too much time has passed to go on.
+            missed(R.string.missed_cut_off)
             return
         }
         if (first) startSound(current)
         main.removeCallbacksAndMessages(TIMEOUT)
-        main.postDelayed(::missed, TIMEOUT, left)
+        main.postDelayed({ missed(R.string.missed_unanswered) }, TIMEOUT, left)
         val ring = ActiveRing(ringingIds.toList(), startedAt, plan?.snoozeMinutes ?: 10, plan?.fadeSeconds ?: 60, volumeBefore)
         runCatching { store.saveActive(ring) }
         runCatching { AlarmScheduler(this).keepGuard(true) }
@@ -106,7 +110,9 @@ class RingService : Service() {
     }
 
     private fun notification() =
-        Notifications.ringing(this, startedAt, plan?.snoozeMinutes ?: 10, plan?.fadeSeconds ?: 60)
+        Notifications.ringing(
+            this, startedAt, plan?.snoozeMinutes ?: 10, plan?.fadeSeconds ?: 60, RingTitle.text(this, ringingIds.toList(), startedAt),
+        )
 
     private fun showAgain() {
         getSystemService(NotificationManager::class.java).notify(Notifications.ID_RINGING, notification())
@@ -144,7 +150,9 @@ class RingService : Service() {
 
     private fun snooze() {
         val current = plan ?: return
-        AlarmScheduler(this).snooze(current.alarmId, current.snoozeMinutes)
+        // Every alarm that rings now, so that each one keeps its question "Are you awake?",
+        // and switching one of them off during the snooze does not silence the others.
+        ringingIds.forEach { AlarmScheduler(this).snooze(it, current.snoozeMinutes) }
         finish()
     }
 
@@ -164,8 +172,8 @@ class RingService : Service() {
         runCatching { AlarmScheduler(this).startWakeCheck(ids) }
     }
 
-    private fun missed() {
-        plan?.let { Notifications.showMissed(this, it.alarmId, startedAt) }
+    private fun missed(reason: Int) {
+        plan?.let { Notifications.showMissed(this, it.alarmId, startedAt, reason) }
         finish()
     }
 

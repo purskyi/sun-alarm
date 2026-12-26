@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,8 +47,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.sunalarm.R
 import app.sunalarm.domain.Place
+import app.sunalarm.health.PhoneMaker
 
-/** Two short steps: where, then how the alarm may show itself. */
+/**
+ * Two short steps: where, then how the alarm may show itself. A third one follows on phones whose maker stops apps,
+ * because those settings are the main thing a person can do there.
+ */
 @Composable
 fun SetupScreen(
     place: Place?,
@@ -55,22 +60,33 @@ fun SetupScreen(
     onLocate: () -> Unit,
     onPlace: (Double, Double, String?, Place.Source) -> Boolean,
     onFinish: () -> Unit,
+    maker: PhoneMaker = PhoneMaker.own(),
+    onMessage: (Int) -> Unit = { },
 ) {
     var step by rememberSaveable { mutableIntStateOf(1) }
-    BackHandler(step > 1) { step = 1 }
-    val colors = SunColors.at(if (step == 1) 0f else 30f)
+    val steps = if (maker.stopsApps) 3 else 2
+    BackHandler(step > 1) { step-- }
+    val colors = SunColors.at((step - 1) * 30f)
+    val scroll = rememberScrollState()
+    LaunchedEffect(step) { scroll.scrollTo(0) }
 
     Box(Modifier.fillMaxSize().background(Look.Paper).imePadding(), contentAlignment = Alignment.TopStart) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding()) {
             Box(Modifier.fillMaxWidth()) {
-                SunScene(SunPath.MORNING, { if (step == 1) 0.5f else 0.62f }, { colors }, Modifier.matchParentSize())
+                SunScene(SunPath.MORNING, { 0.5f + (step - 1) * 0.12f }, { colors }, Modifier.matchParentSize())
                 Column(
                     Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
                         .padding(start = Look.Margin, end = Look.Margin, top = 16.dp, bottom = 276.dp),
                 ) {
-                    Text(stringResource(R.string.setup_step, step), color = colors.ink, style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.setup_step, step, steps), color = colors.ink, style = MaterialTheme.typography.labelLarge)
                     Text(
-                        stringResource(if (step == 1) R.string.setup_welcome else R.string.setup_notifications),
+                        stringResource(
+                            when (step) {
+                                1 -> R.string.setup_welcome
+                                2 -> R.string.setup_notifications
+                                else -> R.string.phone_steps_setup
+                            },
+                        ),
                         Modifier.padding(top = 8.dp).semantics { heading() }, colors.ink,
                         style = MaterialTheme.typography.headlineMedium,
                     )
@@ -85,9 +101,19 @@ fun SetupScreen(
                     PlacePicker(place, locating, onLocate, onPlace)
                     if (place != null) MainButton(stringResource(R.string.next), { step = 2 }, Modifier.fillMaxWidth())
                 } else {
-                    PermissionStep()
-                    Text(stringResource(R.string.setup_first_alarm), Modifier.padding(top = 8.dp))
-                    MainButton(stringResource(R.string.finish_setup), onFinish, Modifier.fillMaxWidth())
+                    if (step == 2) {
+                        PermissionStep()
+                    } else {
+                        Text(stringResource(R.string.phone_steps_intro))
+                        Text(stringResource(R.string.phone_steps_later))
+                        PhoneSteps(maker, maker, onMessage)
+                    }
+                    if (step < steps) {
+                        MainButton(stringResource(R.string.next), { step++ }, Modifier.fillMaxWidth())
+                    } else {
+                        Text(stringResource(R.string.setup_first_alarm), Modifier.padding(top = 8.dp))
+                        MainButton(stringResource(R.string.finish_setup), onFinish, Modifier.fillMaxWidth())
+                    }
                 }
             }
         }

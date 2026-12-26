@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,6 +36,8 @@ fun TwoParts(
     scene: @Composable (Modifier) -> Unit,
     header: @Composable ColumnScope.(clockSize: TextUnit) -> Unit,
     button: @Composable () -> Unit,
+    /** The room for the picture below the time. */
+    space: Dp = 276.dp,
     panel: @Composable ColumnScope.() -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxSize().background(Look.Paper)) {
     val top = WindowInsets.safeDrawing.only(WindowInsetsSides.Top)
@@ -63,7 +66,7 @@ fun TwoParts(
                 Box {
                     scene(Modifier.matchParentSize())
                     // The space below the text holds the sun at its highest point, the horizon and the ground.
-                    Column(Modifier.fillMaxWidth().windowInsetsPadding(top).padding(bottom = 276.dp)) { header(134.sp) }
+                    Column(Modifier.fillMaxWidth().windowInsetsPadding(top).padding(bottom = space)) { header(134.sp) }
                 }
                 panel()
             }

@@ -1,7 +1,8 @@
 # Sun Alarm
 
 An Android alarm clock that follows the sunrise. You choose how many minutes before or after sunrise it rings, and the time
-moves with the sun every day. It works fully offline, without an account, ads, analytics or Google Play Services.
+moves with the sun every day. It also has a clock with other cities, a timer and a stopwatch, and it marks the longest and the
+shortest day of the year. It works fully offline, without an account, ads, analytics or Google Play Services.
 
 - Android 13 to 17 (`minSdk` 33, `compileSdk` and `targetSdk` 37)
 - Kotlin, Jetpack Compose, Material 3, one APK for all phones
@@ -57,7 +58,8 @@ The texts and pictures for F-Droid are in `fastlane/metadata/android/en-US`.
 3. On the same screen, **Other permissions**: allow **Show on Lock screen** and **Open new windows while running in the background**.
 4. Do not use "Clear all" in the security app before you sleep. On some versions it force-stops apps, and Android then cancels their alarms.
 
-Names differ a little between versions. For other brands see <https://dontkillmyapp.com>.
+Names differ a little between versions. The app has steps for these and other makers in **Settings, Alarm health check, Settings for
+your phone**. They come from support pages and guides and were not tried on a real phone.
 
 ## How it keeps ringing
 
@@ -68,6 +70,9 @@ Names differ a little between versions. For other brands see <https://dontkillmy
 - The ringing screen has its own process, so a drawing problem cannot stop the sound.
 - While it rings, a guard alarm is always one minute ahead. If the phone kills the app, the ringing goes on from there.
 - A second system alarm follows one minute after each ring, in case Android lost the first one.
+- If the phone was on and simply delivered the alarm late, it still rings up to 3 hours later and says how late it is. After a changed clock
+  or with a phone that was off, the limit is 30 minutes.
+- When the app is opened, it checks if the phone had thrown the system alarm away, sets it again and says so.
 - The vibration starts again every 3 seconds, because Android ends it for good when the screen goes off or a call comes in.
 - The settings have a second copy, and 64 KB are kept in reserve so that an alarm can be saved when the storage is full.
 - The next seven ring times are kept where they can be read before the first unlock, so it also rings after a restart.
@@ -82,12 +87,23 @@ Names differ a little between versions. For other brands see <https://dontkillmy
 | Evening check | Settings, on at first | Looks at the phone 9 hours before the alarm and writes only if something could stop it |
 | Raise a low volume | Settings, off at first | Turns the alarm volume up to 70% while it rings, and back down afterwards |
 
+## Clock, timer, stopwatch, and the longest and shortest day
+
+- The two words at the top of the screen, **Alarm** and **Clock**, switch between the main screens.
+- **Longest and shortest day:** the Clock screen always shows the next one. Home speaks of it from 7 days before, and on the day itself
+  the sun is larger or smaller, also while the alarm rings. No alarm time depends on it. Closer to the equator than 4.5 degrees no
+  day is marked, because all days are nearly the same length there.
+- **Timer:** one at a time. It rings with the screen off, after the app is closed and after a restart, for up to 10 minutes. Its system
+  alarms, storage, notifications and service are apart from those of the alarms. While an alarm rings, the timer waits without a sound.
+- **Cities:** up to 30, from the city list in the app. `CityZones` holds the time zone of each one.
+
 ## Where things are
 
 | Folder | Content |
 |---|---|
 | `app/src/main/java/app/sunalarm/domain` | Sunrise and alarm times. Plain Kotlin without Android |
 | `.../alarm` | System alarms, the ringing service, sound, notifications, the ringing screen |
+| `.../clock` | The timer with its service and screen, and the storage of the clock and the stopwatch |
 | `.../data` | The small storage files |
 | `.../location`, `.../health` | Location and city list, health check |
 | `.../ui` | Look, the sun scene, all other screens |
@@ -111,4 +127,4 @@ gradlew --write-verification-metadata sha256 :app:assembleDebug :app:assembleRel
 
 and look at the difference before you keep it. `app/src/test/resources/noaa_sunrise.csv` comes from the NOAA Solar Calculator.
 The font is Inter Tight under the [SIL Open Font License](docs/INTER_TIGHT_OFL.txt).
-The sound was made for this app with `scripts/make_sound.py`.
+The sounds were made for this app with `scripts/make_sound.py` and `scripts/make_timer_sound.py`.

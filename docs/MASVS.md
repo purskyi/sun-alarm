@@ -20,6 +20,6 @@ A self-check against the control groups of MASVS 2.1. It is not a certification 
 | **PRIVACY-1** Uses as little personal data as possible | Done | Approximate location only, rounded, at setup or when older than 7 days, only while the app is open |
 | **PRIVACY-2** Prevents identification of the user | Done | No identifiers, analytics, advertising or accounts |
 | **PRIVACY-3** Is open about data use | Done | Every permission is explained in plain words before Android asks. Settings says that other apps can see the next alarm time |
-| **PRIVACY-4** Gives control over the data | Done | "Delete all my data" removes the place, alarms and settings with their second copy, cancels the system alarms and stops a search for a position. A city or coordinates can replace the location permission |
+| **PRIVACY-4** Gives control over the data | Done | "Delete all my data" removes the place, alarms and settings with their second copy, and the notes on how late alarms arrived, cancels the system alarms and stops a search for a position. A city or coordinates can replace the location permission |
 
 Before a store release, someone other than the author should repeat this check with the signed APK.

@@ -85,6 +85,36 @@
             </intent-filter>
         </receiver>
 
+        <!-- The timer has its own parts, so that it can never get in the way of an alarm. -->
+        <activity
+            android:name=".clock.TimerActivity"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:process=":ringui"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:turnScreenOn="true" />
+
+        <service
+            android:name=".clock.TimerService"
+            android:directBootAware="true"
+            android:exported="false"
+            android:foregroundServiceType="systemExempted" />
+
+        <receiver
+            android:name=".clock.TimerReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
         <!-- Library components this app does not need. Removing them keeps MainActivity the only exported component.
              Lint cannot see classes that come only from libraries, so MissingClass is ignored here. -->
         <receiver

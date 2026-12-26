@@ -44,6 +44,7 @@ fun sunriseLine(context: Context, alarm: Alarm, next: Occurrence, zone: ZoneId, 
     val ring = formatTime(context, next.trigger, zone)
     val sunrise = next.sunrise
     val kept = context.getString(R.string.kept_time).takeIf { next.kept }
+    if (alarm.fixedTime != null) return listOfNotNull(context.getString(R.string.fixed_line), kept).joinToString(", ")
     if (sunrise == null) {
         val reason = context.getString(
             when (next.noSunrise) {
@@ -72,6 +73,18 @@ fun offsetText(context: Context, minutes: Int): String = when {
     minutes < 0 -> context.getString(R.string.min_before, -minutes)
     minutes > 0 -> context.getString(R.string.min_after, minutes)
     else -> context.getString(R.string.at_sunrise)
+}
+
+/** The repeat days, or the date of a one-time alarm that is still [on]. */
+fun daysText(context: Context, alarm: Alarm, on: Boolean, today: LocalDate): String {
+    if (!alarm.isOnce) return daysText(context, alarm.days)
+    val date = alarm.onceDate?.takeIf { on } ?: return context.getString(R.string.once)
+    val day = when (date) {
+        today -> context.getString(R.string.today)
+        today.plusDays(1) -> context.getString(R.string.tomorrow)
+        else -> shortDate(context, date)
+    }
+    return context.getString(R.string.once_on, day)
 }
 
 fun daysText(context: Context, days: Set<DayOfWeek>): String {

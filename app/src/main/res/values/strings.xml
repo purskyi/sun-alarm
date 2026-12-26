@@ -7,9 +7,10 @@
     <string name="channel_backup">Backup alarm sound</string>
     <string name="channel_missed">Missed alarms</string>
     <string name="ringing_title">Good morning</string>
+    <string name="ringing_title_plain">Alarm</string>
     <string name="backup_text">Your alarm is ringing. Tap to open Sun Alarm.</string>
     <string name="missed_title">Missed alarm</string>
-    <string name="missed_text">The alarm at %1$s was not answered.</string>
+    <string name="missed_overtaken">The alarm at %1$s did not ring. That time had already passed in the new time zone.</string>
     <string name="awake_question">Are you awake?</string>
     <string name="awake_text">If you do not answer, the alarm rings again at %1$s.</string>
     <string name="awake_yes">I am awake</string>
@@ -50,6 +51,11 @@
     <string name="every_day">Every day</string>
     <string name="weekdays">Weekdays</string>
     <string name="weekends">Weekends</string>
+    <string name="once">Once</string>
+    <string name="once_on">Once, %1$s</string>
+    <string name="fixed_line">Fixed time</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s and %2$d more</string>
     <string name="problem_banner">Something could stop your alarm. Check it now.</string>
     <string name="volume_banner">Alarm volume is zero. You would not hear the alarm.</string>
     <string name="travel_banner">Your time zone changed. Update your location?</string>
@@ -71,6 +77,16 @@
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
+    <string name="with_the_sun">With the sun</string>
+    <string name="at_a_time">Fixed time</string>
+    <string name="change_alarm_time">Change the time</string>
+    <string name="tap_time">%1$s, tap the time to change it</string>
+    <string name="sunrise_is_at">Sunrise is at %1$s</string>
+    <string name="rings_once">No repeat days. Rings once (%1$s) and then switches itself off.</string>
+    <string name="label">Label</string>
+    <string name="no_label">None</string>
+    <string name="edit_label">Edit label</string>
+    <string name="label_why">Shown when the alarm rings, also on the lock screen.</string>
     <string name="choose_a_day">Choose at least one day.</string>
     <string name="not_before">Never earlier than</string>
     <string name="not_after">Never later than</string>
@@ -120,9 +136,9 @@
 
     <!-- Setup -->
     <string name="setup_welcome">Wake up with the sun</string>
-    <string name="setup_step">Step %1$d of 2</string>
+    <string name="setup_step">Step %1$d of %2$d</string>
     <string name="setup_notifications">Let the alarm show up</string>
-    <string name="setup_notifications_why">Notifications show the Snooze and Dismiss buttons when the alarm rings, also on the lock screen. Without them you may not be able to stop the alarm easily. Sun Alarm sends nothing else.</string>
+    <string name="setup_notifications_why">Notifications show the Snooze and Dismiss buttons when the alarm rings, also on the lock screen. Without them you may not be able to stop the alarm easily. A timer that you start uses them too. Sun Alarm sends nothing else.</string>
     <string name="allow_notifications">Allow notifications</string>
     <string name="setup_full_screen_why">Your phone also needs permission to open the alarm over the lock screen.</string>
     <string name="allow_full_screen">Allow full-screen alarms</string>
@@ -144,7 +160,7 @@
     <string name="privacy_text">Sun Alarm has no internet access. Your location and alarms stay on this phone and are left out of backups. Android shows the time of your next alarm to other apps on this phone.</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="delete_data">Delete all my data</string>
-    <string name="delete_data_question">Delete all alarms, your location and all settings? This cannot be undone.</string>
+    <string name="delete_data_question">Delete all alarms, your location, the timer, the stopwatch, your cities and all settings? This cannot be undone.</string>
     <string name="save_failed">Could not save. Check that the phone has free storage.</string>
     <string name="too_many_alarms">You can have up to 50 alarms.</string>
     <string name="no_screen">This phone does not have that settings screen. Look in the system settings.</string>
@@ -182,7 +198,6 @@
     <string name="health_next">Next scheduled alarm</string>
     <string name="health_next_none">No alarm is on.</string>
     <string name="health_next_bad">Not scheduled. Tap Fix to schedule it again.</string>
-    <string name="health_brand">Samsung, Xiaomi and some other phones have extra battery settings that apps cannot read. On Samsung, add Sun Alarm to “Never sleeping apps”. On Xiaomi, turn on “Autostart” and choose “No restrictions”.</string>
     <string name="test_alarm">Ring a test in 10 seconds</string>
     <string name="test_scheduled">Lock your phone now. The test rings in 10 seconds.</string>
 </resources>

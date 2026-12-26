@@ -9,6 +9,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import app.sunalarm.alarm.AlarmScheduler
 import app.sunalarm.alarm.Notifications
 import app.sunalarm.alarm.RingService
+import app.sunalarm.clock.ClockStore
+import app.sunalarm.clock.TimerControl
 import app.sunalarm.data.AppSettings
 import app.sunalarm.data.PlanStore
 import app.sunalarm.data.SettingsStore
@@ -101,5 +103,7 @@ class CleanApp : ExternalResource() {
         waitUntil("the last ring to end") { !RingService.isRinging }
         AlarmScheduler(app).cancelEverything()
         Notifications.cancelAll(app)
+        TimerControl(app).deleteEverything()
+        ClockStore(app).delete()
     }
 }

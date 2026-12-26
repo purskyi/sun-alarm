@@ -1,6 +1,6 @@
 Sun Alarm privacy policy
 
-Last updated: 25 December 2026
+Last updated: 26 December 2026
 
 This privacy policy is for the Android app Sun Alarm, made by purskyi. The source code is at https://github.com/purskyi/sun-alarm.
 
@@ -11,23 +11,25 @@ What the app uses, only on your phone
 
 Location. Sun Alarm needs to know roughly where you are to work out the time of sunrise. If you allow it, Android gives the app an approximate position. The app reads it when you ask, and again while the app is open if the saved position is more than 7 days old. It never reads your location in the background. The position is rounded to two decimals, which is about 1 km. Only the latest one is kept. If your phone's storage is full, a safety copy can hold the previous one until the next save. You can choose a city or enter coordinates instead and never give the location permission.
 
-Alarms and settings. The app stores your alarm times, the sound you choose and your settings.
+Alarms and settings. The app stores your alarm times, any label you type for an alarm, the sound you choose and your settings. A label is shown when its alarm rings, also on the lock screen.
 
-Phone status. To warn you about anything that could stop an alarm, the app looks at settings such as alarm volume, Do Not Disturb, battery level, battery restrictions and free storage.
+Clock, timer and stopwatch. The app stores the cities you add to the clock, the timer, the length of the last timer, and the stopwatch with its laps.
+
+Phone status. To warn you about anything that could stop an alarm, the app looks at settings such as alarm volume, Do Not Disturb, battery level, battery restrictions and free storage. It also remembers how many seconds late the last 7 alarms came, without their times, and the version of the phone's system, to notice an update. When you open the app, it asks Android if the app was stopped and when the phone's next alarm rings, to notice an alarm that got lost.
 
 Sharing
 We do not receive, collect, sell or share any of this data. Android itself can show the time of your next alarm to other apps on your phone, as it does for every alarm clock. If you write to us on GitHub, your message is public there.
 
 Security
-Your location and settings are kept in the app's private storage, which Android protects and encrypts. They are left out of backups and phone transfers. The next ring times and sound settings are kept where the app can read them before you first unlock the phone after a restart, so that the alarm can still ring. Your location is not stored there.
+Your location, settings, cities and stopwatch are kept in the app's private storage, which Android protects and encrypts. They are left out of backups and phone transfers. The next ring times, sound settings and the timer are kept where the app can read them before you first unlock the phone after a restart, so that the alarm and the timer can still ring. The notes about late alarms and the system version are kept there too. Your location is not stored there.
 
 How long data is kept, and how to delete it
-Data stays on your phone until you change it or delete it. "Delete all my data" in Settings removes your alarms, location and settings. Uninstalling the app also removes them. We hold no copy, so there is nothing for us to delete.
+Data stays on your phone until you change it or delete it. "Delete all my data" in Settings removes your alarms, location, settings, cities, timer, stopwatch, and the notes about late alarms and the system version. Uninstalling the app also removes them. We hold no copy, so there is nothing for us to delete.
 
 Permissions
 - Approximate location: work out the sunrise. Optional.
-- Notifications and full-screen alarms: show Snooze and Dismiss when the alarm rings, and warn you about problems.
-- Exact alarms, run at startup, foreground service, keep awake and vibration: ring on time, also after a restart, and keep ringing while the screen is off.
+- Notifications and full-screen alarms: show Snooze and Dismiss when the alarm rings, show a timer that you started, and warn you about problems.
+- Exact alarms, run at startup, foreground service, keep awake and vibration: ring the alarm and the timer on time, also after a restart, and keep ringing while the screen is off.
 
 Children
 Sun Alarm does not collect data from anyone, including children.

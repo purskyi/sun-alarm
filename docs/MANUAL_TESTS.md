@@ -42,18 +42,35 @@ The button "Ring a test in 10 seconds" (Settings, Alarm health check) is enough 
 | 30 | Skip the next ring in Edit alarm | Home says which day is skipped. The day after rings as usual | | | | |
 | 31 | Alarm volume to zero in the evening, 9 hours before the alarm | A notification names the problem | | | | |
 | 32 | While it rings with vibration, press the power key | The vibration comes back within 3 seconds | | | | |
+| 33 | Start a timer for 2 minutes, lock the phone and wait | Screen wakes with "Time is up", sound and vibration. Stop ends both | | | | |
+| 34 | Start a timer for 30 minutes, swipe the app away, leave the phone untouched | Rings at the right moment | | | | |
+| 35 | Start a timer for 10 minutes, restart the phone and do not unlock it | Rings before the first unlock | | | | |
+| 36 | Let a timer end while an alarm rings on the lock screen, then dismiss the alarm | Only the alarm is seen and heard. Then the timer rings and shows its screen | | | | |
+| 37 | Let an alarm start while the timer rings, once locked and once with the phone in use | The timer goes quiet and its screen closes. The alarm rings as usual | | | | |
+| 38 | Clock: add two cities and compare them with another world clock | Same time and day | | | | |
+| 39 | Run the stopwatch for 10 minutes with the screen off, take laps | Agrees with another stopwatch | | | | |
+| 40 | Set the date to 21 June, then to 21 December, ring a test each time | Home, Clock and the ringing screen name the longest or shortest day. The alarm times stay the same as without it | | | | |
+| 41 | Settings, Alarm health check, Settings for your phone | The steps are for this maker. Follow them and note every name that differs | | | | |
+| 42 | Press every button on that screen | Each opens a settings screen, at least the page of the app | | | | |
+| 43 | The morning after step 8, open the health check | "Last alarm" says on time, or how many minutes late | | | | |
+| 44 | Force-stop the app with an alarm on, then open it | Home says that the alarm was removed and is set again. After a tap on Check the message is gone | | | | |
+| 45 | Turn off "Pause app activity if unused" with the Fix button in the health check | The line becomes OK | | | | |
 
 ## 2. Samsung only
 
 1. Settings, Battery, Background usage limits, Never sleeping apps: add Sun Alarm. Repeat step 8.
 2. Leave the app unopened for four days with an alarm each day. All of them must ring.
+3. Put Sun Alarm into "Deep sleeping apps" by hand and leave it overnight. Note if it rings.
 
 ## 3. Xiaomi, Redmi and POCO only
 
 1. Settings, Apps, Sun Alarm: turn on Autostart. Battery saver for the app: No restrictions.
 2. Other permissions: allow "Show on Lock screen" and "Open new windows while running in the background".
 3. Repeat steps 3, 7, 8 and 10. Without these settings, note what fails.
+4. With the default settings, restart the phone and do not open the app. Note if the alarm rings. Repeat with Autostart on.
+5. With all settings right, leave it unplugged for three nights. Write down the minute of each ring and compare it with "Last alarm".
 
 ## 4. Other brand
 
-Look for the maker's page on <https://dontkillmyapp.com>, change the settings it names, and repeat steps 3, 7, 8 and 10.
+Follow the steps in the app (Settings, Alarm health check, Settings for your phone) and repeat steps 3, 7, 8 and 10.
+On realme, OPPO and vivo, note if the ringing screen opens on the locked phone.

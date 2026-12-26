@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The two main screens -->
+    <string name="tab_alarm">Alarm</string>
+    <string name="clock">Clock</string>
+    <string name="timer">Timer</string>
+    <string name="stopwatch">Stopwatch</string>
+
+    <!-- Longest and shortest day -->
+    <string name="longest_day">Longest day of the year</string>
+    <string name="shortest_day">Shortest day of the year</string>
+    <!-- Always 2 or more. -->
+    <string name="in_days">In %1$d days</string>
+    <!-- First: Today, Tomorrow or In 3 days. Second: a date. -->
+    <string name="solstice_when">%1$s, %2$s.</string>
+    <string name="daylight_length">%1$s of daylight.</string>
+    <string name="daylight_all_day">The sun does not set.</string>
+    <string name="daylight_none">The sun does not rise.</string>
+    <string name="days_get_shorter">From tomorrow the days get shorter.</string>
+    <string name="days_get_longer">From tomorrow the days get longer.</string>
+
+    <!-- Clock -->
+    <string name="now_and_date">Now, %1$s</string>
+    <string name="sunrise_and_sunset">Sunrise %1$s, sunset %2$s</string>
+    <string name="longer_than_yesterday">%1$s longer than yesterday.</string>
+    <string name="shorter_than_yesterday">%1$s shorter than yesterday.</string>
+    <string name="same_as_yesterday">As long as yesterday.</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="only_hours">%1$d h</string>
+    <string name="minutes_seconds">%1$d min %2$d s</string>
+    <string name="only_seconds">%1$d s</string>
+    <string name="add_city">Add city</string>
+    <string name="remove">Remove</string>
+    <string name="remove_city">Remove %1$s?</string>
+    <string name="same_time">Same time</string>
+    <string name="time_ahead">%1$s ahead</string>
+    <string name="time_behind">%1$s behind</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="too_many_cities">You can have up to 30 cities.</string>
+
+    <!-- Timer and stopwatch -->
+    <string name="channel_timer_ended">Timer ended</string>
+    <string name="channel_timer_running">Running timer</string>
+    <!-- On the Clock screen. The value is a time such as 10:00. -->
+    <string name="timer_start_with">%1$s, start</string>
+    <!-- For screen readers. First: Timer or Stopwatch. Second: Start, or a time. -->
+    <string name="tool_and_value">%1$s, %2$s</string>
+    <string name="timer_left">Timer, %1$s left</string>
+    <string name="open">Open</string>
+    <string name="timer_set">Set the timer</string>
+    <string name="timer_ended">Time is up</string>
+    <string name="timer_until">Ends at %1$s</string>
+    <string name="timer_paused">Paused, %1$s left</string>
+    <string name="timer_missed">The timer ended at %1$s.</string>
+    <string name="delete_digit">Delete the last digit</string>
+    <string name="plus_minute">+ 1 min</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="reset">Reset</string>
+    <string name="lap">Lap</string>
+    <string name="lap_number">Lap %1$d</string>
+</resources>

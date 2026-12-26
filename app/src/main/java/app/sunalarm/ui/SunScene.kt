@@ -18,6 +18,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import app.sunalarm.domain.Solstice
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -68,16 +69,18 @@ fun SunScene(
     modifier: Modifier = Modifier,
     /** Puts the horizon near the middle, to leave room for buttons below it. */
     raised: Boolean = false,
+    /** On the longest day the sun is larger and climbs as high as it can. On the shortest it is small and stays low. */
+    solstice: Solstice? = null,
     onDrag: ((Float?) -> Unit)? = null,
 ) {
     val drag by rememberUpdatedState(onDrag)
     val touch = if (onDrag == null) {
         Modifier
     } else {
-        Modifier.pointerInput(Unit) {
+        Modifier.pointerInput(solstice) {
             detectHorizontalDragGestures(onDragEnd = { drag?.invoke(null) }, onDragCancel = { drag?.invoke(null) }) { event, _ ->
                 event.consume()
-                val scene = Scene(Size(size.width.toFloat(), size.height.toFloat()), this, raised)
+                val scene = Scene(Size(size.width.toFloat(), size.height.toFloat()), this, raised, solstice)
                 drag?.invoke(((event.position.x - scene.left) / scene.width).coerceIn(0f, 1f))
             }
         }
@@ -85,7 +88,7 @@ fun SunScene(
     Canvas(modifier.then(touch)) {
         // Decoration must never crash a screen. If drawing fails, a plain color stays.
         try {
-            draw(path, part(), colors(), raised)
+            draw(path, part(), colors(), raised, solstice)
         } catch (_: RuntimeException) {
             drawRect(SunColors.at(0f).sky)
         }
@@ -93,10 +96,14 @@ fun SunScene(
 }
 
 /** Sizes from the design, made smaller when there is little height, as on a phone held sideways. */
-private class Scene(size: Size, density: Density, raised: Boolean) {
+private class Scene(size: Size, density: Density, raised: Boolean, solstice: Solstice?) {
     private val unit = with(density) { minOf(1.dp.toPx(), size.height / if (size.height < 480.dp.toPx()) 680f else 420f) }
-    val radius = 48 * unit
-    val rise = 96 * unit
+    val radius = when (solstice) {
+        Solstice.LONGEST -> 58
+        Solstice.SHORTEST -> 34
+        null -> 48
+    } * unit
+    val rise = (if (solstice == Solstice.SHORTEST) 52 else 96) * unit
     val horizon = with(density) {
         if (raised && size.height >= 480.dp.toPx()) maxOf(size.height * 0.474f, 330.dp.toPx()) else size.height - 120 * unit
     }
@@ -109,8 +116,8 @@ private class Scene(size: Size, density: Density, raised: Boolean) {
     fun point(path: SunPath, part: Float) = Offset(left + width * part, horizon - rise * path.height(part))
 }
 
-private fun DrawScope.draw(path: SunPath, part: Float, colors: SunColors, raised: Boolean) {
-    val scene = Scene(size, this, raised)
+private fun DrawScope.draw(path: SunPath, part: Float, colors: SunColors, raised: Boolean, solstice: Solstice?) {
+    val scene = Scene(size, this, raised, solstice)
     val below = Size(size.width, size.height - scene.horizon)
     val ground = Offset(0f, scene.horizon)
 

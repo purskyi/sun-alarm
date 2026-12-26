@@ -45,6 +45,15 @@ class RandomDataTest {
         )
     }
 
+    /** Also alarms at a fixed time, some of them for one date only. */
+    private fun Random.anyAlarm(id: Int): Alarm {
+        val alarm = alarm(id)
+        if (nextBoolean()) return alarm
+        val label = "Label $id".takeIf { nextBoolean() }
+        if (nextBoolean()) return alarm.copy(fixedTime = time(), label = label)
+        return alarm.copy(fixedTime = time(), days = emptySet(), onceDate = LocalDate.ofEpochDay(nextLong(20_454, 25_932)), label = label)
+    }
+
     @Test
     fun ringTimesAlwaysFollowTheRules() {
         val random = Random(20261224)
@@ -86,7 +95,7 @@ class RandomDataTest {
             val zone = zones.random(random)
             val place = random.place()
             val fallback = random.time()
-            val alarm = random.alarm(1).copy(enabled = true, skipDate = null)
+            val alarm = random.alarm(1).copy(enabled = true, skipDate = null, fixedTime = random.time().takeIf { case % 3 == 0 })
             var now = random.instant()
             val name = "case $case: $alarm at $place in $zone from $now"
             fun fresh(old: RingPlan?) = PlanRules.merge(
@@ -130,7 +139,7 @@ class RandomDataTest {
         val random = Random(42)
         repeat(3_000) { case ->
             val settings = AppSettings(
-                random.nextBoolean(), random.place(), random.time(), List(random.nextInt(0, 8)) { random.alarm(it + 1) },
+                random.nextBoolean(), random.place(), random.time(), List(random.nextInt(0, 8)) { random.anyAlarm(it + 1) },
                 random.nextBoolean(), random.nextBoolean(),
             )
             assertEquals("case $case", settings, SettingsCodec.decode(SettingsCodec.encode(settings)))
@@ -145,13 +154,14 @@ class RandomDataTest {
         LocalDate.ofEpochDay(20_499).takeIf { nextBoolean() },
         Snooze(Instant.ofEpochMilli(nextLong(0, 2_000_000_000_000)), nextLong(), nextInt()).takeIf { nextBoolean() },
         WakeCheck.entries.random(this), nextBoolean(), Instant.ofEpochMilli(nextLong(0, 2_000_000_000_000)).takeIf { nextBoolean() },
+        nextBoolean(),
     )
 
     /** Files with broken, missing or swapped parts. Reading may refuse the file, but must never return an impossible alarm. */
     @Test
     fun damagedFilesNeverCreateImpossibleAlarms() {
         val random = Random(99)
-        val settings = SettingsCodec.encode(AppSettings(true, random.place(), random.time(), List(4) { random.alarm(it + 1) }, loud = true))
+        val settings = SettingsCodec.encode(AppSettings(true, random.place(), random.time(), List(4) { random.anyAlarm(it + 1) }, loud = true))
         val plans = PlanCodec.encode(List(4) { random.plan(it + 1) })
         val active = ActiveRingCodec.encode(ActiveRing(listOf(1, 2), Instant.now(), 10, 60, 3))
         var read = 0

@@ -61,10 +61,12 @@ import app.sunalarm.domain.RingPlan
 import app.sunalarm.domain.Snooze
 import app.sunalarm.domain.WakeCheck
 import app.sunalarm.health.HealthCheck
+import app.sunalarm.health.PhoneMaker
 import app.sunalarm.ui.Banner
 import app.sunalarm.ui.EditScreen
 import app.sunalarm.ui.HealthScreen
 import app.sunalarm.ui.HomeScreen
+import app.sunalarm.ui.PhoneStepsScreen
 import app.sunalarm.ui.PrivacyScreen
 import app.sunalarm.ui.SettingsScreen
 import app.sunalarm.ui.SetupScreen
@@ -121,6 +123,8 @@ class ScreensTest {
         compose.onNode(hasText("Berlin", substring = true) and hasClickAction() and !hasTestTag("city_search")).performClick()
         waitFor(hasTestTag("place"))
         compose.onNodeWithText(text(R.string.next)).performScrollTo().performClick()
+        // Phones whose maker stops apps have a third step.
+        if (PhoneMaker.own().stopsApps) compose.onNodeWithText(text(R.string.next)).performScrollTo().performClick()
         compose.onNodeWithText(text(R.string.finish_setup)).performScrollTo().performClick()
         waitFor(hasTestTag("next_time"))
         waitUntil("the first alarm") { settings().alarms.size == 1 && plans().single().rings.isNotEmpty() }
@@ -461,8 +465,12 @@ class ScreensTest {
             "privacy" to (@Composable { PrivacyScreen { } } to {
                 compose.onNodeWithText("Contact").performScrollTo().assertIsDisplayed()
             }),
-            "health" to (@Composable { HealthScreen(health, { }, { }, { }, { }, { }, { }) } to {
+            "health" to (@Composable { HealthScreen(health, { }, { }, { }, { }, { }, { }, { }) } to {
                 compose.onNodeWithText(text(R.string.test_alarm)).performScrollTo().assertIsDisplayed()
+            }),
+            "phone" to (@Composable { PhoneStepsScreen(PhoneMaker.XIAOMI, { }, { }, { }) } to {
+                compose.onNodeWithText(text(R.string.open_other_permissions)).performScrollTo().assertIsDisplayed()
+                compose.onNodeWithTag("maker_OTHER").performScrollTo().assertIsDisplayed()
             }),
             "ringing" to (@Composable { RingingScreen(Instant.now(), 10, 60, { }, { }, { }) } to {
                 // No scrolling here: a sleepy person must see both at once.

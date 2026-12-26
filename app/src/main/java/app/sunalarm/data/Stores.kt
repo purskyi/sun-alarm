@@ -13,7 +13,7 @@ import java.io.IOException
  * Android's AtomicFile is not used here on purpose: its read deletes the new file of a write that is still
  * running in another thread or process, and that write is then lost without an error.
  */
-class TextFile(private val file: File, private val reserve: Reserve) {
+class TextFile(private val file: File, private val reserve: Reserve?) {
     private val fresh = File(file.path + ".new")
 
     /** Null when the file does not exist. Throws when it exists but cannot be read. */
@@ -29,7 +29,7 @@ class TextFile(private val file: File, private val reserve: Reserve) {
             replace(text)
         } catch (e: IOException) {
             // Most likely the storage is full. Give back the reserve and try once more.
-            if (!reserve.release()) throw e
+            if (reserve?.release() != true) throw e
             replace(text)
         }
     }

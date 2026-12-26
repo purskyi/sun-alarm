@@ -63,9 +63,21 @@ data class Alarm(
     val skipDate: LocalDate? = null,
     /** Asks some minutes after Dismiss if the person is awake, and rings once more without an answer. */
     val wakeCheck: Boolean = false,
+    /** Rings at this time of day instead of following the sun. Offset, limits and place then have no effect. */
+    val fixedTime: LocalTime? = null,
+    /** The one date of a fixed-time alarm without repeat days. After that ring the alarm counts as off. */
+    val onceDate: LocalDate? = null,
+    /** The person's own words, shown when the alarm rings. */
+    val label: String? = null,
 ) {
+    /** True for a fixed-time alarm that rings on one date only. */
+    val isOnce: Boolean get() = fixedTime != null && days.isEmpty()
+
+    /** True when this alarm belongs to [date]. Does not look at [enabled]. */
+    fun ringsOn(date: LocalDate): Boolean = if (isOnce) date == onceDate else date.dayOfWeek in days && date != skipDate
+
     val limitsConflict: Boolean
-        get() = notBefore != null && notAfter != null && notBefore.isAfter(notAfter)
+        get() = fixedTime == null && notBefore != null && notAfter != null && notBefore.isAfter(notAfter)
 
     /** The day this alarm leaves out, if that day is still ahead. */
     fun skippedDay(today: LocalDate): LocalDate? = skipDate?.takeIf { it >= today && it.dayOfWeek in days }
@@ -73,7 +85,8 @@ data class Alarm(
     val isValid: Boolean
         get() = id in 1..MAX_ID &&
             offsetMinutes in -MAX_OFFSET..MAX_OFFSET && offsetMinutes % OFFSET_STEP == 0 &&
-            days.isNotEmpty() && !limitsConflict &&
+            (days.isNotEmpty() || isOnce && onceDate != null) && !limitsConflict &&
+            label == label?.let(::cleanLabel) &&
             snoozeMinutes in SNOOZE_CHOICES && fadeSeconds in 0..MAX_FADE &&
             (soundUri == null || isAllowedSound(soundUri))
 
@@ -83,7 +96,12 @@ data class Alarm(
         const val MAX_OFFSET = 120
         const val OFFSET_STEP = 5
         const val MAX_FADE = 120
+        const val MAX_LABEL = 40
         val SNOOZE_CHOICES = listOf(5, 10, 15)
+
+        /** One short line without control characters, or null when nothing is left. */
+        fun cleanLabel(text: String): String? = text.map { if (it.isISOControl()) ' ' else it }.joinToString("").trim()
+            .take(MAX_LABEL).let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }.trim().ifEmpty { null }
 
         /** Only content URIs, which the system checks for access. No files and no web addresses. */
         fun isAllowedSound(uri: String): Boolean = uri.startsWith("content://") && uri.length in 12..1_000
@@ -94,7 +112,7 @@ enum class NoSunrise { POLAR_DAY, POLAR_NIGHT, NO_LOCATION }
 
 enum class LimitHit { NOT_BEFORE, NOT_AFTER }
 
-/** One planned ring. [date] is the sunrise day the ring belongs to. */
+/** One planned ring. [date] is the day the ring belongs to. For a sunrise alarm that is the day of the sunrise. */
 data class Occurrence(
     val date: LocalDate,
     val trigger: Instant,

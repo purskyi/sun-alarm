@@ -10,6 +10,7 @@ import java.time.temporal.ChronoUnit
 object AlarmCalculator {
     /** Weekdays always refer to the day of the sunrise, even when an early alarm rings before midnight. */
     fun occurrence(alarm: Alarm, date: LocalDate, place: Place?, zone: ZoneId, fallback: LocalTime): Occurrence {
+        if (alarm.fixedTime != null) return Occurrence(date, date.at(alarm.fixedTime, zone), sunrise = null)
         val event = place?.let { SolarCalculator.sunrise(date, it.latitude, it.longitude, zone) }
         if (event !is SunEvent.At) {
             val reason = when (event) {
@@ -36,7 +37,7 @@ object AlarmCalculator {
     }
 
     /** Moves a time that daylight saving skips forward to the next valid time. */
-    private fun LocalDate.at(time: LocalTime, zone: ZoneId): Instant = atTime(time).atZone(zone).toInstant()
+    internal fun LocalDate.at(time: LocalTime, zone: ZoneId): Instant = atTime(time).atZone(zone).toInstant()
 
     /** The next [count] rings strictly after [after], in time order, leaving out a day that already rang. */
     fun upcoming(
@@ -48,12 +49,17 @@ object AlarmCalculator {
         count: Int,
         handledDate: LocalDate? = null,
     ): List<Occurrence> {
-        if (alarm.days.isEmpty() || count <= 0) return emptyList()
+        if (count <= 0) return emptyList()
+        if (alarm.isOnce) {
+            return listOfNotNull(alarm.onceDate?.takeIf { it != handledDate })
+                .map { occurrence(alarm, it, place, zone, fallback) }.filter { it.trigger > after }
+        }
+        if (alarm.days.isEmpty()) return emptyList()
         val today = after.atZone(zone).toLocalDate()
         return (-1L..(7L * count + 7))
             .asSequence()
             .map(today::plusDays)
-            .filter { it.dayOfWeek in alarm.days && it != handledDate && it != alarm.skipDate }
+            .filter { alarm.ringsOn(it) && it != handledDate }
             .map { occurrence(alarm, it, place, zone, fallback) }
             .filter { it.trigger > after }
             .take(count)

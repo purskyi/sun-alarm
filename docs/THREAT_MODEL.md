@@ -7,10 +7,13 @@ Short and practical. Sun Alarm is an offline alarm clock without accounts or a s
 | Asset | Where it is | Why it matters |
 |---|---|---|
 | Approximate location (rounded to 2 decimals, about 1 km) | Credential-protected `settings.json` | Shows roughly where the person lives |
-| Alarm settings | Credential-protected `settings.json` | Shows daily habits |
+| Alarm settings, with any label typed for an alarm | Credential-protected `settings.json` | Shows daily habits. A label can say anything |
 | Second copy of both | Credential-protected `settings_copy.json` | Same content, used when the first file is damaged |
 | Next ring times and sound settings | Device-protected `ring_plan.json` | Needed to ring before the first unlock |
 | The ring that is going on, and the volume to put back | Device-protected `active_ring.json` | Lets a ring continue after a restart |
+| The running timer and the last time typed | Device-protected `timer.xml` | Needed to ring before the first unlock. Says nothing about the place |
+| Chosen cities, stopwatch and laps | Credential-protected `clock.xml` | The cities can hint at family, friends or work |
+| How late the last 7 alarms came, in seconds and without times, and the system version | Device-protected `phone_log.json` | Shows if the phone delays alarms. Ring times are left out, because they can hint at the location |
 | Reserved space, no data | Device-protected `reserve` (64 KB) | Lets the app save an alarm when the storage is full |
 | The alarm itself | System alarm, `RingService` | A silent alarm is the worst failure of this app |
 
@@ -29,7 +32,7 @@ Out of scope: a rooted phone, a hacked Android system, and a person who knows th
 |---|---|---|
 | Another app starts, snoozes or stops the alarm | Every component except the launcher activity has `exported=false`. All commands use explicit intents | `SecurityTest.anotherAppCannotStartTheAlarmParts`, `PrivacyTest.anotherAppCannotAnswerContinueOrRepeatAnAlarm`, `verifyReleaseManifest` |
 | Another app changes a PendingIntent | All are explicit and `FLAG_IMMUTABLE` | `RingFlowTest.notificationOffersOnlySnoozeAndDismiss`, `ProjectRulesTest` |
-| Bad data in an intent | Action and alarm id are checked against a fixed list and range. The ring time and day in an alarm intent are used only when both make sense together, and only for an alarm that is switched on. The launcher activity reads no extras | `SecurityTest.malformedIntentsAreIgnored`, `launcherActivityIgnoresUnknownExtras` |
+| Bad data in an intent | Action and alarm id are checked against a fixed list and range. The ring time and day in an alarm intent are used only when both make sense together, and only for an alarm that is switched on. The time since boot in it can only extend the limit for a late ring from 30 minutes to 3 hours. The launcher activity reads no extras | `SecurityTest.malformedIntentsAreIgnored`, `launcherActivityIgnoresUnknownExtras` |
 | A harmful sound address from the ringtone picker | Only `content://` addresses with a limited length that can really be opened. A broken one falls back to the bundled sound | `RingFlowTest.missingSoundFilePlaysTheBundledSound`, `CodecsTest` |
 | Someone uses the lock screen to get into the app | The ringing screen offers only Snooze and Dismiss and opens nothing. The phone stays locked. The answer to "Are you awake?" needs an unlock | Device scenario "Locked with a PIN", `PrivacyTest.theAwakeAnswerNeedsAnUnlock` |
 | Location leaks over the network | No `INTERNET` permission. The build fails if a library adds it | `verifyReleaseManifest`, `SecurityTest.hasNoInternetAndOnlyTheNeededPermissions` |
@@ -42,6 +45,10 @@ Out of scope: a rooted phone, a hacked Android system, and a person who knows th
 | A library has a known vulnerability | `scripts/check_libraries.py` looks up every library in osv.dev. One inside the app fails the CI run | CI step "Known vulnerabilities" |
 | The volume change is misused | It happens only while an alarm rings, only when switched on, and never above 70%. The old level comes back unless the person changed it | Code review |
 | The signing key leaks | No key or password is in the project. Signing happens on the owner's computer | `ProjectRulesTest`, `.gitignore` |
+| The timer delays, covers or silences an alarm | It has its own system alarms, files, notifications and service. It is silent while an alarm rings, and its screen closes | `ClockTest.anAlarmSilencesTheTimerAndNotTheOtherWayRound`, `aTimerThatEndsDuringAnAlarmStaysQuiet` (written, not run yet) |
+| Another app starts or stops the timer | Its service, receiver and screen have `exported=false` | `verifyReleaseManifest`, `ClockTest.anotherAppCannotControlTheTimer` (written, not run yet) |
+| The label of an alarm is read by others | It stays out of `ring_plan.json`, so before the first unlock the alarm rings without it. While the alarm rings the label is shown on the lock screen on purpose, as the privacy policy says | `FixedTimeTest` for the plan file, code review for the rest |
+| The lock screen tells where the phone lives | On the longest and shortest day the ringing screen names the day, but not its length, because the length gives away the latitude | Code review |
 | A screen problem silences the alarm | The ringing screen runs in its own process. The service keeps ringing without it | Device scenario "Ringing screen crashes" |
 
 ## Risks that remain
@@ -64,6 +71,6 @@ Out of scope: a rooted phone, a hacked Android system, and a person who knows th
 - **Settings screens and the ringtone picker use implicit intents.** They belong to Android or the phone maker, so an explicit
   intent is not possible. The intents carry only this app's package name or the current sound address.
 - **Phone makers can stop apps.** Samsung, Xiaomi and others have their own battery rules that no app can read. The health check
-  explains them, and the test button shows if the alarm works on that phone.
-- **Force stop.** After "Force stop" Android cancels all alarms of an app until it is opened again. No app can avoid this.
+  has steps for each maker, and it shows how late the last alarm came. The test button cannot show what happens after a whole night.
+- **Force stop.** After "Force stop" Android cancels all alarms of an app until it is opened again. No app can avoid this. When it is opened, Home says that the alarm was removed and set again.
 - **A volume of zero or total silence.** The app cannot be louder than the person allowed. It warns and vibrates where Android lets it.

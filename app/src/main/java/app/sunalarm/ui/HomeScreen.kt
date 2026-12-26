@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.sunalarm.R
@@ -36,8 +37,10 @@ import app.sunalarm.alarm.Upcoming
 import app.sunalarm.data.AppSettings
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.AlarmCalculator
+import app.sunalarm.domain.Countdown
 import app.sunalarm.domain.Occurrence
 import app.sunalarm.domain.SolarCalculator
+import app.sunalarm.domain.SolsticeCalculator
 import app.sunalarm.domain.SunDay
 import app.sunalarm.domain.SunEvent
 import kotlinx.coroutines.launch
@@ -51,6 +54,9 @@ enum class Banner(val text: Int, val action: Int) {
     VOLUME(R.string.volume_banner, R.string.fix),
     TRAVEL(R.string.travel_banner, R.string.update),
     AWAKE(R.string.awake_question, R.string.awake_yes),
+    LOST(R.string.lost_banner, R.string.check),
+    STOPPED(R.string.stopped_banner, R.string.check),
+    UPDATED(R.string.updated_banner, R.string.check),
 }
 
 @Composable
@@ -62,6 +68,9 @@ fun HomeScreen(
     onEdit: (Alarm?) -> Unit,
     onToggle: (Alarm) -> Unit,
     onSettings: () -> Unit,
+    onTab: (Tab) -> Unit = { },
+    countdown: Countdown? = null,
+    onTimer: () -> Unit = { },
 ) {
     val context = LocalContext.current
     val now by currentTime()
@@ -82,6 +91,7 @@ fun HomeScreen(
     // The sun stands where it is now. Sliding it looks at another hour, and letting go brings it back.
     val today = now.atZone(zone).toLocalDate()
     val day = remember(settings.place, zone, today) { SunDay(today, settings.place, zone) }
+    val solstice = remember(settings.place, zone, today) { settings.place?.let { SolsticeCalculator.next(today, it, zone) } }
     val present = toPath(day.partAt(now))
     val slide = remember { Animatable(0f) }
     var sliding by remember { mutableStateOf(false) }
@@ -89,10 +99,11 @@ fun HomeScreen(
     val part = if (sliding) slide.value else present
     val shownTime = if (sliding) day.timeAt(fromPath(part)) else now
     val colors = SunColors.at(day.minutesFromHorizon(shownTime))
+    StatusIcons(white = colors.ink == Look.Paper)
 
     TwoParts(
         scene = { modifier ->
-            SunScene(SunPath.DAY, { part }, { colors }, modifier.testTag("sky")) { target ->
+            SunScene(SunPath.DAY, { part }, { colors }, modifier.testTag("sky"), solstice = solstice?.takeIf { it.date == today }?.kind) { target ->
                 scope.launch {
                     if (target != null) {
                         sliding = true
@@ -105,17 +116,16 @@ fun HomeScreen(
             }
         },
         header = { clockSize ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    when {
-                        sliding -> formatTime(context, shownTime, zone)
-                        again != null -> stringResource(R.string.rings_again)
-                        else -> next?.let { dayName(context, it.second, zone) }.orEmpty()
-                    },
-                    Modifier.weight(1f).padding(start = Look.Margin), colors.ink, style = MaterialTheme.typography.labelLarge,
-                )
-                WordButton(stringResource(R.string.settings), onSettings, colors.ink)
-            }
+            Tabs(Tab.ALARM, colors.ink, onTab, onSettings)
+            Text(
+                when {
+                    sliding -> formatTime(context, shownTime, zone)
+                    again != null -> stringResource(R.string.rings_again)
+                    else -> next?.let { (alarm, ring) -> listOfNotNull(dayName(context, ring, zone), alarm.label).joinToString(", ") }.orEmpty()
+                },
+                Modifier.padding(horizontal = Look.Margin), colors.ink, style = MaterialTheme.typography.labelLarge,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
             if (again != null) {
                 val label = stringResource(R.string.next_alarm, formatDayAndTime(context, again, zone))
                 BigClock(
@@ -143,14 +153,31 @@ fun HomeScreen(
         },
         button = {
             // The most important message never needs scrolling, not even on a small phone with large text.
-            banners.firstOrNull()?.let { BannerRow(it) { onBanner(it) } }
+            val first = banners.firstOrNull()
+            // A running timer matters more than a new time zone and less than anything that concerns an alarm.
+            if (countdown != null && (first == null || first == Banner.TRAVEL)) {
+                TimerStatus(countdown, onTimer)
+            } else if (first != null) {
+                BannerRow(first) { onBanner(first) }
+            }
             BottomButton(stringResource(R.string.add_alarm), { onEdit(null) }, colors)
         },
     ) {
+        val first = banners.firstOrNull()
+        if (countdown != null && first == Banner.TRAVEL) BannerRow(first) { onBanner(first) }
         banners.drop(1).forEach { BannerRow(it) { onBanner(it) } }
+        if (countdown != null && first != null && first != Banner.TRAVEL) TimerStatus(countdown, onTimer)
+        val place = settings.place
+        if (place != null && solstice != null && solstice.daysFrom(today) <= SOLSTICE_NOTICE_DAYS) {
+            Column(Modifier.padding(horizontal = Look.Margin)) {
+                SolsticeRow(solstice, today, place)
+                Rule()
+            }
+        }
         settings.alarms.forEachIndexed { index, alarm ->
             if (index > 0) Column(Modifier.padding(horizontal = Look.Margin)) { Rule() }
-            AlarmRow(alarm, rings[alarm], zone, colors, onClick = { onEdit(alarm) }, onToggle = { onToggle(alarm) })
+            val on = upcoming.showsOn(alarm, now, zone)
+            AlarmRow(alarm, rings[alarm], on, today, zone, colors, onClick = { onEdit(alarm) }, onToggle = { onToggle(alarm) })
         }
         Column(Modifier.padding(horizontal = Look.Margin)) {
             Rule()
@@ -160,11 +187,11 @@ fun HomeScreen(
 }
 
 /** From 0 at sunrise and 1 at sunset to a place on [SunPath.DAY], and back. */
-private fun toPath(part: Float): Float = (SunPath.NIGHT + part * (1 - 2 * SunPath.NIGHT)).coerceIn(0f, 1f)
+fun toPath(part: Float): Float = (SunPath.NIGHT + part * (1 - 2 * SunPath.NIGHT)).coerceIn(0f, 1f)
 
 private fun fromPath(place: Float): Float = (place - SunPath.NIGHT) / (1 - 2 * SunPath.NIGHT)
 
-private fun dayName(context: android.content.Context, ring: Occurrence, zone: ZoneId): String {
+internal fun dayName(context: android.content.Context, ring: Occurrence, zone: ZoneId): String {
     val date = ring.trigger.atZone(zone).toLocalDate()
     return when (date) {
         LocalDate.now(zone) -> context.getString(R.string.today)
@@ -191,14 +218,24 @@ fun SunriseLine(
 }
 
 @Composable
-private fun BannerRow(banner: Banner, onClick: () -> Unit) = Row(
-    Modifier.fillMaxWidth().background(if (banner == Banner.AWAKE) Look.Ink else Look.Bad).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
+private fun BannerRow(banner: Banner, onClick: () -> Unit) = StatusRow(
+    stringResource(banner.text), stringResource(banner.action),
+    if (banner == Banner.AWAKE || banner == Banner.UPDATED) Look.Ink else Look.Bad, onClick,
+)
+
+@Composable
+private fun TimerStatus(countdown: Countdown, onClick: () -> Unit) {
+    val now by currentMoment(countdown.end != null, stepMs = 200)
+    val left = formatLeft(locale(LocalContext.current), countdown.leftMs(now))
+    StatusRow(stringResource(R.string.timer_left, left), stringResource(R.string.open), Look.Ink, onClick)
+}
+
+@Composable
+private fun StatusRow(text: String, action: String, color: Color, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().background(color).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
 ) {
-    Text(
-        stringResource(banner.text), Modifier.weight(1f).padding(start = Look.Margin), Look.Paper,
-        style = MaterialTheme.typography.titleSmall,
-    )
-    WordButton(stringResource(banner.action), onClick, Look.Paper)
+    Text(text, Modifier.weight(1f).padding(start = Look.Margin), Look.Paper, style = MaterialTheme.typography.titleSmall)
+    WordButton(action, onClick, Look.Paper)
 }
 
 /** The next five mornings in five equal columns: day, first alarm, sunrise. */
@@ -213,10 +250,14 @@ private fun FiveDays(settings: AppSettings, now: Instant, zone: ZoneId) {
                 settings.place?.let { SolarCalculator.sunrise(date, it.latitude, it.longitude, zone) as? SunEvent.At }
             }
             val off = stringResource(R.string.off)
-            val alarm = firstRing(settings, date, zone)?.let { formatTime(context, it.trigger, zone) } ?: off
+            val rings = ringsOn(settings, date, zone)
+            val first = rings.firstOrNull()?.let { formatTime(context, it.trigger, zone) } ?: off
+            val more = rings.size - 1
+            val alarm = if (more > 0) stringResource(R.string.and_more, first, more) else first
+            val alarmSpoken = if (more > 0) stringResource(R.string.and_more_spoken, first, more) else first
             val rise = sunrise?.let { formatTime(context, it.instant, zone) } ?: "–"
             val spoken = stringResource(
-                R.string.day_spoken, date.dayOfWeek.getDisplayName(TextStyle.FULL, locale(context)), alarm, rise,
+                R.string.day_spoken, date.dayOfWeek.getDisplayName(TextStyle.FULL, locale(context)), alarmSpoken, rise,
             )
             Column(Modifier.weight(1f).padding(end = 6.dp).clearAndSetSemantics { contentDescription = spoken }) {
                 val size = TextAutoSize.StepBased(8.sp, 16.sp, 0.5.sp)
@@ -231,30 +272,37 @@ private fun FiveDays(settings: AppSettings, now: Instant, zone: ZoneId) {
     }
 }
 
-private fun firstRing(settings: AppSettings, date: LocalDate, zone: ZoneId): Occurrence? = settings.alarms
-    .filter { it.enabled && date.dayOfWeek in it.days && date != it.skipDate }
+private fun ringsOn(settings: AppSettings, date: LocalDate, zone: ZoneId): List<Occurrence> = settings.alarms
+    .filter { it.enabled && it.ringsOn(date) }
     .map { AlarmCalculator.occurrence(it, date, settings.place, zone, settings.fallbackTime) }
-    .minByOrNull { it.trigger }
+    .sortedBy { it.trigger }
 
 @Composable
 private fun AlarmRow(
     alarm: Alarm,
     ring: Occurrence?,
+    on: Boolean,
+    today: LocalDate,
     zone: ZoneId,
     colors: SunColors,
     onClick: () -> Unit,
     onToggle: () -> Unit,
 ) {
     val context = LocalContext.current
-    val time = ring?.let { formatTime(context, it.trigger, zone) } ?: "–"
-    val ink = if (alarm.enabled) Look.Ink else Look.SoftInk
+    val time = ring?.let { formatTime(context, it.trigger, zone) } ?: alarm.fixedTime?.let { formatTime(context, it) } ?: "–"
+    val ink = if (on) Look.Ink else Look.SoftInk
     val clock: @Composable (Modifier) -> Unit = {
         Text(time, it, ink, style = Look.Clock, maxLines = 1, autoSize = TextAutoSize.StepBased(16.sp, 30.sp, 1.sp))
     }
     val words: @Composable (Modifier) -> Unit = { modifier ->
         Column(modifier) {
-            Text(daysText(context, alarm.days), color = ink, style = MaterialTheme.typography.titleSmall)
-            if (ring != null) SunriseLine(alarm, ring, zone, Look.SoftInk)
+            Text(daysText(context, alarm, on, today), color = ink, style = MaterialTheme.typography.titleSmall)
+            alarm.label?.let { Text(it, color = ink, style = MaterialTheme.typography.bodySmall) }
+            if (ring != null) {
+                SunriseLine(alarm, ring, zone, Look.SoftInk)
+            } else if (alarm.fixedTime != null) {
+                Text(stringResource(R.string.fixed_line), color = Look.SoftInk, style = MaterialTheme.typography.bodySmall)
+            }
             alarm.skippedDay(LocalDate.now(zone))?.let {
                 Text(stringResource(R.string.skips, shortDate(context, it)), color = ink, style = MaterialTheme.typography.labelSmall)
             }
@@ -276,7 +324,7 @@ private fun AlarmRow(
                     words(Modifier.weight(1f).padding(end = 12.dp))
                 }
             }
-            SunSwitch(alarm.enabled, { onToggle() }, stringResource(R.string.alarm_switch, time), colors)
+            SunSwitch(on, { onToggle() }, stringResource(R.string.alarm_switch, listOfNotNull(time, alarm.label).joinToString(", ")), colors)
         }
     }
 }

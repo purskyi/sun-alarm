@@ -139,6 +139,7 @@ class ClockAndTravelTest {
         val alarm = Alarm(
             1, offsetMinutes = nextInt(-24, 25) * 5, days = DayOfWeek.entries.shuffled(this).take(nextInt(1, 8)).toSet(),
             notBefore = limits[0].takeIf { nextInt(4) == 0 }, notAfter = limits[1].takeIf { nextInt(4) == 0 },
+            fixedTime = LocalTime.of(nextInt(24), nextInt(60)).takeIf { nextInt(3) == 0 },
         )
         val start = Instant.ofEpochSecond(nextLong(1_767_225_600, 2_240_524_800)) // 2026 to 2040
         return Phone(alarm, place(), zones.random(this), LocalTime.of(nextInt(24), nextInt(60)), start).apply { reschedule() }

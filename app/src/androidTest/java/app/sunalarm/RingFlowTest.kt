@@ -337,7 +337,7 @@ class RingFlowTest {
         val pending = shell("dumpsys alarm").lineSequence()
             .count { Regex("^\\s*(RTC_WAKEUP|RTC) #\\d+: Alarm\\{.*${Regex.escape(app.packageName)}\\}?").containsMatchIn(it) }
         // Each alarm has its ring and a second chance one minute later. The evening check exists once, if it is still ahead.
-        val evening = if (PlanRules.eveningCheck(scheduler.nextRing(), Instant.now()) != null) 1 else 0
+        val evening = if (PlanRules.nextEveningCheck(plans().flatMap { it.rings }.map { it.trigger }, Instant.now()) != null) 1 else 0
         assertEquals(4 + evening, pending)
         assertTrue(scheduler.isArmed(1) && scheduler.isArmed(2))
         val next = app.getSystemService(android.app.AlarmManager::class.java).nextAlarmClock

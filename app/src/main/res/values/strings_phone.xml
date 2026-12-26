@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">The alarm at %1$s rang for 10 minutes and then stopped.</string>
+    <string name="missed_silent">The alarm at %1$s did not ring. The phone may have been off.</string>
+    <string name="missed_cut_off">The alarm at %1$s started to ring, but the phone interrupted it.</string>
+    <string name="missed_too_late">The alarm at %1$s did not ring. The phone delivered it more than 3 hours late.</string>
+    <string name="late_title">Your phone rang late</string>
+    <string name="late_text">The alarm at %1$s came %2$d min late. In Sun Alarm, open Settings, Alarm health check, to see the steps for your phone.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">Your phone had removed your alarm. It is set again.</string>
+    <string name="stopped_banner">Sun Alarm was force-stopped, which removed your alarm. It is set again.</string>
+    <string name="updated_banner">Your phone was updated. Check its battery settings again.</string>
+
+    <!-- Health check -->
+    <string name="health_last">Last alarm that arrived</string>
+    <string name="health_last_ok">On time</string>
+    <string name="health_last_bad">%1$d min late. Check the settings for your phone.</string>
+    <string name="health_last_bad_count">%1$d min late. Of the last %2$d alarms, %3$d came late. Check the settings for your phone.</string>
+    <string name="health_unused">Pause app activity if unused</string>
+    <string name="health_unused_ok">Off for Sun Alarm</string>
+    <string name="health_unused_bad">On. If nobody uses Sun Alarm for some months, Android can take its permissions away and stop it. Tap Fix and turn this switch off. Its name can differ a little.</string>
+    <string name="phone_steps_why">Many phones have extra battery settings that Sun Alarm cannot see. Please check them once.</string>
+    <string name="phone_steps_open">Settings for your phone</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">Settings for your phone</string>
+    <string name="phone_steps_setup">Let the phone keep your alarm</string>
+    <string name="phone_steps_intro">Some phones stop apps to save battery. Sun Alarm cannot see these settings, so please check them once, and again after a big system update. If a name differs on your phone, search for it in the phone’s Settings.</string>
+    <string name="phone_steps_later">You can do this now or later. In Sun Alarm, the steps are always under Settings, Alarm health check.</string>
+    <string name="phone_steps_last">Then tap “Ring a test in 10 seconds” and lock the phone. This test cannot show what happens after a whole night, so keep a second alarm for the first few days.</string>
+    <string name="phone_other">Another phone</string>
+    <string name="open_never_sleeping">Open “Never sleeping apps”</string>
+    <string name="open_autostart">Open Autostart</string>
+    <string name="open_other_permissions">Open “Other permissions”</string>
+    <string name="open_app_info">Open app info</string>
+    <string name="step_spoken">Step %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel and other phones</string>
+
+    <string-array name="steps_samsung">
+        <item>Open Settings, Battery, Background usage limits. On some phones Battery is inside “Battery and device care” or “Device care”.</item>
+        <item>Open “Never sleeping apps” (or “Never auto sleeping apps”), tap +, and add Sun Alarm.</item>
+        <item>Check that Sun Alarm is not under “Sleeping apps” or “Deep sleeping apps”.</item>
+        <item>Open Settings, Apps, Sun Alarm, Battery, and choose “Unrestricted”.</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>Open Settings, Apps, Manage apps, Sun Alarm. Turn on “Autostart”. On some phones it is under Settings, Apps, Permissions, “Background autostart”.</item>
+        <item>On the Sun Alarm page, open “Battery saver” (it may be called “Battery” or “Power”) and choose “No restrictions”.</item>
+        <item>Open “Other permissions”. Allow “Show on Lock screen” and “Open new windows while running in the background” (or “Display pop-up windows while running in the background”), if you see them.</item>
+        <item>Turn off “Pause app activity if unused”.</item>
+        <item>In the recent apps, hold the Sun Alarm card and tap the lock.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>Open Settings, Apps, App management, Sun Alarm, Battery usage. If it is not there, search Settings for “App battery management”.</item>
+        <item>Turn on “Allow background activity”.</item>
+        <item>Turn on “Allow auto launch”, if you see it.</item>
+        <item>Go back and turn off “Pause app activity if unused”.</item>
+        <item>In the recent apps, open the menu on the Sun Alarm card and tap “Lock”.</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>Open Settings, Battery, “Background power consumption management” (or “High background power consumption”). Allow it for Sun Alarm.</item>
+        <item>Search Settings for “Autostart” and turn it on for Sun Alarm.</item>
+        <item>Hold the Sun Alarm icon, open App info, Permissions. Allow “Show on lock screen” and “Background pop-ups”, if you see them.</item>
+        <item>In the recent apps, lock Sun Alarm.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>Search Settings for “App launch” (or “Launch”) and find Sun Alarm.</item>
+        <item>Turn off “Manage automatically”.</item>
+        <item>In the window that opens, turn on “Auto-launch”, “Secondary launch” and “Run in background”.</item>
+        <item>In the recent apps, swipe down on Sun Alarm to lock it.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>Open Settings, App management, App list, Sun Alarm, Battery, and choose “Unrestricted”.</item>
+        <item>Open Phone Master, Toolbox, Auto-start management, and allow Sun Alarm.</item>
+        <item>In the recent apps, lock Sun Alarm.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>Open Settings, Apps, Sun Alarm, App battery usage, and choose “Unrestricted”.</item>
+        <item>On the Sun Alarm page, turn off “Pause app activity if unused”.</item>
+    </string-array>
+</resources>

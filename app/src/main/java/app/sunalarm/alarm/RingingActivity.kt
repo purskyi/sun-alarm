@@ -46,6 +46,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -70,6 +71,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
@@ -79,6 +81,7 @@ import androidx.core.content.ContextCompat
 import app.sunalarm.R
 import app.sunalarm.data.PlanStore
 import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.Solstice
 import app.sunalarm.ui.BigClock
 import app.sunalarm.ui.Look
 import app.sunalarm.ui.StatusIcons
@@ -89,6 +92,8 @@ import app.sunalarm.ui.SunScene
 import app.sunalarm.ui.currentTime
 import app.sunalarm.ui.formatTime
 import app.sunalarm.ui.reducedMotion
+import app.sunalarm.ui.solsticeName
+import app.sunalarm.ui.solsticeToday
 import kotlinx.coroutines.delay
 import java.time.Duration
 import java.time.Instant
@@ -133,13 +138,17 @@ class RingingActivity : ComponentActivity() {
         )
         val snooze = intent.getIntExtra(EXTRA_SNOOZE, 10).takeIf { it in Alarm.SNOOZE_CHOICES } ?: 10
         val fade = intent.getIntExtra(EXTRA_FADE, 60).coerceIn(0, Alarm.MAX_FADE)
+        val title = mutableStateOf(intent.getStringExtra(EXTRA_TITLE))
         setContent {
             SunAlarmTheme {
-                CloseWhenSilent()
+                CloseWhenSilent { title.value = it }
+                val solstice by produceState<Solstice?>(null) { value = solsticeToday(this@RingingActivity) }
                 RingingScreen(
                     startedAt, snooze, fade, ::setBrightness,
                     onSnooze = { send(RingService.ACTION_SNOOZE) },
                     onDismiss = { send(RingService.ACTION_DISMISS) },
+                    title = title.value,
+                    solstice = solstice,
                 )
             }
         }
@@ -148,14 +157,21 @@ class RingingActivity : ComponentActivity() {
     /**
      * Closes a left-over screen if the service has stopped without telling us. A missing file is not enough to know
      * that, because a full phone cannot save it, so the service is asked. It answers with ACTION_ENDED.
+     * Also passes on the new title when a second alarm joins the ring.
      */
     @Composable
-    private fun CloseWhenSilent() {
+    private fun CloseWhenSilent(onTitle: (String) -> Unit) {
         LaunchedEffect(Unit) {
             val store = PlanStore(this@RingingActivity)
+            var ids = store.loadActive()?.alarmIds
             while (true) {
                 delay(2_000)
-                if (store.loadActive() != null) continue
+                val active = store.loadActive()
+                if (active != null) {
+                    if (active.alarmIds != ids) onTitle(RingTitle.text(this@RingingActivity, active.alarmIds, active.startedAt))
+                    ids = active.alarmIds
+                    continue
+                }
                 runCatching { startService(RingService.intent(this@RingingActivity, RingService.ACTION_CHECK)) }
                 delay(13_000)
             }
@@ -175,13 +191,15 @@ class RingingActivity : ComponentActivity() {
         private const val EXTRA_STARTED = "started_at"
         private const val EXTRA_SNOOZE = "snooze_minutes"
         private const val EXTRA_FADE = "fade_seconds"
+        private const val EXTRA_TITLE = "title"
 
-        fun intent(context: Context, startedAt: Instant, snoozeMinutes: Int, fadeSeconds: Int): Intent =
+        fun intent(context: Context, startedAt: Instant, snoozeMinutes: Int, fadeSeconds: Int, title: String? = null): Intent =
             Intent(context, RingingActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
                 .putExtra(EXTRA_STARTED, startedAt.toEpochMilli())
                 .putExtra(EXTRA_SNOOZE, snoozeMinutes)
                 .putExtra(EXTRA_FADE, fadeSeconds)
+                .putExtra(EXTRA_TITLE, title)
     }
 }
 
@@ -193,6 +211,8 @@ fun RingingScreen(
     onBrightness: (Float) -> Unit,
     onSnooze: () -> Unit,
     onDismiss: () -> Unit,
+    title: String? = null,
+    solstice: Solstice? = null,
 ) {
     // Back does nothing, so the alarm cannot be hidden by accident.
     BackHandler { }
@@ -216,13 +236,19 @@ fun RingingScreen(
     val ink by remember { derivedStateOf { SunColors.at(minutes()).ink } }
 
     StatusIcons(white = ink == Look.Paper, navigationToo = true)
-    val clock: @Composable (Modifier, TextUnit) -> Unit = { modifier, largest ->
+    val clock: @Composable (Modifier, TextUnit, Boolean) -> Unit = { modifier, largest, room ->
         Column(modifier.padding(vertical = 16.dp)) {
             Text(
-                stringResource(R.string.ringing_title), Modifier.padding(horizontal = Look.Margin), ink,
-                style = MaterialTheme.typography.labelLarge,
+                title ?: stringResource(R.string.ringing_title), Modifier.padding(horizontal = Look.Margin).testTag("ringing_title"), ink,
+                style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             BigClock(formatTime(context, now, ZoneId.systemDefault()), ink, largest, Modifier.testTag("ringing_time"))
+            if (solstice != null && room) {
+                Text(
+                    stringResource(solsticeName(solstice)), Modifier.padding(horizontal = Look.Margin).testTag("ringing_solstice"), ink,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
         }
     }
     val buttons: @Composable (Modifier) -> Unit = { modifier ->
@@ -240,12 +266,14 @@ fun RingingScreen(
     }
 
     Box(Modifier.fillMaxSize()) {
-        SunScene(SunPath.MORNING, { (minutes() + 120) / 240 }, { SunColors.at(minutes()) }, Modifier.fillMaxSize(), raised = true)
+        SunScene(SunPath.MORNING, { (minutes() + 120) / 240 }, { SunColors.at(minutes()) }, Modifier.fillMaxSize(), raised = true, solstice = solstice)
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+            // On a small phone with large text the buttons need the space more than the name of the day.
+            val room = maxHeight / LocalDensity.current.fontScale >= 400.dp
             // Both buttons are always in view, also on a phone held sideways.
             if (maxHeight < 480.dp && maxWidth > maxHeight) {
                 Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-                    clock(Modifier.weight(1f).verticalScroll(rememberScrollState()), 72.sp)
+                    clock(Modifier.weight(1f).verticalScroll(rememberScrollState()), 72.sp, true)
                     buttons(Modifier.weight(1f).verticalScroll(rememberScrollState()))
                 }
             } else {
@@ -253,7 +281,7 @@ fun RingingScreen(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    clock(Modifier, 134.sp)
+                    clock(Modifier, 134.sp, room)
                     buttons(Modifier.widthIn(max = 480.dp).fillMaxWidth())
                 }
             }
@@ -262,7 +290,7 @@ fun RingingScreen(
 }
 
 @Composable
-private fun RoundButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
+fun RoundButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
     modifier.fillMaxWidth().background(Look.Paper, CircleShape).clip(CircleShape)
         .clickable(role = Role.Button, onClick = onClick).heightIn(min = 72.dp).padding(horizontal = 24.dp, vertical = 12.dp),
     contentAlignment = Alignment.Center,

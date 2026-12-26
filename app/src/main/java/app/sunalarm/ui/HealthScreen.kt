@@ -33,6 +33,7 @@ fun HealthScreen(
     onReschedule: () -> Unit,
     onChoosePlace: () -> Unit,
     onMessage: (Int) -> Unit,
+    onPhoneSteps: () -> Unit,
     onTest: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -59,6 +60,7 @@ fun HealthScreen(
             }
             Fix.ChoosePlace -> onChoosePlace()
             Fix.Reschedule -> onReschedule()
+            Fix.PhoneSteps -> onPhoneSteps()
         }
         onRefresh()
     }
@@ -66,8 +68,9 @@ fun HealthScreen(
     Sheet(stringResource(R.string.health_check), onBack) {
         items.forEach { item -> HealthRow(item) { fix(item) } }
         Section(null, Modifier.padding(top = 4.dp)) {
-            Text(stringResource(R.string.health_brand), Modifier.padding(vertical = 12.dp), Look.SoftInk, style = MaterialTheme.typography.bodyMedium)
-            MainButton(stringResource(R.string.test_alarm), onTest, Modifier.fillMaxWidth())
+            Text(stringResource(R.string.phone_steps_why), Modifier.padding(vertical = 12.dp), Look.SoftInk, style = MaterialTheme.typography.bodyMedium)
+            SideButton(stringResource(R.string.phone_steps_open), onPhoneSteps, Modifier.fillMaxWidth())
+            MainButton(stringResource(R.string.test_alarm), onTest, Modifier.fillMaxWidth().padding(top = 8.dp))
         }
     }
 }

@@ -82,6 +82,8 @@ object SettingsCodec {
         .putOpt("sound", alarm.soundUri).put("vibrate", alarm.vibrate)
         .put("snooze", alarm.snoozeMinutes).put("fade", alarm.fadeSeconds)
         .putOpt("skip", alarm.skipDate?.toEpochDay()).put("wakeCheck", alarm.wakeCheck)
+        .putOpt("time", alarm.fixedTime?.let { it.toSecondOfDay() / 60 })
+        .putOpt("once", alarm.onceDate?.toEpochDay()).putOpt("label", alarm.label)
 
     private fun alarm(json: JSONObject): Alarm? {
         val days = json.optJSONArray("days") ?: return null
@@ -98,6 +100,9 @@ object SettingsCodec {
             fadeSeconds = json.optInt("fade", 60),
             skipDate = json.day("skip"),
             wakeCheck = json.optBoolean("wakeCheck"),
+            fixedTime = json.minuteOfDay("time"),
+            onceDate = json.day("once"),
+            label = json.string("label")?.let(Alarm::cleanLabel),
         ).takeIf { it.isValid }
     }
 }
@@ -119,7 +124,7 @@ object PlanCodec {
                     .putOpt("sound", plan.soundUri).put("vibrate", plan.vibrate)
                     .put("snooze", plan.snoozeMinutes).put("fade", plan.fadeSeconds)
                     .putOpt("handled", plan.handledDate?.toEpochDay()).putOpt("handledAt", plan.handledAt?.toEpochMilli())
-                    .put("check", plan.check.name).put("loud", plan.loud)
+                    .put("check", plan.check.name).put("loud", plan.loud).put("once", plan.once)
                     .apply {
                         plan.snooze?.let {
                             put("snoozeAt", it.until.toEpochMilli())
@@ -156,6 +161,7 @@ object PlanCodec {
             check = WakeCheck.entries.firstOrNull { it.name == json.optString("check") } ?: WakeCheck.OFF,
             loud = json.optBoolean("loud"),
             handledAt = json.optLong("handledAt", -1).takeIf { it in 0..MAX_EPOCH_SECOND * 1000 }?.let(Instant::ofEpochMilli),
+            once = json.optBoolean("once"),
         )
     }
 }

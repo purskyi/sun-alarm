@@ -11,7 +11,10 @@ import app.sunalarm.data.AppSettings
 import app.sunalarm.data.SettingsStore
 import app.sunalarm.data.valueOrNull
 import app.sunalarm.domain.Alarm
+import app.sunalarm.domain.AlarmEdits
 import app.sunalarm.domain.Place
+import app.sunalarm.health.PhoneNotice
+import app.sunalarm.health.PhoneWatch
 import app.sunalarm.location.LocationFinder
 import app.sunalarm.location.LocationResult
 import kotlinx.coroutines.Dispatchers
@@ -39,12 +42,15 @@ data class UiState(
     val scheduleVersion: Int = 0,
     /** What is really planned, read from the scheduler. */
     val upcoming: Upcoming = Upcoming(),
+    /** What the phone did while the app was closed. Each stays until the person has seen it. */
+    val phoneNotices: Set<PhoneNotice> = emptySet(),
 )
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val store = SettingsStore(application)
     private val scheduler = AlarmScheduler(application)
     private val finder = LocationFinder(application)
+    private val phone = PhoneWatch(application)
     private val writes = Mutex()
     private var search: Job? = null
     private val mutableState = MutableStateFlow(UiState())
@@ -63,10 +69,15 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val settings = writes.withLock {
             withContext(Dispatchers.IO) {
                 val value = store.load().valueOrNull() ?: AppSettings()
+                // Before the alarms are set again, because that hides what was lost.
+                val notices = runCatching { phone.look(scheduler, value.setupDone) }.getOrDefault(emptySet())
                 scheduler.rescheduleAll()
                 val upcoming = scheduler.upcoming()
                 mutableState.update {
-                    it.copy(loaded = true, settings = value, scheduleVersion = it.scheduleVersion + 1, upcoming = upcoming)
+                    it.copy(
+                        loaded = true, settings = value, scheduleVersion = it.scheduleVersion + 1, upcoming = upcoming,
+                        phoneNotices = it.phoneNotices + notices,
+                    )
                 }
                 value
             }
@@ -81,12 +92,24 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             show(R.string.too_many_alarms)
             return
         }
+        store(alarm) { new -> AlarmEdits.prepared(new, Instant.now(), ZoneId.systemDefault()) }
+    }
+
+    /** Turns the switch of an alarm on Home to the other side. */
+    fun switchAlarm(alarm: Alarm) {
+        val zone = ZoneId.systemDefault()
+        val on = state.value.upcoming.showsOn(alarm, Instant.now(), zone)
+        store(alarm) { new -> AlarmEdits.switched(new, !on, Instant.now(), zone) }
+    }
+
+    private fun store(alarm: Alarm, prepare: (Alarm) -> Alarm) {
         change(afterSave = { settings ->
             val id = if (alarm.id == 0) settings.alarms.maxOf { it.id } else alarm.id
             scheduler.onAlarmChanged(id)
-            if (!alarm.enabled) RingService.remove(getApplication(), id)
+            if (settings.alarms.none { it.id == id && it.enabled }) RingService.remove(getApplication(), id)
         }) { settings ->
-            val saved = if (alarm.id == 0) alarm.copy(id = freeId(settings)) else alarm
+            val withId = if (alarm.id == 0) alarm.copy(id = freeId(settings)) else alarm
+            val saved = prepare(withId)
             require(saved.isValid)
             settings.copy(alarms = (settings.alarms.filter { it.id != saved.id } + saved).sortedBy { it.id })
         }
@@ -111,6 +134,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             withContext(Dispatchers.IO) { scheduler.waitingForAnswer()?.let(scheduler::confirmAwake) }
             readUpcoming()
         }
+    }
+
+    fun noticeSeen(notice: PhoneNotice) {
+        mutableState.update { it.copy(phoneNotices = it.phoneNotices - notice) }
+        viewModelScope.launch(Dispatchers.IO) { phone.seen(notice) }
     }
 
     /** A ring, a snooze or a new time zone can change the plan while the app is open. */
