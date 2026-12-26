@@ -206,7 +206,9 @@ private fun BannerRow(banner: Banner, onClick: () -> Unit) = Row(
 private fun FiveDays(settings: AppSettings, now: Instant, zone: ZoneId) {
     val context = LocalContext.current
     val today = now.atZone(zone).toLocalDate()
-    Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 18.dp)) {
+    // Large text gets the full width, one day below the other.
+    val large = LocalDensity.current.fontScale > 1.3f
+    FiveParts(large) { part ->
         repeat(5) { index ->
             val date = today.plusDays(index + 1L)
             val sunrise = remember(settings.place, date, zone) {
@@ -218,17 +220,29 @@ private fun FiveDays(settings: AppSettings, now: Instant, zone: ZoneId) {
             val spoken = stringResource(
                 R.string.day_spoken, date.dayOfWeek.getDisplayName(TextStyle.FULL, locale(context)), alarm, rise,
             )
-            Column(Modifier.weight(1f).padding(end = 6.dp).clearAndSetSemantics { contentDescription = spoken }) {
-                val size = TextAutoSize.StepBased(8.sp, 16.sp, 0.5.sp)
-                Text(
-                    date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale(context)), fontWeight = FontWeight.Bold,
-                    maxLines = 1, autoSize = size,
-                )
+            val day = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale(context))
+            if (large) {
+                Column(part.padding(vertical = 6.dp).clearAndSetSemantics { contentDescription = spoken }) {
+                    Text(day, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text(alarm)
+                    Text("↑ $rise", color = Look.SoftInk, style = MaterialTheme.typography.bodySmall)
+                }
+                return@repeat
+            }
+            Column(part.padding(end = 6.dp).clearAndSetSemantics { contentDescription = spoken }) {
+                val size = TextAutoSize.StepBased(6.sp, 16.sp, 0.5.sp)
+                Text(day, fontWeight = FontWeight.Bold, maxLines = 1, autoSize = size)
                 Text(alarm, maxLines = 1, autoSize = size)
-                Text("↑ $rise", color = Look.SoftInk, maxLines = 1, autoSize = TextAutoSize.StepBased(7.sp, 13.sp, 0.5.sp))
+                Text("↑ $rise", color = Look.SoftInk, maxLines = 1, autoSize = TextAutoSize.StepBased(6.sp, 13.sp, 0.5.sp))
             }
         }
     }
+}
+
+@Composable
+private fun FiveParts(large: Boolean, content: @Composable (Modifier) -> Unit) {
+    val modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 18.dp)
+    if (large) Column(modifier) { content(Modifier.fillMaxWidth()) } else Row(modifier) { content(Modifier.weight(1f)) }
 }
 
 private fun firstRing(settings: AppSettings, date: LocalDate, zone: ZoneId): Occurrence? = settings.alarms

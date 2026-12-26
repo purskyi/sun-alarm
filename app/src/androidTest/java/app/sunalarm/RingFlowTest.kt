@@ -433,8 +433,7 @@ class RingFlowTest {
             waitForRing()
             command(RingService.ACTION_DISMISS)
             RingService.start(app, 2)
-            Thread.sleep(700)
-            assertEquals("Round $round", listOf(2), RingService.ring.value?.alarmIds)
+            waitUntil("the second alarm in round $round") { RingService.ring.value?.alarmIds == listOf(2) }
             waitUntil("the sound") { alarmSoundPlaying() }
             command(RingService.ACTION_DISMISS)
             waitForSilence()

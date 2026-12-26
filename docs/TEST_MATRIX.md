@@ -1,31 +1,42 @@
 # Test table
 
-Everything here was run on **24 December 2026** on Android emulators (AOSP images, no Google Play Services) on one Windows PC.
+Everything in the first table was run on **26 December 2026** with version 1.0.0 on Android emulators (AOSP images, no Google Play Services) on one Windows PC.
 **No real phone was used.** What was not tested is listed at the end.
 
 ## Summary
 
 | Kind of test | 13 (API 33) | 14 (API 34) | 15 (API 35) | 16 (API 36) | 17 (API 37) |
 |---|---|---|---|---|---|
-| On-device tests, 52 in `app/src/androidTest` | 51 passed, 1 skipped | 51 passed, 1 skipped | 51 passed, 1 skipped | 51 passed, 1 skipped | 51 passed, 1 skipped |
-| Whole-phone scenarios, `scripts/device_tests.ps1` | no open failure | no open failure, 3 steps repeated (note 1) | no failure (note 2) | no failure | no failure |
-| Real 5 min snooze and 10 min limit | passed (note 3) | passed (note 3) | passed (note 2) | passed | passed (note 3) |
-| Signed release build, used by hand-like taps | not run | passed | not run | not run | passed |
+| On-device tests, 103 in `app/src/androidTest` | 102 passed, 1 skipped | 102 passed, 1 skipped | 102 passed, 1 skipped | 102 passed, 1 skipped | 102 passed, 1 skipped |
+| Whole-phone scenarios, `scripts/device_tests.ps1` | 28 passed, 2 expected limits, 1 not possible | 29 passed, 2 expected limits, 1 not possible | 30 passed, 2 expected limits | 30 passed, 2 expected limits | 32 passed, 3 expected limits |
 
 The skipped test does not apply to that version: the full-screen permission exists only from Android 14.
+"Not possible" is the ringer on silent: Android 13 and 14 have no shell command for it.
 
-Also run on the PC: **37 of 37 unit tests**, lint for release (0 errors) and the manifest check. The on-device tests were also run once
-through Gradle (`connectedDebugAndroidTest`, Android 17) with dependency verification on.
+After this round only the row of five days on Home changed (large text gets one day per line, so that AM and PM are never cut off), and one test was added.
+`ScreensTest` and `AccessibilityTest`, 29 tests, ran again with that change on Android 13, 14, 15, 16 and 17: all passed. There are now 104 on-device tests.
 
-Notes
+Also run on the PC: **67 of 67 unit tests** (they also pass on Linux), lint for release and the manifest check.
 
-1. In the full run on Android 14, three steps failed. Each was traced and repeated:
-   - *Ringing screen crashes*: the phone was awake, so Android showed a notification instead of the full screen. SystemUI had woken it for an
-     alarm that was dismissed about two seconds earlier. The app had already removed that notification. The script now presses the power key again. Passed 3 of 3.
-   - *Direct Boot, slide to turn off*: the script swiped before the buttons were drawn, about one second after the screen appeared. The script now waits. Passed.
-   - *Force stop, set again after opening*: followed from the step above. Passed in the repeat, and 4 of 4 on its own.
-2. Run just before the last code change, which only sets the color of the navigation buttons on the ringing screen.
-3. Run a little earlier the same day. Later changes touched only the look of the screens.
+Tests that failed on the way to this version, and why:
+
+- *Android 16, ringing screen*: while another notification of the app was shown, the alarm sounded but the full screen did not open. This was a fault in the app. It is fixed
+  and covered by `TroubleTest.theRingingScreenOpensWhileOtherNotificationsAreShown`.
+- *Android 15, volume turned to zero*: the test played a sound without the alarm service, and Android 15 gives such an app no audio focus. The test now uses a real ring.
+- *Android 13, `TroubleTest`*: one failure caused by a file that an interrupted run had left behind. From a clean state it passed 2 of 2.
+
+### Real-life situations
+
+Run on 25 December 2026 with an **earlier build of version 1.0.0**. They were not repeated with the final build.
+
+| Situation | Android | What was seen |
+|---|---|---|
+| Phone call while it rings | 14, 17 | Rings, the call goes on |
+| Sound system of the phone restarts while it rings | 14, 17 | The sound comes back by itself after 2 to 17 seconds (Android 17) |
+| Storage completely full | 14, 17 | Rings, snoozes for the right time, stays off after Dismiss |
+| Low memory, Android stops other programs | 14, 17 | Rings and keeps ringing |
+| Many mornings in a row, with New Year and both daylight saving changes | 17 | Every ring within 2 minutes of the expected time, no double ring |
+| Real TalkBack on a ringing phone | 15 | One touch only selects a button, a double tap turns the alarm off or snoozes it |
 
 ## Scenarios
 
@@ -39,6 +50,7 @@ Notes
 | Polar day and polar night | PC | No sunrise, and the two are told apart | `SolarCalculatorTest.daysWithoutSunriseMatchNoaa`, `polarDayAndNightAreToldApart` |
 | No sunrise that day | PC | Rings at the fallback time | `AlarmCalculatorTest.fallbackIsUsedWithoutSunrise` |
 | Leap day | PC | Fits between 28 February and 1 March | `SolarCalculatorTest.leapDayFitsBetweenItsNeighbours` |
+| Second, separate calculation; random places and dates | PC | The sun is at the horizon at every calculated moment | `SunriseSecondSourceTest` (3 tests) |
 
 ### 2. Time
 
@@ -48,10 +60,14 @@ Notes
 | Never earlier, never later | PC | Limits hold | `AlarmCalculatorTest.limitsHoldInBothDirections` |
 | Weekdays, crossing midnight | PC | Belongs to the day of the sunrise | `AlarmCalculatorTest.onlyChosenWeekdaysRing`, `alarmBeforeMidnightBelongsToTheSunriseDay` |
 | Both daylight saving changes | PC | Follows the real sunrise | `AlarmCalculatorTest.daylightSavingStartsAndEnds`, `limitInsideTheSkippedHourMovesForward` |
-| Time zone travel | PC, all | Moves to the new local time | `AlarmCalculatorTest.travelKeepsTheRealSunriseMoment`, *Time zone changes* |
+| Time zone travel | PC, all | Moves to the new local time | `AlarmCalculatorTest.travelKeepsTheRealSunriseMoment`, *Time zone changes, alarm in 4 hours* |
 | Clock 5 min past the alarm | All | Rings at once | *Clock moved forward past the alarm by 5 min* |
 | Clock 2 hours past the alarm | All | Missed-alarm notification, no late ring | *Clock moved forward by 2 hours* |
 | Clock moved back after ringing | PC, all | Does not ring twice | *Clock moved back after the alarm*, `AlarmCalculatorTest.aDayThatAlreadyRangIsSkippedEvenAfterTheClockGoesBack` |
+| A year of travel, date line, wrong clock, clock that starts in 1970 | PC | No morning lost, no double ring | `ClockAndTravelTest` (8 tests) |
+| Random alarms for a whole year | PC | Every chosen day rings exactly once | `RandomDataTest` (4 tests) |
+| New zone or place shortly before the alarm | PC, all | That ring still comes | `PlanRulesTest.aNewTimeZoneShortlyBeforeTheAlarmDoesNotSwallowIt`, *Time zone changes minutes before the alarm* |
+| Skip the next ring | PC, all | Only that day is left out | `AlarmCalculatorTest.skippingLeavesOutOneDayOnly`, `FeaturesTest.aSkippedDayIsNotPlannedAndTheNextOneIs` |
 
 ### 3. Phone state
 
@@ -67,7 +83,14 @@ Notes
 | Restart, before the first unlock | All | Rings, can be turned off | *Restart, PIN not entered yet (Direct Boot)* |
 | After the first unlock | All | Full schedule is set again | *After the first unlock* |
 | App update before and while ringing | All | Rings, rings again | *App update before the alarm*, *App update while ringing* |
-| Force stop | All | **Does not ring.** Android cancels every alarm until the app is opened | *Force stop* |
+| Force stop | 14 to 17 | **Does not ring.** Android cancels every alarm until the app is opened | *Force stop* |
+| Force stop | 13 | The alarm still rang on the emulator | *Force stop* |
+| Alarm service stopped by the phone | All | Rings again within about a minute | *Phone stops the alarm service while it rings*, `TroubleTest.theGuardContinuesARingThatThePhoneKilled` |
+| First system alarm got lost | All | A second one rings | `TroubleTest.theSecondSystemAlarmRingsWhenTheFirstOneGotLost` |
+| No storage left | All | Rings, stays off after Dismiss | `TroubleTest.withoutStorageADismissedAlarmStaysOff`, `theReserveMakesRoomForOneMoreSave` |
+| Damaged files | PC, all | The copy is used, the alarm rings | `TroubleTest.aDamagedSettingsFileIsReplacedByItsCopy`, `RingFlowTest.damagedPlanStillRings` |
+| Other notifications of the app are shown | All | The full screen opens, and they come back afterwards | `TroubleTest.theRingingScreenOpensWhileOtherNotificationsAreShown`, `missedAlarmsAndAnOpenQuestionComeBackAfterTheRing` |
+| Evening check, 9 hours before | All | Warns only when something is wrong | *Evening check*, `FeaturesTest.theEveningCheckSpeaksOnlyWhenSomethingIsWrong` |
 
 ### 4. Permissions
 
@@ -98,13 +121,16 @@ Notes
 | Ringer on silent | 15 to 17 | Rings with sound | *Ringer on silent* (13 and 14 have no shell command for it) |
 | Do Not Disturb, alarms allowed | All | Rings with sound | *Do Not Disturb, alarms allowed* |
 | Do Not Disturb, total silence | All | **Android mutes every alarm.** The alarm still starts, health check warns. On 13 the system report does not show the mute | *Do Not Disturb, total silence*, `PhoneStateTest.healthShowsDoNotDisturbOnlyWhenItBlocksAlarms` |
-| Alarm volume zero | All | Vibrates, health check warns | `RingFlowTest.silencedAlarmVolumeVibratesEvenWhenVibrationIsOff`, `PhoneStateTest.healthShowsZeroVolume` |
+| Alarm volume zero | All | Vibrates, health check warns | `RingFlowTest.aSilentAlarmAsksForVibrationEvenWhenItIsSwitchedOff`, `PhoneStateTest.healthShowsZeroVolume` |
 | Sound file missing | All | Bundled sound plays | `RingFlowTest.missingSoundFilePlaysTheBundledSound` |
 | No sound can play | All | Vibrates | `RingFlowTest.vibratesWhenNoSoundCanBePlayed` |
 | Fade in | PC | Never gets quieter | `ProjectRulesTest.soundFadesInAndNeverGoesDown` |
 | Strict audio mode, phone locked | 17 | Sound plays | *Strict audio mode, phone locked* |
 | Strict audio mode, phone in use | 17 | **Sound is muted**, phone vibrates and shows the notification | *Strict audio mode, phone in use* |
 | Bluetooth, headphones, during a call | none | See the manual checklist, steps 15 to 18 | **Not tested** |
+| Low alarm volume | All | Goes up while ringing, comes back afterwards | `FeaturesTest.aLowVolumeGoesUpWhileRingingAndBackAfterwards`, `theOldVolumeComesBackEvenAfterTheAppWasKilled` |
+| Volume turned to zero while ringing | All | Vibrates | `TroubleTest.turningTheVolumeToZeroWhileRingingVibrates` |
+| Power key while ringing | All | The vibration comes back | `TroubleTest.theVibrationComesBackAfterThePowerKey` |
 
 ### 7. Alarms
 
@@ -115,6 +141,9 @@ Notes
 | Edit or delete while ringing | All | Edit keeps ringing, delete stops | `RingFlowTest.editingWhileItRingsKeepsItRingingAndSetsTheNewTime`, `deletingTheAlarmWhileItRingsStopsIt`, `deletingOneOfTwoKeepsTheOtherRinging` |
 | No duplicates | All | Rings once, one system alarm | `RingFlowTest.theSameAlarmNeverRingsTwice`, `reschedulingManyTimesKeepsOneSystemAlarm`, `savingIsNotLostWhileAnotherThreadReads` |
 | Nobody answers | All | Stops after 10 min, missed-alarm notification | *Nobody answers for 10 min* |
+| "Are you awake?" | All | Rings once more without an answer, not with one | *Are you awake? without an answer*, `FeaturesTest.withoutAnAnswerTheAlarmRingsOnceMore`, `theAnswerCancelsTheSecondRingAndKeepsTomorrow` |
+| Saving an alarm during its snooze | All | The snooze stays | `RingFlowTest.savingAnAlarmKeepsItsSnooze` |
+| Another alarm starts in the moment of Dismiss | All | It rings | `RingFlowTest.anAlarmThatStartsDuringDismissStillRings` |
 
 ### 8. Security
 
@@ -127,6 +156,7 @@ Notes
 | Backups | PC, all | Refused, everything excluded | *Backup*, `SecurityTest.backupIsOff`, `ProjectRulesTest.backupAndTransferRulesLeaveEverythingOut` |
 | Storage before the first unlock | All | Holds no location | `SecurityTest.locationStaysOutOfDeviceProtectedStorage` |
 | Delete all my data | All | Nothing is left | `SecurityTest.deleteAllDataLeavesNothingBehind` |
+| Answer "I am awake" | All | Needs an unlock, no other app can send it | `PrivacyTest.theAwakeAnswerNeedsAnUnlock`, `anotherAppCannotAnswerContinueOrRepeatAnAlarm` |
 
 ### 9. Screens
 
@@ -138,6 +168,9 @@ Notes
 | Slide and accessible button | All | Both turn the alarm off | `ScreensTest.ringingScreenDismissesBySlideAndByButton` |
 | Reduced motion | 14 | Final picture at once | Looked at by hand |
 | TalkBack itself | none | See the manual checklist, step 20 | **Not tested** |
+| Words and size of every control | All | Every control can be read out and is large enough | `AccessibilityTest` (5 tests) |
+| Largest text on a narrow phone, AM and PM | All | Each of the five days gets the full width | `ScreensTest.largeTextGivesEachOfTheFiveDaysTheFullWidth` |
+| Right-to-left phone | All | Both slides work | `ScreensTest.theSlideWorksOnARightToLeftPhone`, `slidingTheSunWorksOnARightToLeftPhone` |
 
 ## Expected limits
 
@@ -146,7 +179,7 @@ Notes
   visible and the sound plays. With the phone in use only a notification is visible, so the sound is muted and the phone vibrates. In the normal
   mode of Android 17 the sound plays in both cases.
 - **Total silence** in Do Not Disturb mutes every alarm app. The health check shows it in red.
-- **Force stop** cancels all alarms of an app until it is opened again.
+- **Force stop** on Android 14 and newer cancels all alarms of an app until it is opened again.
 - **Phone awake and unlocked**: Android shows a notification with Snooze and Dismiss instead of the full screen.
 - **Android 13 and 14**: if the power key is pressed within about two seconds after an alarm was dismissed, the screen may light up once more.
 
@@ -154,10 +187,9 @@ Notes
 
 - Any real phone: Pixel, Samsung, Xiaomi or another brand, and their battery managers
 - A whole night of real standby
-- Bluetooth, wired or USB headphones, a real speaker, a phone call while it rings
-- TalkBack with a person listening
+- Bluetooth, wired or USB headphones, a real speaker
+- TalkBack used by a person who depends on it
 - A real position from satellites or mobile networks (a simulated one was used)
-- Real low memory (the process was killed instead)
-- The CI workflow in `.github/workflows/ci.yml`. It has never run, because the project is not on GitHub yet
+- The real-life situations above with the final build
+- The CI workflow in `.github/workflows/ci.yml` on GitHub
 - Building in Android Studio itself. The same Gradle build was run on the command line
-- A release signed with your own key (a throwaway key was used)

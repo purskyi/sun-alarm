@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -429,6 +430,20 @@ class ScreensTest {
         // The path of the sun is a picture of the morning and is not mirrored: later is always to the right.
         compose.onNodeWithTag("offset").performTouchInput { swipeRight(startX = center.x, endX = center.x + width / 5f, durationMillis = 400) }
         compose.runOnIdle { assertTrue("Offset ${alarm.offsetMinutes}", alarm.offsetMinutes > 0) }
+    }
+
+    /** Five columns on a narrow phone have no room for "10:53 AM" in large letters, and AM or PM got lost. */
+    @Test
+    fun largeTextGivesEachOfTheFiveDaysTheFullWidth() {
+        open()
+        val settings = AppSettings(setupDone = true, place = berlin, alarms = listOf(Alarm(id = 1)))
+        val tomorrow = java.time.LocalDate.now().plusDays(1).dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())
+        show {
+            DeviceConfigurationOverride(
+                DeviceConfigurationOverride.ForcedSize(DpSize(320.dp, 533.dp)) then DeviceConfigurationOverride.FontScale(2f),
+            ) { HomeScreen(settings, Upcoming(), emptyList(), { }, { }, { }, { }) }
+        }
+        compose.onNode(hasContentDescription(tomorrow, substring = true)).performScrollTo().assertWidthIsAtLeast(250.dp)
     }
 
     /** Draws each screen in each size, checks that the main parts can be reached, and saves a picture. */
