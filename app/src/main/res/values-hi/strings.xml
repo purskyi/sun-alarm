@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">बजता हुआ अलार्म</string>
+    <string name="channel_backup">अलार्म की बैकअप आवाज़</string>
+    <string name="channel_missed">छूटे हुए अलार्म</string>
+    <string name="ringing_title">सुप्रभात</string>
+    <string name="ringing_title_plain">अलार्म</string>
+    <string name="backup_text">आपका अलार्म बज रहा है। Sun Alarm खोलने के लिए टैप करें।</string>
+    <string name="missed_title">छूटा हुआ अलार्म</string>
+    <string name="missed_overtaken">%1$s का अलार्म नहीं बजा। नए समय क्षेत्र में वह समय पहले ही बीत चुका था।</string>
+    <string name="awake_question">क्या आप जाग गए हैं?</string>
+    <string name="awake_text">जवाब न देने पर अलार्म %1$s पर फिर बजेगा।</string>
+    <string name="awake_yes">हाँ, नींद खुल गई</string>
+    <string name="evening_title">%1$s का अपना अलार्म जाँचें</string>
+    <string name="evening_battery">बैटरी %1$d%% है और फ़ोन चार्ज नहीं हो रहा है।</string>
+    <string name="snooze_for">%1$d मिनट स्नूज़ करें</string>
+    <string name="dismiss">बंद करें</string>
+    <string name="slide_to_dismiss">बंद करने के लिए स्लाइड करें</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">सूर्योदय %1$s → अलार्म %2$s</string>
+    <string name="sunrise_line_spoken">सूर्योदय %1$s, अलार्म %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → अलार्म %2$s</string>
+    <string name="fallback_used">बिना सूर्योदय वाले दिनों का समय</string>
+    <string name="no_sunrise_line_spoken">%1$s, अलार्म %2$s, %3$s</string>
+    <string name="polar_day">सूर्योदय नहीं, सूरज डूबता ही नहीं</string>
+    <string name="polar_night">सूर्योदय नहीं, सूरज उगता ही नहीं</string>
+    <string name="no_place">कोई जगह सेव नहीं है</string>
+    <string name="min_before">%1$d मिनट पहले</string>
+    <string name="min_after">%1$d मिनट बाद</string>
+    <string name="at_sunrise">सूर्योदय पर</string>
+    <string name="min_before_sunrise">सूर्योदय से %1$d मिनट पहले</string>
+    <string name="min_after_sunrise">सूर्योदय के %1$d मिनट बाद</string>
+    <string name="limited_not_before">%1$s से पहले कभी नहीं</string>
+    <string name="limited_not_after">%1$s के बाद कभी नहीं</string>
+    <string name="today">आज</string>
+    <string name="tomorrow">कल</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">फिर बजेगा</string>
+    <string name="again_snoozed">स्नूज़ किया गया</string>
+    <string name="again_no_answer">अगर आप जागने की पुष्टि नहीं करते</string>
+    <string name="kept_time">जगह या समय क्षेत्र बदलने से पहले तय किया गया</string>
+    <string name="next_alarm">अगला अलार्म: %1$s</string>
+    <string name="next_today">अगला अलार्म, आज</string>
+    <string name="next_tomorrow">अगला अलार्म, कल</string>
+    <string name="next_on">अगला अलार्म, %1$s</string>
+    <string name="sun_at">सूरज %1$s पर</string>
+    <string name="no_alarm_on">कोई अलार्म चालू नहीं है</string>
+    <string name="add_alarm">अलार्म जोड़ें</string>
+    <string name="settings">सेटिंग</string>
+    <string name="alarm_switch">%1$s का अलार्म</string>
+    <string name="every_day">हर दिन</string>
+    <string name="weekdays">सोमवार से शुक्रवार</string>
+    <string name="weekends">शनिवार और रविवार</string>
+    <string name="once">एक बार</string>
+    <string name="once_on">एक बार, %1$s</string>
+    <string name="fixed_line">तय समय</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s और %2$d अन्य</string>
+    <string name="problem_banner">कोई चीज़ आपका अलार्म रोक सकती है।</string>
+    <string name="problem_notifications">सूचनाएँ बंद हैं। आपको “स्नूज़ करें” और “बंद करें” नहीं दिखेंगे।</string>
+    <string name="problem_full_screen">हो सकता है कि अलार्म लॉक स्क्रीन के ऊपर न खुले।</string>
+    <string name="problem_exact">सटीक अलार्म बंद हैं। अलार्म देर से बज सकता है।</string>
+    <string name="problem_dnd">“परेशान न करें” आपका अलार्म रोक रहा है।</string>
+    <string name="problem_background">बैकग्राउंड में इस्तेमाल पर पाबंदी है। इससे आपका अलार्म रुक सकता है।</string>
+    <string name="problem_storage">स्टोरेज लगभग भर गया है। फ़ोन आपके अलार्म में किए गए बदलाव खो सकता है।</string>
+    <string name="problem_next">आपका अलार्म तय नहीं है।</string>
+    <string name="volume_banner">अलार्म की आवाज़ शून्य है। आपको अलार्म सुनाई नहीं देगा।</string>
+    <string name="travel_banner">नया समय क्षेत्र। आपका अलार्म अब भी सेव की गई जगह के सूर्योदय के हिसाब से चलता है।</string>
+    <string name="travel_banner_place">नया समय क्षेत्र। आपका अलार्म अब भी इस जगह के सूर्योदय के हिसाब से चलता है: %1$s।</string>
+    <string name="check">जाँचें</string>
+    <string name="fix">ठीक करें</string>
+    <string name="update">अपडेट करें</string>
+
+    <string name="off">बंद</string>
+    <string name="day_spoken">%1$s, अलार्म %2$s, सूर्योदय %3$s</string>
+    <string name="slide_sun">समय बदलने के लिए सूरज को स्लाइड करें</string>
+    <string name="preview">झलक</string>
+    <string name="preview_silent">झलक, बिना आवाज़</string>
+    <string name="earlier">5 मिनट पहले</string>
+    <string name="later">5 मिनट बाद</string>
+    <string name="earlier_word">पहले</string>
+    <string name="later_word">बाद में</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">अलार्म बदलें</string>
+    <string name="back">वापस</string>
+    <string name="save">सेव करें</string>
+    <string name="save_question">यह अलार्म सेव करें?</string>
+    <string name="do_not_save">सेव न करें</string>
+    <string name="rings_today">आज %1$s पर बजेगा</string>
+    <string name="rings_tomorrow">कल %1$s पर बजेगा</string>
+    <string name="rings_on">%1$s, %2$s पर बजेगा</string>
+    <string name="alarm_deleted">अलार्म मिटाया गया</string>
+    <string name="delete">मिटाएँ</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="ok">ठीक है</string>
+    <string name="with_the_sun">सूरज के साथ</string>
+    <string name="at_a_time">तय समय</string>
+    <string name="change_alarm_time">समय बदलें</string>
+    <string name="tap_time">%1$s, बदलने के लिए समय पर टैप करें</string>
+    <string name="sunrise_is_at">सूर्योदय %1$s पर है</string>
+    <string name="rings_once">दोहराने के दिन नहीं हैं। एक बार बजता है (%1$s) और फिर अपने आप बंद हो जाता है।</string>
+    <string name="label">नाम</string>
+    <string name="no_label">कोई नहीं</string>
+    <string name="edit_label">नाम बदलें</string>
+    <string name="label_why">अलार्म बजने पर दिखता है, लॉक स्क्रीन पर भी।</string>
+    <string name="choose_a_day">कम से कम एक दिन चुनें।</string>
+    <string name="not_before">इससे पहले कभी नहीं</string>
+    <string name="not_after">इसके बाद कभी नहीं</string>
+    <string name="limits">सीमाएँ</string>
+    <string name="limits_none">कोई नहीं</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">“इससे पहले कभी नहीं” का समय “इसके बाद कभी नहीं” के समय से पहले होना चाहिए।</string>
+    <string name="change_time">बदलें: %1$s</string>
+    <string name="sound">आवाज़</string>
+    <string name="bundled_sound">सूर्योदय की घंटियाँ</string>
+    <string name="phone_sound">इस फ़ोन की आवाज़</string>
+    <string name="choose_sound">फ़ोन से चुनें</string>
+    <string name="use_bundled">सूर्योदय की घंटियाँ इस्तेमाल करें</string>
+    <string name="music">रोसिनी, विलियम टेल</string>
+    <string name="use_music">रोसिनी, विलियम टेल इस्तेमाल करें</string>
+    <string name="credits">संगीत और लाइसेंस</string>
+    <string name="music_changes">संगीतकार: जोआकीनो रोसिनी। दोहराने के लिए छोटा किया गया, और धीमे सुरों की आवाज़ बढ़ाई गई।</string>
+    <string name="sound_unreadable">यह आवाज़ नहीं खुल सकी। कोई दूसरी चुनें।</string>
+    <string name="fade_in">%1$d सेकंड में धीरे-धीरे तेज़ होती है</string>
+    <string name="fade_off">धीरे-धीरे नहीं, तुरंत पूरी आवाज़</string>
+    <string name="fade_short">%1$d सेकंड में तेज़ होती है</string>
+    <string name="fade_off_short">तुरंत पूरी आवाज़</string>
+    <string name="vibrate">वाइब्रेशन</string>
+    <string name="snooze">स्नूज़</string>
+    <string name="ring_limit">10 मिनट तक बजता है। अगर आप कुछ नहीं करते, तो रुक जाता है और उस दिन फिर नहीं बजता।</string>
+    <string name="wake_check">पूछें कि मेरी नींद खुली या नहीं</string>
+    <string name="wake_check_why">अलार्म बंद करने के 5 मिनट बाद पूछता है। जवाब न मिलने पर 3 मिनट बाद एक बार और बजता है।</string>
+    <string name="skip_ring">सिर्फ़ %1$s छोड़ें</string>
+    <string name="skips">%1$s छोड़ा जाएगा</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">छोड़ें या रोकें</string>
+    <string name="next_days">अगले 5 दिन</string>
+    <string name="sunrise_key">↑ सूर्योदय</string>
+    <string name="skip_title">एक बार का अलार्म छोड़ें</string>
+    <string name="skip_why">सिर्फ़ यही एक बार छोड़ता है। बाकी सभी दिनों में अलार्म चालू रहता है।</string>
+    <string name="pause_title">सभी अलार्म रोकें</string>
+    <string name="pause_why">छुट्टियों के लिए। इन दिनों कोई अलार्म नहीं बजता, सिवाय उसके जो आपने किसी एक दिन के लिए लगाया हो। बाद में वे अपने आप फिर बजने लगते हैं। रोक ज़्यादा से ज़्यादा %1$d दिन की हो सकती है।</string>
+    <string name="pause_from">पहला शांत दिन</string>
+    <string name="pause_until">आखिरी शांत दिन</string>
+    <string name="pause_first_ring">रोक के बाद पहला अलार्म: %1$s</string>
+    <string name="pause_start">%1$s तक रोकें</string>
+    <string name="pause_end">रोक हटाएँ</string>
+    <string name="paused">रुका है</string>
+    <string name="paused_until">%1$s तक रुका है</string>
+    <string name="pause_planned">तय की गई रोक: %1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">अलार्म से पहले सूचना</string>
+    <string name="early_notice_why">एक घंटा पहले बिना आवाज़ की सूचना। अगर आपकी नींद खुल चुकी है, तो इसका बटन सिर्फ़ वही एक बार छोड़ता है। इसके लिए फ़ोन अनलॉक होना चाहिए।</string>
+    <string name="early_title">नींद खुल गई?</string>
+    <string name="early_text">अलार्म %1$s पर बजेगा।</string>
+    <string name="early_skip">इस बार छोड़ें</string>
+    <string name="early_skipped">%1$s का अलार्म छोड़ा जाएगा</string>
+    <string name="early_status">नींद खुल गई? अलार्म %1$s पर है।</string>
+    <string name="skip">छोड़ें</string>
+    <string name="undo">पहले जैसा करें</string>
+    <string name="minutes_short">%1$d मिनट</string>
+    <string name="offset_slider">सूर्योदय से पहले या बाद के मिनट</string>
+
+    <!-- Place -->
+    <string name="location">जगह</string>
+    <string name="location_why">सूर्योदय का समय निकालने के लिए Sun Alarm को मोटे तौर पर जानना होता है कि आप कहाँ हैं। Android इसे सिर्फ़ एक बार अनुमानित जगह देता है। इसे लगभग 1 किमी तक राउंड किया जाता है, यह इसी फ़ोन पर रहती है और बैकग्राउंड में कभी नहीं पढ़ी जाती।</string>
+    <string name="use_location">मेरी अनुमानित जगह इस्तेमाल करें</string>
+    <string name="update_location">जगह अभी अपडेट करें</string>
+    <string name="locating">आपकी जगह खोजी जा रही है…</string>
+    <string name="choose_city">शहर चुनें</string>
+    <string name="search_city">शहर या देश, अंग्रेज़ी में</string>
+    <string name="no_city_found">कोई शहर नहीं मिला। नाम अंग्रेज़ी में लिखें, जैसे Delhi। आप पास का कोई बड़ा शहर भी आज़मा सकते हैं या निर्देशांक डाल सकते हैं।</string>
+    <string name="enter_coordinates">निर्देशांक डालें</string>
+    <string name="latitude">अक्षांश (−90 से 90)</string>
+    <string name="longitude">देशांतर (−180 से 180)</string>
+    <string name="coordinates_invalid">−90 से 90 तक का अक्षांश और −180 से 180 तक का देशांतर डालें।</string>
+    <string name="place_approximate">अनुमानित जगह (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">निर्देशांक %1$s, %2$s</string>
+    <string name="location_updated">जगह अपडेट हो गई</string>
+    <string name="location_denied">जगह की अनुमति नहीं है। इसके बजाय कोई शहर चुनें।</string>
+    <string name="location_denied_kept">जगह की अनुमति नहीं है। आपकी सेव की गई जगह इस्तेमाल होती रहेगी।</string>
+    <string name="location_off">फ़ोन में जगह की सुविधा बंद है। इसके बजाय कोई शहर चुनें।</string>
+    <string name="location_off_kept">फ़ोन में जगह की सुविधा बंद है। आपकी सेव की गई जगह इस्तेमाल होती रहेगी।</string>
+    <string name="location_timeout">जगह समय पर नहीं मिली। इसके बजाय कोई शहर चुनें।</string>
+    <string name="location_timeout_kept">जगह समय पर नहीं मिली। आपकी सेव की गई जगह इस्तेमाल होती रहेगी।</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">सूरज के साथ जागें</string>
+    <string name="setup_step">%2$d में से चरण %1$d</string>
+    <string name="setup_notifications">अलार्म को दिखने दें</string>
+    <string name="setup_notifications_why">अलार्म बजने पर सूचनाएँ “स्नूज़ करें” और “बंद करें” बटन दिखाती हैं, लॉक स्क्रीन पर भी। इनके बिना अलार्म रोकना मुश्किल हो सकता है। आपका शुरू किया हुआ टाइमर भी इनका इस्तेमाल करता है। अलार्म की समस्याओं के अलावा Sun Alarm और किसी बात की सूचना नहीं देता।</string>
+    <string name="allow_notifications">सूचनाओं की अनुमति दें</string>
+    <string name="setup_full_screen_why">लॉक स्क्रीन के ऊपर अलार्म खोलने के लिए भी फ़ोन को अनुमति चाहिए।</string>
+    <string name="allow_full_screen">फ़ुल स्क्रीन अलार्म की अनुमति दें</string>
+    <string name="not_now">अभी नहीं</string>
+    <string name="setup_first">आपका पहला अलार्म</string>
+    <string name="setup_first_alarm">हर दिन, सूर्योदय पर। आप इसे कभी भी बदल सकते हैं।</string>
+    <string name="next">आगे</string>
+    <string name="keep_it">ऐसे ही रखें</string>
+    <string name="change">बदलें</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">बिना सूर्योदय वाले दिनों का समय</string>
+    <string name="fallback_why">सुदूर उत्तर और दक्षिण में, और जब तक कोई जगह सेव न हो, तब इस्तेमाल होता है।</string>
+    <string name="health_check">अलार्म की जाँच</string>
+    <string name="health_why">देखें कि इस फ़ोन की कोई चीज़ आपका अलार्म रोक तो नहीं सकती।</string>
+    <string name="dark_mode">डार्क मोड</string>
+    <string name="dark_mode_why">पूरे ऐप्लिकेशन, अलार्म बजने की स्क्रीन और विजेट के लिए।</string>
+    <string name="look_system">सिस्टम</string>
+    <string name="look_light">लाइट</string>
+    <string name="look_dark">डार्क</string>
+    <string name="extra_safety">अतिरिक्त सुरक्षा</string>
+    <string name="evening_check">शाम की जाँच</string>
+    <string name="evening_check_why">अलार्म से 9 घंटे पहले इस फ़ोन को जाँचता है। सूचना तभी मिलती है जब कोई चीज़ अलार्म रोक सकती हो, जैसे शून्य आवाज़ या कम बैटरी।</string>
+    <string name="loud">कम आवाज़ बढ़ाएँ</string>
+    <string name="loud_why" formatted="false">अलार्म बजते समय उसकी आवाज़ 70% तक बढ़ाता है और बाद में वापस घटा देता है।</string>
+    <string name="privacy">निजता</string>
+    <string name="privacy_text">Sun Alarm के पास इंटरनेट का एक्सेस नहीं है। आपकी जगह और अलार्म इसी फ़ोन पर रहते हैं और बैकअप में शामिल नहीं होते। Android आपके अगले अलार्म का समय इस फ़ोन के दूसरे ऐप्लिकेशन को दिखाता है।</string>
+    <string name="privacy_policy">निजता नीति</string>
+    <string name="delete_data">मेरा सारा डेटा मिटाएँ</string>
+    <string name="delete_data_question">सभी अलार्म, आपकी जगह, टाइमर, स्टॉपवॉच, आपके शहर और सभी सेटिंग मिटाएँ? इसे पहले जैसा नहीं किया जा सकता।</string>
+    <string name="save_failed">सेव नहीं हो सका। जाँचें कि फ़ोन में जगह खाली है।</string>
+    <string name="too_many_alarms">आप ज़्यादा से ज़्यादा 50 अलार्म रख सकते हैं।</string>
+    <string name="no_screen">इस फ़ोन में वह सेटिंग स्क्रीन नहीं है। सिस्टम सेटिंग में देखें।</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">सब ठीक है</string>
+    <plurals name="health_to_fix">
+        <item quantity="one">%1$d चीज़ ठीक करनी है</item>
+        <item quantity="other">%1$d चीज़ें ठीक करनी हैं</item>
+    </plurals>
+    <string name="status_ok">ठीक है</string>
+    <string name="status_problem">समस्या</string>
+    <string name="health_notifications">सूचनाएँ</string>
+    <string name="health_notifications_ok">अनुमति है</string>
+    <string name="health_notifications_bad">बंद हैं। आपको “स्नूज़ करें” और “बंद करें” नहीं दिखेंगे।</string>
+    <string name="health_full_screen">फ़ुल स्क्रीन अलार्म</string>
+    <string name="health_full_screen_ok">अनुमति है</string>
+    <string name="health_full_screen_bad">बंद है। अलार्म फिर भी बजेगा, लेकिन सिर्फ़ सूचना दिखेगी।</string>
+    <string name="health_exact">अलार्म का सटीक समय</string>
+    <string name="health_exact_ok">अनुमति है</string>
+    <string name="health_exact_bad">बंद है। अलार्म देर से बज सकता है।</string>
+    <string name="health_volume">अलार्म की आवाज़</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">शून्य। फ़ोन सिर्फ़ वाइब्रेट करेगा।</string>
+    <string name="health_dnd">परेशान न करें</string>
+    <string name="health_dnd_ok">अलार्म नहीं रोकता</string>
+    <string name="health_dnd_bad">चालू है और अलार्म की आवाज़ बंद कर देता है।</string>
+    <string name="health_battery">बैटरी ऑप्टिमाइज़ेशन</string>
+    <string name="health_battery_ok">Sun Alarm के लिए बंद है</string>
+    <string name="health_battery_bad">चालू है। कुछ फ़ोन बैटरी बचाने के लिए अलार्म रोक देते हैं। Sun Alarm को “बिना पाबंदी” या “ऑप्टिमाइज़ न करें” पर सेट करें।</string>
+    <string name="health_background">बैकग्राउंड में इस्तेमाल</string>
+    <string name="health_background_ok">कोई पाबंदी नहीं</string>
+    <string name="health_background_bad">पाबंदी है। इससे अलार्म रुक सकता है।</string>
+    <string name="health_storage">खाली स्टोरेज</string>
+    <string name="health_storage_ok">काफ़ी है</string>
+    <string name="health_storage_bad">लगभग भर गया है। आपके अलार्म में किए गए बदलाव खो सकते हैं।</string>
+    <string name="health_place">सूर्योदय के लिए जगह</string>
+    <string name="health_place_ok">सेव है</string>
+    <string name="health_place_bad">नहीं है। सूरज के साथ चलने वाले अलार्म बिना सूर्योदय वाले दिनों के आपके समय पर बजते हैं।</string>
+    <string name="health_next">अगला तय अलार्म</string>
+    <string name="health_next_none">कोई अलार्म चालू नहीं है। एक अलार्म चालू करें या जोड़ें।</string>
+    <string name="health_next_bad">तय नहीं है। फिर से तय करने के लिए “ठीक करें” पर टैप करें।</string>
+    <string name="test_alarm">10 सेकंड में टेस्ट बजाएँ</string>
+    <string name="test_scheduled">अब फ़ोन लॉक करें। टेस्ट 10 सेकंड में बजेगा।</string>
+</resources>

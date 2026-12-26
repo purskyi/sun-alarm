@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The two main screens -->
+    <string name="tab_alarm">Alarm</string>
+    <string name="clock">Saat</string>
+    <string name="timer">Zamanlayıcı</string>
+    <string name="stopwatch">Kronometre</string>
+
+    <!-- Longest and shortest day -->
+    <string name="longest_day">Yılın en uzun günü</string>
+    <string name="shortest_day">Yılın en kısa günü</string>
+    <!-- In March and September. -->
+    <string name="equal_day">Gündüz ve gece neredeyse eşit</string>
+    <!-- Always 2 or more. -->
+    <string name="in_days">%1$d gün sonra</string>
+    <!-- First: Today, Tomorrow or In 3 days. Second: a date. -->
+    <string name="solstice_when">%1$s, %2$s.</string>
+    <string name="daylight_length">%1$s gün ışığı.</string>
+    <string name="daylight_all_day">Güneş batmıyor.</string>
+    <string name="daylight_none">Güneş doğmuyor.</string>
+    <string name="days_get_shorter">Yarından itibaren günler kısalıyor.</string>
+    <string name="days_get_longer">Yarından itibaren günler uzuyor.</string>
+    <string name="days_overtake_nights">Gündüzler gecelerden uzun olmaya başlıyor.</string>
+    <string name="nights_overtake_days">Geceler gündüzlerden uzun olmaya başlıyor.</string>
+    <!-- A button beside a special day. It plays a short animation. -->
+    <string name="watch">İzle</string>
+    <string name="watch_again">Yeniden izle</string>
+
+    <!-- Clock -->
+    <string name="now_and_date">Şimdi, %1$s</string>
+    <string name="sunrise_and_sunset">Gün doğumu %1$s, gün batımı %2$s</string>
+    <string name="longer_than_yesterday">Düne göre %1$s daha uzun.</string>
+    <string name="shorter_than_yesterday">Düne göre %1$s daha kısa.</string>
+    <string name="same_as_yesterday">Dünkü kadar uzun.</string>
+    <string name="hours_minutes">%1$d sa. %2$d dk</string>
+    <string name="only_hours">%1$d sa.</string>
+    <string name="minutes_seconds">%1$d dk %2$d sn</string>
+    <string name="only_seconds">%1$d sn</string>
+    <string name="add_city">Şehir ekle</string>
+    <string name="remove">Kaldır</string>
+    <string name="remove_city">%1$s kaldırılsın mı?</string>
+    <string name="same_time">Aynı saat</string>
+    <string name="time_ahead">%1$s ileri</string>
+    <string name="time_behind">%1$s geri</string>
+    <string name="yesterday">Dün</string>
+    <string name="too_many_cities">En fazla 30 şehriniz olabilir.</string>
+
+    <!-- Timer and stopwatch -->
+    <string name="channel_timer_ended">Süresi dolan zamanlayıcı</string>
+    <string name="channel_timer_running">Çalışan zamanlayıcı</string>
+    <!-- On the Clock screen. The value is a time such as 10:00. -->
+    <string name="timer_start_with">%1$s, başlat</string>
+    <!-- For screen readers. First: Timer or Stopwatch. Second: Start, or a time. -->
+    <string name="tool_and_value">%1$s, %2$s</string>
+    <string name="timer_left">Zamanlayıcı, kalan: %1$s</string>
+    <string name="open">Aç</string>
+    <string name="timer_set">Zamanlayıcıyı ayarlayın</string>
+    <string name="timer_ended">Süre doldu</string>
+    <string name="timer_until">Bitiş saati: %1$s</string>
+    <string name="timer_paused">Durakladı, kalan: %1$s</string>
+    <string name="timer_missed">Zamanlayıcının bittiği saat: %1$s.</string>
+    <string name="delete_digit">Son rakamı sil</string>
+    <string name="plus_minute">+ 1 dk</string>
+    <string name="start">Başlat</string>
+    <string name="stop">Durdur</string>
+    <string name="pause">Duraklat</string>
+    <string name="resume">Sürdür</string>
+    <string name="reset">Sıfırla</string>
+    <string name="lap">Tur</string>
+    <string name="lap_number">Tur %1$d</string>
+
+    <!-- Below the time while an alarm rings, close to sunrise -->
+    <string name="sunrise_in">Gün doğumuna %1$s kaldı</string>
+    <string name="sunrise_ago">Gün doğumu %1$s önceydi</string>
+    <string name="sunrise_now">Güneş şimdi doğuyor</string>
+</resources>

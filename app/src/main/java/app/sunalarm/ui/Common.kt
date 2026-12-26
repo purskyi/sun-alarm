@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -88,14 +89,16 @@ fun currentTime(): State<Instant> {
 @Composable
 fun Rule() = HorizontalDivider(color = Look.Ink, thickness = 1.dp)
 
-/** A white screen with a back button, a large title at the left and scrolling content. */
+/** A plain screen with a back button, a large title at the left and scrolling content. */
 @Composable
 fun Sheet(title: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    NavigationIcons(white = Look.dark)
     Box(Modifier.fillMaxSize().background(Look.Paper).windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().verticalScroll(rememberScrollState())) {
             WordButton(stringResource(R.string.back), onBack, Look.Ink)
             Text(
-                title, Modifier.padding(horizontal = Look.Margin).padding(top = 16.dp, bottom = 24.dp).semantics { heading() },
+                // The full width, because Arabic and Hindi need a little more than Android measures for these tight letters.
+                title, Modifier.fillMaxWidth().padding(horizontal = Look.Margin).padding(top = 16.dp, bottom = 24.dp).semantics { heading() },
                 style = MaterialTheme.typography.headlineMedium,
             )
             content()
@@ -140,7 +143,7 @@ fun MainButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    colors: SunColors = SunColors.at(0f),
+    colors: SunColors = SunColors.at(0f, Look.dark),
 ) = Box(
     modifier.fillMaxWidth().background(if (enabled) colors.sun else Look.Quiet)
         .clickable(enabled, role = Role.Button, onClick = onClick).heightIn(min = 60.dp).padding(horizontal = Look.Margin, vertical = 12.dp),
@@ -149,13 +152,16 @@ fun MainButton(
 
 /** The strong action fixed to the bottom edge. Its color also fills the area of the navigation bar. */
 @Composable
-fun BottomButton(text: String, onClick: () -> Unit, colors: SunColors, enabled: Boolean = true) = Box(
-    Modifier.fillMaxWidth().background(if (enabled) colors.sun else Look.Quiet)
-        .clickable(enabled, role = Role.Button, onClick = onClick)
-        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.End))
-        .heightIn(min = 72.dp).padding(horizontal = Look.Margin, vertical = 12.dp),
-    contentAlignment = Alignment.CenterStart,
-) { Text(text, color = if (enabled) colors.onSun else Look.SoftInk, style = MaterialTheme.typography.titleLarge) }
+fun BottomButton(text: String, onClick: () -> Unit, colors: SunColors, enabled: Boolean = true) {
+    NavigationIcons(white = if (enabled) colors.onSun == Look.White else Look.dark)
+    Box(
+        Modifier.fillMaxWidth().background(if (enabled) colors.sun else Look.Quiet)
+            .clickable(enabled, role = Role.Button, onClick = onClick)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.End))
+            .heightIn(min = 72.dp).padding(horizontal = Look.Margin, vertical = 12.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) { Text(text, color = if (enabled) colors.onSun else Look.SoftInk, style = MaterialTheme.typography.titleLarge) }
+}
 
 @Composable
 fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) = Box(
@@ -166,7 +172,7 @@ fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
 
 /** A flat switch. The knob also moves, so its state never depends on color alone. */
 @Composable
-fun SunSwitch(on: Boolean, onChange: (Boolean) -> Unit, label: String, colors: SunColors = SunColors.at(0f)) = Box(
+fun SunSwitch(on: Boolean, onChange: (Boolean) -> Unit, label: String, colors: SunColors = SunColors.at(0f, Look.dark)) = Box(
     Modifier.toggleable(on, role = Role.Switch, onValueChange = onChange).semantics { contentDescription = label }
         .size(56.dp, 48.dp),
     contentAlignment = Alignment.CenterStart,
@@ -174,17 +180,20 @@ fun SunSwitch(on: Boolean, onChange: (Boolean) -> Unit, label: String, colors: S
     Box(
         Modifier.size(56.dp, 30.dp).background(if (on) colors.sun else Look.Paper, CircleShape).border(2.dp, Look.Ink, CircleShape),
         contentAlignment = Alignment.CenterStart,
-    ) { Box(Modifier.offset(x = if (on) 28.dp else 2.dp).size(26.dp).background(Look.Ink, CircleShape)) }
+    ) { Box(Modifier.offset(x = if (on) 28.dp else 2.dp).size(26.dp).background(if (on) colors.onSun else Look.Ink, CircleShape)) }
 }
 
-/** A round choice, such as one weekday. Black when chosen. */
+/** A round choice, such as one weekday. In the color of the text when chosen. */
 @Composable
 fun Pill(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, spoken: String = text) = Box(
-    modifier.background(if (on) Look.Ink else Look.Quiet, CircleShape)
+    modifier.background(if (on) Look.Ink else Look.Quiet, RoundedCornerShape(24.dp))
         .toggleable(on, role = Role.Checkbox, onValueChange = { onClick() })
         .semantics { contentDescription = spoken }.heightIn(min = 48.dp),
     contentAlignment = Alignment.Center,
-) { Text(text, color = if (on) Look.Paper else Look.Ink, style = MaterialTheme.typography.labelMedium, maxLines = 1) }
+) {
+    // Two lines only happen with large text.
+    Text(text, color = if (on) Look.Paper else Look.Ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium, maxLines = 2)
+}
 
 /** One line of a form: a label at the left and its value or control at the right. */
 @Composable
@@ -222,7 +231,7 @@ fun FoldRow(label: String, value: String, open: Boolean, onOpen: () -> Unit, mod
 
 /** A switch with a line below it that says what it does. */
 @Composable
-fun SwitchRow(label: String, why: String, on: Boolean, onChange: (Boolean) -> Unit, colors: SunColors = SunColors.at(0f)) = Column {
+fun SwitchRow(label: String, why: String, on: Boolean, onChange: (Boolean) -> Unit, colors: SunColors = SunColors.at(0f, Look.dark)) = Column {
     FormRow(label) { SunSwitch(on, onChange, label, colors) }
     Text(why, Modifier.padding(bottom = 14.dp), Look.SoftInk, style = MaterialTheme.typography.bodySmall)
 }
@@ -260,6 +269,14 @@ fun StatusIcons(white: Boolean, screen: Any = Unit, navigationToo: Boolean = fal
     LaunchedEffect(white, screen) {
         val bars = WindowCompat.getInsetsController(window, view)
         bars.isAppearanceLightStatusBars = !white
-        if (navigationToo) bars.isAppearanceLightNavigationBars = !white
     }
+    if (navigationToo) NavigationIcons(white)
+}
+
+/** The same for the navigation bar. [BottomButton] and [Sheet] do this themselves. */
+@Composable
+fun NavigationIcons(white: Boolean) {
+    val view = LocalView.current
+    val window = LocalActivity.current?.window ?: return
+    LaunchedEffect(white) { WindowCompat.getInsetsController(window, view).isAppearanceLightNavigationBars = !white }
 }

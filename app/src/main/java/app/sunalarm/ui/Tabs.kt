@@ -1,7 +1,9 @@
 package app.sunalarm.ui
 
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -27,10 +29,10 @@ import app.sunalarm.R
 /** The two main screens. The alarm comes first and is where the app opens. */
 enum class Tab(val label: Int) { ALARM(R.string.tab_alarm), CLOCK(R.string.clock) }
 
-/** Two plain words at the left, the open one underlined, and Settings at the right. Large text can be pushed sideways. */
+/** Two plain words at the left, the open one underlined, and Settings at the right. With large text Settings moves to a line of its own. */
 @Composable
-fun Tabs(selected: Tab, color: Color, onTab: (Tab) -> Unit, onSettings: () -> Unit) = Row(Modifier.fillMaxWidth()) {
-    Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).selectableGroup().padding(start = Look.Margin - GAP)) {
+fun Tabs(selected: Tab, color: Color, onTab: (Tab) -> Unit, onSettings: () -> Unit) = FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Row(Modifier.horizontalScroll(rememberScrollState()).selectableGroup().padding(start = Look.Margin - GAP)) {
         Tab.entries.forEach { tab ->
             Box(
                 Modifier.selectable(tab == selected, role = Role.Tab) { onTab(tab) }.heightIn(min = 48.dp).padding(horizontal = GAP)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">Nächster Wecker und Sonnenaufgang</string>
+    <string name="widget_description">Zeigt, wann dein nächster Wecker klingelt und wann die Sonne das nächste Mal aufgeht.</string>
+    <string name="widget_alarm">Wecker %1$s</string>
+    <string name="widget_sunrise">Sonnenaufgang %1$s %2$s</string>
+    <string name="widget_no_sunrise">Kein Sonnenaufgang</string>
+    <string name="widget_check">Prüfe deinen Wecker</string>
+</resources>

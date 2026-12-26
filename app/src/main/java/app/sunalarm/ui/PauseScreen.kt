@@ -232,11 +232,11 @@ internal fun StatusRow(
     when (status) {
         is Status.Notice -> BannerRow(status.banner, noticeText(status.banner)) { onBanner(status.banner) }
         is Status.Early -> MessageRow(
-            stringResource(R.string.early_status, formatTime(context, status.ring.trigger, zone)), stringResource(R.string.skip), Look.Ink,
+            stringResource(R.string.early_status, formatTime(context, status.ring.trigger, zone)), stringResource(R.string.skip),
         ) { onSkip(status.alarm, status.ring.date) }
         is Status.Timer -> TimerStatus(status.countdown, onTimer)
         is Status.Paused -> MessageRow(
-            stringResource(R.string.paused_until, shortDate(context, status.until)), stringResource(R.string.pause_end), Look.Ink, onEndPause,
+            stringResource(R.string.paused_until, shortDate(context, status.until)), stringResource(R.string.pause_end), onClick = onEndPause,
         )
     }
 }
@@ -245,9 +245,18 @@ internal fun StatusRow(
 @Composable
 internal fun NextDaysTitle(settings: AppSettings, next: Occurrence?, today: LocalDate, onSkipOrPause: () -> Unit) {
     val context = LocalContext.current
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.next_days), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleSmall)
-        InlineButton(stringResource(R.string.skip_or_pause), onSkipOrPause)
+    val title: @Composable (Modifier) -> Unit = {
+        Text(stringResource(R.string.next_days), it.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
+    }
+    // Large text gets the full width, one below the other.
+    if (LocalDensity.current.fontScale > 1.3f) {
+        title(Modifier.padding(top = 12.dp))
+        SideButton(stringResource(R.string.skip_or_pause), onSkipOrPause, Modifier.fillMaxWidth().padding(vertical = 8.dp))
+    } else {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            title(Modifier.weight(1f))
+            InlineButton(stringResource(R.string.skip_or_pause), onSkipOrPause)
+        }
     }
     // Explains the arrow in front of the small times once.
     Text(stringResource(R.string.sunrise_key), Modifier.clearAndSetSemantics { }, Look.SoftInk, style = MaterialTheme.typography.bodySmall)

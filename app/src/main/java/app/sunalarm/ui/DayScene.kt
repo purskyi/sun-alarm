@@ -50,17 +50,20 @@ fun DayScene(
     raised: Boolean = false,
     /** Equal days: the light half beside the dark one, for a phone held sideways with the text at the start and buttons at the end. */
     beside: Boolean = false,
-) = Canvas(modifier) {
-    // Decoration must never crash a screen.
-    try {
-        val motion = DayMotion.at(kind, moment())
-        if (kind == Solstice.LONGEST || kind == Solstice.SHORTEST) drawTurn(kind, motion, raised) else drawEqual(motion, beside)
-    } catch (_: RuntimeException) {
-        drawRect(DayMotion.LIGHT.sky)
+) {
+    val dark = Look.dark
+    Canvas(modifier) {
+        // Decoration must never crash a screen.
+        try {
+            val motion = DayMotion.at(kind, moment(), dark)
+            if (kind == Solstice.LONGEST || kind == Solstice.SHORTEST) drawTurn(kind, motion, raised, dark) else drawEqual(motion, beside, dark)
+        } catch (_: RuntimeException) {
+            drawRect(DayMotion.day(dark).sky)
+        }
     }
 }
 
-private fun DrawScope.drawTurn(kind: Solstice, motion: DayMotion, raised: Boolean) {
+private fun DrawScope.drawTurn(kind: Solstice, motion: DayMotion, raised: Boolean, dark: Boolean) {
     val usual = Scene(size, this, raised, null)
     val unit = usual.unit
     val colors = motion.colors
@@ -87,11 +90,11 @@ private fun DrawScope.drawTurn(kind: Solstice, motion: DayMotion, raised: Boolea
     drawLine(colors.ink, Offset(0f, horizon), Offset(size.width, horizon), usual.line)
     if (motion.light > 0) {
         val half = size.width / 2 * motion.light
-        drawLine(SunColors.at(0f).sun, Offset(size.width / 2 - half, horizon), Offset(size.width / 2 + half, horizon), 4 * unit)
+        drawLine(SunColors.at(0f, dark).sun, Offset(size.width / 2 - half, horizon), Offset(size.width / 2 + half, horizon), 4 * unit)
     }
 }
 
-private fun DrawScope.drawEqual(motion: DayMotion, beside: Boolean) {
+private fun DrawScope.drawEqual(motion: DayMotion, beside: Boolean, dark: Boolean) {
     val unit = Scene(size, this, false, null).unit
     val across = if (beside) size.width else size.height
     val along = if (beside) size.height else size.width
@@ -107,20 +110,20 @@ private fun DrawScope.drawEqual(motion: DayMotion, beside: Boolean) {
         if (beside) clipRect(low, 0f, high, size.height, block = draw) else clipRect(0f, low, size.width, high, block = draw)
     }
     drawRect(motion.colors.sky)
-    band(0f, done) { drawRect(DayMotion.LIGHT.sky) }
-    band(across - done, across) { drawRect(DayMotion.DARK.sky) }
+    band(0f, done) { drawRect(DayMotion.day(dark).sky) }
+    band(across - done, across) { drawRect(DayMotion.night(dark).sky) }
 
     val place = middle - motion.height * unit
     val shown = if (mirrored) across - place else place
     val sun = if (beside) Offset(shown, along / 2) else Offset(along * motion.x, shown)
-    band(0f, middle) { drawCircle(SunColors.at(60f).sun, motion.radius * unit, sun) }
-    band(middle, across) { drawCircle(SunColors.at(-30f).sun, motion.radius * unit, sun) }
+    band(0f, middle) { drawCircle(SunColors.at(60f, dark).sun, motion.radius * unit, sun) }
+    band(middle, across) { drawCircle(SunColors.at(-30f, dark).sun, motion.radius * unit, sun) }
     if (motion.halves >= 1f) {
         val line = 1.5.dp.toPx()
         if (beside) {
-            drawLine(Look.Ink, Offset(middle, 0f), Offset(middle, size.height), line)
+            drawLine(motion.colors.ink, Offset(middle, 0f), Offset(middle, size.height), line)
         } else {
-            drawLine(Look.Ink, Offset(0f, middle), Offset(size.width, middle), line)
+            drawLine(motion.colors.ink, Offset(0f, middle), Offset(size.width, middle), line)
         }
     }
 }

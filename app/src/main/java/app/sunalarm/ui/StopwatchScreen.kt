@@ -34,8 +34,8 @@ fun StopwatchScreen(watch: Stopwatch, onBack: () -> Unit, onToggle: () -> Unit, 
     val elapsed = watch.elapsedMs(now)
     val still = reducedMotion()
     val part = if (still) 0.5f else elapsed % 60_000 / 60_000f
-    val colors = pathColors(part)
-    StatusIcons(white = colors.ink == Look.Paper)
+    val colors = pathColors(part, Look.dark)
+    StatusIcons(white = colors.whiteInk)
     TwoParts(
         scene = { SunScene(SunPath.DAY, { part }, { colors }, it) },
         header = { clockSize ->

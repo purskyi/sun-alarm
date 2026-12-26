@@ -1,0 +1,41 @@
+Política de privacidad de Sun Alarm
+
+Última actualización: 26 de diciembre de 2026
+
+Esta política de privacidad corresponde a la aplicación para Android Sun Alarm, creada por purskyi. El código fuente está en https://github.com/purskyi/sun-alarm.
+
+En resumen
+Sun Alarm no recoge ni comparte nada. No tiene acceso a internet, así que no puede enviar tus datos a ninguna parte. No hay cuenta, ni publicidad, ni analíticas.
+
+Qué usa la aplicación, solo en tu teléfono
+
+Ubicación. Sun Alarm necesita saber más o menos dónde estás para calcular la hora del amanecer. Si lo permites, Android da a la aplicación una posición aproximada. La aplicación la consulta cuando lo pides, y de nuevo mientras está abierta si la posición guardada tiene más de 7 días. Nunca consulta tu ubicación en segundo plano. La posición se redondea a dos decimales, lo que equivale a cerca de 1 km. Solo se conserva la última. Si el almacenamiento del teléfono está lleno, una copia de seguridad interna puede conservar la anterior hasta el siguiente guardado. También puedes elegir una ciudad o introducir coordenadas y no conceder nunca el permiso de ubicación.
+
+Alarmas y ajustes. La aplicación guarda las horas de tus alarmas, la etiqueta que escribas para una alarma, el sonido que eliges y tus ajustes. La etiqueta se muestra cuando suena su alarma, también en la pantalla de bloqueo.
+
+Reloj, temporizador y cronómetro. La aplicación guarda las ciudades que añades al reloj, el temporizador, la duración del último temporizador, el cronómetro con sus vueltas y el último día en que mostró la animación de un día especial.
+
+Estado del teléfono. Para avisarte de cualquier cosa que pueda detener una alarma, la aplicación consulta ajustes como el volumen de alarma, No molestar, el nivel de batería, las restricciones de batería y el espacio libre. También recuerda con cuántos segundos de retraso llegaron las 7 últimas alarmas, sin sus horas, y la versión del sistema del teléfono, para detectar una actualización. Cuando abres la aplicación, pregunta a Android si la han detenido y cuándo suena la próxima alarma del teléfono, para detectar una alarma perdida.
+
+Datos compartidos
+No recibimos, recogemos, vendemos ni compartimos ninguno de estos datos. El propio Android puede mostrar la hora de tu próxima alarma a otras aplicaciones del teléfono, como hace con cualquier despertador. Si añades el widget de Sun Alarm, la aplicación de la pantalla de inicio muestra la hora de tu próxima alarma y del próximo amanecer. No recibe tu ubicación. Si nos escribes en GitHub, tu mensaje será público allí.
+
+Seguridad
+Tu ubicación, tus ajustes, tus ciudades y el cronómetro se guardan en el almacenamiento privado de la aplicación, que Android protege y cifra. No se incluyen en las copias de seguridad ni en las transferencias a otro teléfono. Las próximas horas de alarma, los días de una pausa, los ajustes de sonido y el temporizador se guardan donde la aplicación puede leerlos antes de que desbloquees el teléfono por primera vez tras reiniciarlo, para que la alarma y el temporizador puedan sonar igualmente. Las notas sobre alarmas con retraso, la versión del sistema, el último día especial y tu elección de modo claro u oscuro también se guardan ahí. Tu ubicación no se guarda ahí.
+
+Cuánto tiempo se conservan los datos y cómo eliminarlos
+Los datos permanecen en tu teléfono hasta que los cambies o los elimines. «Eliminar todos mis datos», en Ajustes, borra tus alarmas, tu ubicación, tus ajustes, tus ciudades, el temporizador, el cronómetro y las notas sobre alarmas con retraso y la versión del sistema. Desinstalar la aplicación también los borra. No tenemos ninguna copia, así que no hay nada que debamos eliminar.
+
+Permisos
+- Ubicación aproximada: calcular el amanecer. Opcional.
+- Notificaciones y alarmas a pantalla completa: mostrar Posponer y Apagar cuando suena la alarma, mostrar un temporizador que has iniciado y avisarte de problemas.
+- Alarmas exactas, ejecución al iniciar, servicio en primer plano, mantener activo el teléfono y vibración: hacer sonar la alarma y el temporizador a la hora, también tras un reinicio, y seguir sonando con la pantalla apagada.
+
+Menores
+Sun Alarm no recoge datos de nadie, tampoco de menores.
+
+Cambios
+Si esta política cambia, la nueva versión aparecerá aquí y en la aplicación con una nueva fecha.
+
+Contacto
+Haz tus preguntas sobre privacidad en https://github.com/purskyi/sun-alarm/issues.

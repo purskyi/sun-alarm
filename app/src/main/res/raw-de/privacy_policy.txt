@@ -1,0 +1,41 @@
+Datenschutz bei Sun Alarm
+
+Letzte Aktualisierung: 26. Dezember 2026
+
+Diese Datenschutzerklärung gilt für die Android-App Sun Alarm von purskyi. Der Quellcode steht unter https://github.com/purskyi/sun-alarm.
+
+Kurz gesagt
+Sun Alarm sammelt nichts und gibt nichts weiter. Die App hat keinen Internetzugriff und kann deine Daten daher nirgendwohin senden. Es gibt kein Konto, keine Werbung und keine Analyse.
+
+Was die App verwendet, nur auf deinem Telefon
+
+Standort. Sun Alarm muss ungefähr wissen, wo du bist, um die Zeit des Sonnenaufgangs zu berechnen. Wenn du es erlaubst, gibt Android der App einen ungefähren Standort. Die App fragt ihn ab, wenn du es verlangst, und erneut, während sie geöffnet ist, falls der gespeicherte Standort älter als 7 Tage ist. Sie fragt deinen Standort nie im Hintergrund ab. Der Standort wird auf zwei Nachkommastellen gerundet, das sind etwa 1 km. Nur der neueste wird aufbewahrt. Wenn der Speicher deines Telefons voll ist, kann eine Sicherheitskopie den vorherigen bis zum nächsten Speichern enthalten. Du kannst stattdessen eine Stadt wählen oder Koordinaten eingeben und die Standortberechtigung nie erteilen.
+
+Wecker und Einstellungen. Die App speichert deine Weckzeiten, den Namen, den du für einen Wecker eingibst, den gewählten Ton und deine Einstellungen. Ein Name wird angezeigt, wenn sein Wecker klingelt, auch auf dem Sperrbildschirm.
+
+Uhr, Timer und Stoppuhr. Die App speichert die Städte, die du zur Uhr hinzufügst, den Timer, die Dauer des letzten Timers, die Stoppuhr mit ihren Runden und den letzten Tag, an dem sie die Animation eines besonderen Tages gezeigt hat.
+
+Zustand des Telefons. Um dich vor allem zu warnen, was einen Wecker verhindern könnte, sieht sich die App Einstellungen wie Weckerlautstärke, „Bitte nicht stören“, Akkustand, Akku-Einschränkungen und freien Speicher an. Sie merkt sich auch, wie viele Sekunden zu spät die letzten 7 Wecker kamen, ohne deren Uhrzeiten, und die Systemversion des Telefons, um ein Update zu bemerken. Wenn du die App öffnest, fragt sie Android, ob sie gestoppt wurde und wann der nächste Wecker des Telefons klingelt, um einen verlorenen Wecker zu bemerken.
+
+Weitergabe
+Wir erhalten, sammeln, verkaufen und teilen keine dieser Daten. Android selbst kann anderen Apps auf deinem Telefon die Zeit deines nächsten Weckers zeigen, wie bei jedem Wecker. Wenn du das Widget von Sun Alarm hinzufügst, zeigt deine Startbildschirm-App die Zeit deines nächsten Weckers und des nächsten Sonnenaufgangs. Deinen Standort bekommt sie nicht. Wenn du uns auf GitHub schreibst, ist deine Nachricht dort öffentlich.
+
+Sicherheit
+Dein Standort, deine Einstellungen, deine Städte und die Stoppuhr liegen im privaten Speicher der App, den Android schützt und verschlüsselt. Sie sind nicht Teil von Backups und Übertragungen auf ein anderes Telefon. Die nächsten Weckzeiten, die Tage einer Pause, die Toneinstellungen und der Timer liegen dort, wo die App sie nach einem Neustart schon vor dem ersten Entsperren lesen kann, damit Wecker und Timer trotzdem klingeln. Dort liegen auch die Notizen über verspätete Wecker, die Systemversion, der letzte besondere Tag und deine Wahl von Hell oder Dunkel. Dein Standort wird dort nicht gespeichert.
+
+Wie lange Daten aufbewahrt werden und wie du sie löschst
+Die Daten bleiben auf deinem Telefon, bis du sie änderst oder löschst. „Alle meine Daten löschen“ in den Einstellungen entfernt deine Wecker, deinen Standort, deine Einstellungen, deine Städte, den Timer, die Stoppuhr und die Notizen über verspätete Wecker und die Systemversion. Auch das Deinstallieren der App entfernt sie. Wir haben keine Kopie, daher gibt es bei uns nichts zu löschen.
+
+Berechtigungen
+- Ungefährer Standort: den Sonnenaufgang berechnen. Freiwillig.
+- Benachrichtigungen und Wecker im Vollbild: „Schlummern“ und „Ausschalten“ zeigen, wenn der Wecker klingelt, einen Timer zeigen, den du gestartet hast, und dich vor Problemen warnen.
+- Genaue Wecker, Ausführen beim Start, Dienst im Vordergrund, Wachhalten und Vibration: Wecker und Timer pünktlich klingeln lassen, auch nach einem Neustart, und bei ausgeschaltetem Bildschirm weiterklingeln.
+
+Kinder
+Sun Alarm sammelt von niemandem Daten, auch nicht von Kindern.
+
+Änderungen
+Wenn sich diese Erklärung ändert, erscheint die neue Fassung mit neuem Datum hier und in der App.
+
+Kontakt
+Stelle Fragen zum Datenschutz unter https://github.com/purskyi/sun-alarm/issues.

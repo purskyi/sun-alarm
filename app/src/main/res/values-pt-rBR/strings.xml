@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">Alarme tocando</string>
+    <string name="channel_backup">Som de alarme reserva</string>
+    <string name="channel_missed">Alarmes perdidos</string>
+    <string name="ringing_title">Bom dia</string>
+    <string name="ringing_title_plain">Alarme</string>
+    <string name="backup_text">Seu alarme está tocando. Toque para abrir o Sun Alarm.</string>
+    <string name="missed_title">Alarme perdido</string>
+    <string name="missed_overtaken">O alarme das %1$s não tocou. Esse horário já tinha passado no novo fuso horário.</string>
+    <string name="awake_question">Já acordou de verdade?</string>
+    <string name="awake_text">Sem resposta, o alarme toca de novo às %1$s.</string>
+    <string name="awake_yes">Já acordei</string>
+    <string name="evening_title">Verifique seu alarme das %1$s</string>
+    <string name="evening_battery">A bateria está em %1$d%% e o celular não está carregando.</string>
+    <string name="snooze_for">Soneca de %1$d min</string>
+    <string name="dismiss">Desligar</string>
+    <string name="slide_to_dismiss">Deslize para desligar</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">Nascer do sol %1$s → Alarme %2$s</string>
+    <string name="sunrise_line_spoken">Nascer do sol %1$s, alarme %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → Alarme %2$s</string>
+    <string name="fallback_used">horário para dias sem nascer do sol</string>
+    <string name="no_sunrise_line_spoken">%1$s, alarme %2$s, %3$s</string>
+    <string name="polar_day">Sem nascer do sol, o sol não se põe</string>
+    <string name="polar_night">Sem nascer do sol, o sol não aparece</string>
+    <string name="no_place">Nenhum local salvo</string>
+    <string name="min_before">%1$d min antes</string>
+    <string name="min_after">%1$d min depois</string>
+    <string name="at_sunrise">Ao nascer do sol</string>
+    <string name="min_before_sunrise">%1$d min antes do nascer do sol</string>
+    <string name="min_after_sunrise">%1$d min depois do nascer do sol</string>
+    <string name="limited_not_before">nunca antes das %1$s</string>
+    <string name="limited_not_after">nunca depois das %1$s</string>
+    <string name="today">Hoje</string>
+    <string name="tomorrow">Amanhã</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">Toca de novo</string>
+    <string name="again_snoozed">Em soneca</string>
+    <string name="again_no_answer">Se você não confirmar que acordou</string>
+    <string name="kept_time">programado antes de mudar o local ou o fuso horário</string>
+    <string name="next_alarm">Próximo alarme: %1$s</string>
+    <string name="next_today">Próximo alarme, hoje</string>
+    <string name="next_tomorrow">Próximo alarme, amanhã</string>
+    <string name="next_on">Próximo alarme, %1$s</string>
+    <string name="sun_at">Sol às %1$s</string>
+    <string name="no_alarm_on">Nenhum alarme ativado</string>
+    <string name="add_alarm">Adicionar alarme</string>
+    <string name="settings">Configurações</string>
+    <string name="alarm_switch">Alarme das %1$s</string>
+    <string name="every_day">Todos os dias</string>
+    <string name="weekdays">Segunda a sexta</string>
+    <string name="weekends">Fins de semana</string>
+    <string name="once">Uma vez</string>
+    <string name="once_on">Uma vez, %1$s</string>
+    <string name="fixed_line">Horário fixo</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s e mais %2$d</string>
+    <string name="problem_banner">Algo pode impedir seu alarme.</string>
+    <string name="problem_notifications">As notificações estão desativadas. Você não veria Soneca e Desligar.</string>
+    <string name="problem_full_screen">Talvez o alarme não abra sobre a tela de bloqueio.</string>
+    <string name="problem_exact">Os alarmes exatos estão desativados. O alarme pode tocar atrasado.</string>
+    <string name="problem_dnd">O modo Não perturbe bloqueia seu alarme.</string>
+    <string name="problem_background">O uso em segundo plano está restrito. Isso pode impedir seu alarme.</string>
+    <string name="problem_storage">O armazenamento está quase cheio. O celular pode perder alterações nos seus alarmes.</string>
+    <string name="problem_next">Seu alarme não está programado.</string>
+    <string name="volume_banner">O volume do alarme está em zero. Você não ouviria o alarme.</string>
+    <string name="travel_banner">Novo fuso horário. Seu alarme ainda segue o nascer do sol no seu local salvo.</string>
+    <string name="travel_banner_place">Novo fuso horário. Seu alarme ainda segue o nascer do sol em %1$s.</string>
+    <string name="check">Verificar</string>
+    <string name="fix">Corrigir</string>
+    <string name="update">Atualizar</string>
+
+    <string name="off">Não</string>
+    <string name="day_spoken">%1$s, alarme %2$s, nascer do sol %3$s</string>
+    <string name="slide_sun">Deslize o sol para mudar o horário</string>
+    <string name="preview">Prévia</string>
+    <string name="preview_silent">Prévia, sem som</string>
+    <string name="earlier">5 min mais cedo</string>
+    <string name="later">5 min mais tarde</string>
+    <string name="earlier_word">Antes</string>
+    <string name="later_word">Depois</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">Editar alarme</string>
+    <string name="back">Voltar</string>
+    <string name="save">Salvar</string>
+    <string name="save_question">Salvar este alarme?</string>
+    <string name="do_not_save">Não salvar</string>
+    <string name="rings_today">Toca hoje às %1$s</string>
+    <string name="rings_tomorrow">Toca amanhã às %1$s</string>
+    <string name="rings_on">Toca: %1$s, %2$s</string>
+    <string name="alarm_deleted">Alarme excluído</string>
+    <string name="delete">Excluir</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">OK</string>
+    <string name="with_the_sun">Com o sol</string>
+    <string name="at_a_time">Horário fixo</string>
+    <string name="change_alarm_time">Mudar o horário</string>
+    <string name="tap_time">%1$s, toque no horário para mudar</string>
+    <string name="sunrise_is_at">O sol nasce às %1$s</string>
+    <string name="rings_once">Sem dias de repetição. Toca uma vez (%1$s) e depois se desativa sozinho.</string>
+    <string name="label">Nome</string>
+    <string name="no_label">Nenhum</string>
+    <string name="edit_label">Editar nome</string>
+    <string name="label_why">Aparece quando o alarme toca, também na tela de bloqueio.</string>
+    <string name="choose_a_day">Escolha pelo menos um dia.</string>
+    <string name="not_before">Nunca antes de</string>
+    <string name="not_after">Nunca depois de</string>
+    <string name="limits">Limites</string>
+    <string name="limits_none">Nenhum</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">O horário de “Nunca antes de” precisa vir antes do de “Nunca depois de”.</string>
+    <string name="change_time">Alterar: %1$s</string>
+    <string name="sound">Som</string>
+    <string name="bundled_sound">Sinos do amanhecer</string>
+    <string name="phone_sound">Som deste celular</string>
+    <string name="choose_sound">Escolher do celular</string>
+    <string name="use_bundled">Usar sinos do amanhecer</string>
+    <string name="music">Rossini, Guilherme Tell</string>
+    <string name="use_music">Usar Rossini, Guilherme Tell</string>
+    <string name="credits">Música e licença</string>
+    <string name="music_changes">Composta por Gioachino Rossini. Encurtada para tocar em repetição, com as notas suaves mais altas.</string>
+    <string name="sound_unreadable">Não foi possível abrir esse som. Escolha outro.</string>
+    <string name="fade_in">Aumenta aos poucos em %1$d s</string>
+    <string name="fade_off">Sem aumento gradual, volume máximo de imediato</string>
+    <string name="fade_short">aumenta em %1$d s</string>
+    <string name="fade_off_short">volume máximo de imediato</string>
+    <string name="vibrate">Vibrar</string>
+    <string name="snooze">Soneca</string>
+    <string name="ring_limit">Toca por 10 minutos. Se você não reagir, ele para e não toca mais nesse dia.</string>
+    <string name="wake_check">Perguntar se já acordei</string>
+    <string name="wake_check_why">Pergunta 5 min depois que você desliga o alarme. Sem resposta, ele toca mais uma vez, 3 min depois.</string>
+    <string name="skip_ring">Pular só %1$s</string>
+    <string name="skips">Vai pular %1$s</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">Pular ou pausar</string>
+    <string name="next_days">Próximos 5 dias</string>
+    <string name="sunrise_key">↑ Nascer do sol</string>
+    <string name="skip_title">Pular um toque</string>
+    <string name="skip_why">Pula só este toque. O alarme continua ativado em todos os outros dias.</string>
+    <string name="pause_title">Pausar todos os alarmes</string>
+    <string name="pause_why">Para as férias. Nenhum alarme toca nesses dias, exceto um que você definir para um único dia. Depois, eles voltam a tocar sozinhos. Uma pausa pode durar até %1$d dias.</string>
+    <string name="pause_from">Primeiro dia sem alarmes</string>
+    <string name="pause_until">Último dia sem alarmes</string>
+    <string name="pause_first_ring">Primeiro alarme depois da pausa: %1$s</string>
+    <string name="pause_start">Pausar até: %1$s</string>
+    <string name="pause_end">Encerrar pausa</string>
+    <string name="paused">Pausa</string>
+    <string name="paused_until">Em pausa até: %1$s</string>
+    <string name="pause_planned">Pausa programada: %1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">Aviso antes do alarme</string>
+    <string name="early_notice_why">Uma notificação silenciosa uma hora antes. Se você já acordou, o botão dela pula só esse toque. Para isso, o celular precisa estar desbloqueado.</string>
+    <string name="early_title">Já acordou?</string>
+    <string name="early_text">O alarme toca às %1$s.</string>
+    <string name="early_skip">Pular este toque</string>
+    <string name="early_skipped">O toque das %1$s será pulado</string>
+    <string name="early_status">Já acordou? Alarme às %1$s.</string>
+    <string name="skip">Pular</string>
+    <string name="undo">Desfazer</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="offset_slider">Minutos antes ou depois do nascer do sol</string>
+
+    <!-- Place -->
+    <string name="location">Local</string>
+    <string name="location_why">O Sun Alarm precisa saber mais ou menos onde você está para calcular o nascer do sol. O Android informa uma posição aproximada, uma única vez. Ela é arredondada para cerca de 1 km, fica neste celular e nunca é lida em segundo plano.</string>
+    <string name="use_location">Usar meu local aproximado</string>
+    <string name="update_location">Atualizar local agora</string>
+    <string name="locating">Procurando seu local…</string>
+    <string name="choose_city">Escolher uma cidade</string>
+    <string name="search_city">Cidade ou país, em inglês</string>
+    <string name="no_city_found">Nenhuma cidade encontrada. Escreva o nome em inglês, por exemplo Lisbon. Você também pode tentar uma cidade maior por perto ou inserir coordenadas.</string>
+    <string name="enter_coordinates">Inserir coordenadas</string>
+    <string name="latitude">Latitude (−90 a 90)</string>
+    <string name="longitude">Longitude (−180 a 180)</string>
+    <string name="coordinates_invalid">Insira uma latitude de −90 a 90 e uma longitude de −180 a 180.</string>
+    <string name="place_approximate">Local aproximado (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">Coordenadas %1$s, %2$s</string>
+    <string name="location_updated">Local atualizado</string>
+    <string name="location_denied">O acesso ao local não é permitido. Escolha uma cidade.</string>
+    <string name="location_denied_kept">O acesso ao local não é permitido. Seu local salvo continua em uso.</string>
+    <string name="location_off">A localização está desativada. Escolha uma cidade.</string>
+    <string name="location_off_kept">A localização está desativada. Seu local salvo continua em uso.</string>
+    <string name="location_timeout">Local não encontrado a tempo. Escolha uma cidade.</string>
+    <string name="location_timeout_kept">Local não encontrado a tempo. Seu local salvo continua em uso.</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">Acorde com o sol</string>
+    <string name="setup_step">Etapa %1$d de %2$d</string>
+    <string name="setup_notifications">Deixe o alarme aparecer</string>
+    <string name="setup_notifications_why">As notificações mostram os botões Soneca e Desligar quando o alarme toca, também na tela de bloqueio. Sem elas, pode ser difícil parar o alarme. Um timer que você inicia também precisa delas. O Sun Alarm não avisa sobre mais nada, a não ser problemas com seu alarme.</string>
+    <string name="allow_notifications">Permitir notificações</string>
+    <string name="setup_full_screen_why">Seu celular também precisa de permissão para abrir o alarme sobre a tela de bloqueio.</string>
+    <string name="allow_full_screen">Permitir alarmes em tela cheia</string>
+    <string name="not_now">Agora não</string>
+    <string name="setup_first">Seu primeiro alarme</string>
+    <string name="setup_first_alarm">Ao nascer do sol, todos os dias. Você pode mudar isso quando quiser.</string>
+    <string name="next">Avançar</string>
+    <string name="keep_it">Deixar assim</string>
+    <string name="change">Mudar</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">Horário para dias sem nascer do sol</string>
+    <string name="fallback_why">Usado no extremo norte e no extremo sul, e enquanto nenhum local estiver salvo.</string>
+    <string name="health_check">Verificação do alarme</string>
+    <string name="health_why">Veja se algo neste celular pode impedir seu alarme.</string>
+    <string name="dark_mode">Modo escuro</string>
+    <string name="dark_mode_why">Para todo o app, a tela do alarme tocando e o widget.</string>
+    <string name="look_system">Sistema</string>
+    <string name="look_light">Claro</string>
+    <string name="look_dark">Escuro</string>
+    <string name="extra_safety">Segurança extra</string>
+    <string name="evening_check">Verificação noturna</string>
+    <string name="evening_check_why">Examina este celular 9 horas antes do alarme. Você só recebe uma notificação se algo puder impedi-lo, como volume zero ou bateria fraca.</string>
+    <string name="loud">Aumentar volume baixo</string>
+    <string name="loud_why" formatted="false">Aumenta o volume do alarme para 70% enquanto ele toca e depois volta ao nível anterior.</string>
+    <string name="privacy">Privacidade</string>
+    <string name="privacy_text">O Sun Alarm não tem acesso à internet. Seu local e seus alarmes ficam neste celular e não entram nos backups. O Android mostra o horário do seu próximo alarme a outros apps deste celular.</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="delete_data">Excluir todos os meus dados</string>
+    <string name="delete_data_question">Excluir todos os alarmes, seu local, o timer, o cronômetro, suas cidades e todas as configurações? Isso não pode ser desfeito.</string>
+    <string name="save_failed">Não foi possível salvar. Verifique se o celular tem espaço livre.</string>
+    <string name="too_many_alarms">Você pode ter até 50 alarmes.</string>
+    <string name="no_screen">Este celular não tem essa tela de configurações. Procure nas configurações do sistema.</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">Está tudo certo</string>
+    <plurals name="health_to_fix">
+        <item quantity="one">%1$d item para corrigir</item>
+        <item quantity="many">%1$d itens para corrigir</item>
+        <item quantity="other">%1$d itens para corrigir</item>
+    </plurals>
+    <string name="status_ok">OK</string>
+    <string name="status_problem">Problema</string>
+    <string name="health_notifications">Notificações</string>
+    <string name="health_notifications_ok">Permitidas</string>
+    <string name="health_notifications_bad">Desativadas. Você não veria Soneca e Desligar.</string>
+    <string name="health_full_screen">Alarme em tela cheia</string>
+    <string name="health_full_screen_ok">Permitido</string>
+    <string name="health_full_screen_bad">Desativado. O alarme ainda toca, mas só mostra uma notificação.</string>
+    <string name="health_exact">Horário exato do alarme</string>
+    <string name="health_exact_ok">Permitido</string>
+    <string name="health_exact_bad">Desativado. O alarme pode tocar atrasado.</string>
+    <string name="health_volume">Volume do alarme</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">Zero. O celular só vibraria.</string>
+    <string name="health_dnd">Não perturbe</string>
+    <string name="health_dnd_ok">Não bloqueia alarmes</string>
+    <string name="health_dnd_bad">Ativado, e silencia os alarmes.</string>
+    <string name="health_battery">Otimização da bateria</string>
+    <string name="health_battery_ok">Desativada para o Sun Alarm</string>
+    <string name="health_battery_bad">Ativada. Alguns celulares interrompem alarmes para economizar bateria. Defina o Sun Alarm como “Sem restrições” ou “Não otimizar”.</string>
+    <string name="health_background">Uso em segundo plano</string>
+    <string name="health_background_ok">Sem restrição</string>
+    <string name="health_background_bad">Restrito. Isso pode impedir o alarme.</string>
+    <string name="health_storage">Espaço livre</string>
+    <string name="health_storage_ok">Suficiente</string>
+    <string name="health_storage_bad">Quase cheio. O celular pode perder as alterações dos seus alarmes.</string>
+    <string name="health_place">Local para o nascer do sol</string>
+    <string name="health_place_ok">Salvo</string>
+    <string name="health_place_bad">Ausente. Os alarmes que seguem o sol tocam no seu horário para dias sem nascer do sol.</string>
+    <string name="health_next">Próximo alarme programado</string>
+    <string name="health_next_none">Nenhum alarme ativado. Ative ou adicione um.</string>
+    <string name="health_next_bad">Não programado. Toque em Corrigir para programar de novo.</string>
+    <string name="test_alarm">Tocar um teste em 10 segundos</string>
+    <string name="test_scheduled">Bloqueie o celular agora. O teste toca em 10 segundos.</string>
+</resources>

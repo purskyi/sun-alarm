@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">رن منبّه الساعة %1$s لمدة 10 دقائق ثم توقف.</string>
+    <string name="missed_silent">لم يرن منبّه الساعة %1$s. ربما كان الهاتف مغلقًا.</string>
+    <string name="missed_cut_off">بدأ منبّه الساعة %1$s بالرنين، لكن الهاتف قاطعه.</string>
+    <string name="missed_too_late">لم يرن منبّه الساعة %1$s. أوصله الهاتف متأخرًا أكثر من 3 ساعات.</string>
+    <string name="late_title">رن هاتفك متأخرًا</string>
+    <string name="late_text">وصل منبّه الساعة %1$s متأخرًا %2$d د. في Sun Alarm، افتح «الإعدادات» ثم «فحص المنبّه» لرؤية خطوات هاتفك.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">أزال هاتفك المنبّه. تمت إعادة ضبطه.</string>
+    <string name="stopped_banner">تم إيقاف Sun Alarm إجباريًا، فأُزيل المنبّه. تمت إعادة ضبطه.</string>
+    <string name="updated_banner">تم تحديث هاتفك. تحقّق من إعدادات البطارية مجددًا.</string>
+
+    <!-- Health check -->
+    <string name="health_last">آخر منبّه وصل</string>
+    <string name="health_last_ok">في موعده</string>
+    <string name="health_last_bad">متأخر %1$d د. تحقّق من إعدادات هاتفك.</string>
+    <string name="health_last_bad_count">متأخر %1$d د. المنبّهات الأخيرة: %2$d، المتأخر منها: %3$d. تحقّق من إعدادات هاتفك.</string>
+    <string name="health_unused">إيقاف نشاط التطبيق مؤقتًا في حال عدم الاستخدام</string>
+    <string name="health_unused_ok">متوقف لتطبيق Sun Alarm</string>
+    <string name="health_unused_bad">مفعّل. إذا لم يستخدم أحد Sun Alarm لعدة أشهر، فقد يسحب Android أذوناته ويوقفه. اضغط على «إصلاح» وأوقف هذا المفتاح. قد يختلف اسمه قليلًا.</string>
+    <string name="phone_steps_why">في هواتف كثيرة إعدادات إضافية للبطارية لا يستطيع Sun Alarm رؤيتها. يُرجى التحقّق منها مرة واحدة.</string>
+    <string name="phone_steps_open">إعدادات هاتفك</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">إعدادات هاتفك</string>
+    <string name="phone_steps_setup">اجعل الهاتف يحتفظ بالمنبّه</string>
+    <string name="phone_steps_intro">توقف بعض الهواتف التطبيقات لتوفير البطارية. لا يستطيع Sun Alarm رؤية هذه الإعدادات، لذا يُرجى التحقّق منها مرة واحدة، ثم مرة أخرى بعد أي تحديث كبير للنظام. إذا كان أحد الأسماء مختلفًا على هاتفك، فابحث عنه في إعدادات الهاتف.</string>
+    <string name="phone_steps_later">يمكنك فعل ذلك الآن أو لاحقًا. في Sun Alarm تجد الخطوات دائمًا ضمن «الإعدادات» ثم «فحص المنبّه».</string>
+    <string name="phone_steps_last">بعد ذلك اضغط على «تجربة الرنين بعد 10 ثوانٍ» واقفل الهاتف. لا تُظهر هذه التجربة ما يحدث بعد ليلة كاملة، لذا احتفظ بمنبّه ثانٍ في الأيام الأولى.</string>
+    <string name="phone_other">هاتف آخر</string>
+    <string name="open_never_sleeping">فتح «التطبيقات التي لا تدخل وضع السكون أبدًا»</string>
+    <string name="open_autostart">فتح «التشغيل التلقائي»</string>
+    <string name="open_other_permissions">فتح «أذونات أخرى»</string>
+    <string name="open_app_info">فتح معلومات التطبيق</string>
+    <string name="step_spoken">الخطوة %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola وGoogle Pixel وهواتف أخرى</string>
+
+    <string-array name="steps_samsung">
+        <item>افتح الإعدادات، البطارية، «حدود الاستخدام في الخلفية». في بعض الهواتف تكون البطارية داخل «البطارية والعناية بالجهاز» أو «العناية بالجهاز».</item>
+        <item>افتح «التطبيقات التي لا تدخل وضع السكون أبدًا» (أو «التطبيقات التي لا تدخل وضع السكون تلقائيًا أبدًا»)، واضغط على + وأضف Sun Alarm.</item>
+        <item>تأكد من أن Sun Alarm ليس ضمن «التطبيقات في وضع السكون» أو «التطبيقات في وضع السكون العميق».</item>
+        <item>افتح الإعدادات، التطبيقات، Sun Alarm، البطارية، واختر «غير مقيّد».</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>افتح الإعدادات، التطبيقات، إدارة التطبيقات، Sun Alarm. فعّل «التشغيل التلقائي». في بعض الهواتف تجده ضمن الإعدادات، التطبيقات، الأذونات، «التشغيل التلقائي في الخلفية».</item>
+        <item>في صفحة Sun Alarm افتح «موفّر البطارية» (قد يكون اسمه «البطارية» أو «الطاقة») واختر «بلا قيود».</item>
+        <item>افتح «أذونات أخرى». اسمح بـ «العرض على شاشة القفل» و«فتح نوافذ جديدة أثناء التشغيل في الخلفية» (أو «عرض النوافذ المنبثقة أثناء التشغيل في الخلفية»)، إن ظهرت لك.</item>
+        <item>أوقف «إيقاف نشاط التطبيق مؤقتًا في حال عدم الاستخدام».</item>
+        <item>في التطبيقات الأخيرة، اضغط مطولًا على بطاقة Sun Alarm ثم اضغط على القفل.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>افتح الإعدادات، التطبيقات، إدارة التطبيقات، Sun Alarm، استخدام البطارية. إذا لم تجده هناك، فابحث في الإعدادات عن «إدارة بطارية التطبيقات».</item>
+        <item>فعّل «السماح بالنشاط في الخلفية».</item>
+        <item>فعّل «السماح بالتشغيل التلقائي»، إن ظهر لك.</item>
+        <item>ارجع وأوقف «إيقاف نشاط التطبيق مؤقتًا في حال عدم الاستخدام».</item>
+        <item>في التطبيقات الأخيرة، افتح القائمة على بطاقة Sun Alarm واضغط على «قفل».</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>افتح الإعدادات، البطارية، «إدارة استهلاك الطاقة في الخلفية» (أو «استهلاك الطاقة المرتفع في الخلفية»). اسمح به لتطبيق Sun Alarm.</item>
+        <item>ابحث في الإعدادات عن «التشغيل التلقائي» وفعّله لتطبيق Sun Alarm.</item>
+        <item>اضغط مطولًا على أيقونة Sun Alarm، وافتح معلومات التطبيق، الأذونات. اسمح بـ «العرض على شاشة القفل» و«النوافذ المنبثقة في الخلفية»، إن ظهرت لك.</item>
+        <item>في التطبيقات الأخيرة، اقفل Sun Alarm.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>ابحث في الإعدادات عن «تشغيل التطبيقات» (أو «التشغيل») وابحث عن Sun Alarm.</item>
+        <item>أوقف «الإدارة التلقائية».</item>
+        <item>في النافذة التي تُفتح، فعّل «التشغيل التلقائي» و«التشغيل الثانوي» و«التشغيل في الخلفية».</item>
+        <item>في التطبيقات الأخيرة، مرّر لأسفل على Sun Alarm لقفله.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>افتح الإعدادات، إدارة التطبيقات، قائمة التطبيقات، Sun Alarm، البطارية، واختر «غير مقيّد».</item>
+        <item>افتح Phone Master، الأدوات، إدارة التشغيل التلقائي، واسمح لتطبيق Sun Alarm.</item>
+        <item>في التطبيقات الأخيرة، اقفل Sun Alarm.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>افتح الإعدادات، التطبيقات، Sun Alarm، استخدام التطبيق للبطارية، واختر «غير مقيّد».</item>
+        <item>في صفحة Sun Alarm أوقف «إيقاف نشاط التطبيق مؤقتًا في حال عدم الاستخدام».</item>
+    </string-array>
+</resources>

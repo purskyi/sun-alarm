@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">Alarm pukul %1$s berbunyi selama 10 menit, lalu berhenti.</string>
+    <string name="missed_silent">Alarm pukul %1$s tidak berbunyi. Ponsel mungkin mati.</string>
+    <string name="missed_cut_off">Alarm pukul %1$s mulai berbunyi, tetapi ponsel menghentikannya.</string>
+    <string name="missed_too_late">Alarm pukul %1$s tidak berbunyi. Ponsel menyampaikannya lebih dari 3 jam terlambat.</string>
+    <string name="late_title">Ponsel Anda berbunyi terlambat</string>
+    <string name="late_text">Alarm pukul %1$s datang %2$d mnt terlambat. Di Sun Alarm, buka Setelan, Pemeriksaan alarm untuk melihat langkah-langkah bagi ponsel Anda.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">Ponsel Anda telah menghapus alarm. Alarm sudah disetel lagi.</string>
+    <string name="stopped_banner">Sun Alarm dihentikan paksa sehingga alarm Anda terhapus. Alarm sudah disetel lagi.</string>
+    <string name="updated_banner">Ponsel Anda telah diperbarui. Periksa lagi setelan baterainya.</string>
+
+    <!-- Health check -->
+    <string name="health_last">Alarm terakhir yang tiba</string>
+    <string name="health_last_ok">Tepat waktu</string>
+    <string name="health_last_bad">%1$d mnt terlambat. Periksa setelan untuk ponsel Anda.</string>
+    <string name="health_last_bad_count">%1$d mnt terlambat. Dari %2$d alarm terakhir, %3$d datang terlambat. Periksa setelan untuk ponsel Anda.</string>
+    <string name="health_unused">Jeda aktivitas aplikasi jika tidak digunakan</string>
+    <string name="health_unused_ok">Nonaktif untuk Sun Alarm</string>
+    <string name="health_unused_bad">Aktif. Jika Sun Alarm tidak dipakai selama beberapa bulan, Android dapat mencabut izinnya dan menghentikannya. Ketuk Perbaiki, lalu nonaktifkan tombol ini. Namanya bisa sedikit berbeda.</string>
+    <string name="phone_steps_why">Banyak ponsel memiliki setelan baterai tambahan yang tidak dapat dilihat Sun Alarm. Harap periksa sekali.</string>
+    <string name="phone_steps_open">Setelan untuk ponsel Anda</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">Setelan untuk ponsel Anda</string>
+    <string name="phone_steps_setup">Biarkan ponsel menjaga alarm Anda</string>
+    <string name="phone_steps_intro">Beberapa ponsel menghentikan aplikasi untuk menghemat baterai. Sun Alarm tidak dapat melihat setelan ini, jadi harap periksa sekali, dan sekali lagi setelah pembaruan sistem besar. Jika namanya berbeda di ponsel Anda, cari di Setelan ponsel.</string>
+    <string name="phone_steps_later">Anda dapat melakukannya sekarang atau nanti. Di Sun Alarm, langkah-langkahnya selalu ada di Setelan, Pemeriksaan alarm.</string>
+    <string name="phone_steps_last">Lalu ketuk “Bunyikan tes dalam 10 detik” dan kunci ponsel. Tes ini tidak dapat menunjukkan apa yang terjadi setelah semalaman, jadi gunakan alarm kedua selama beberapa hari pertama.</string>
+    <string name="phone_other">Ponsel lain</string>
+    <string name="open_never_sleeping">Buka “Aplikasi yang tidak pernah tidur”</string>
+    <string name="open_autostart">Buka “Mulai otomatis”</string>
+    <string name="open_other_permissions">Buka “Izin lainnya”</string>
+    <string name="open_app_info">Buka info aplikasi</string>
+    <string name="step_spoken">Langkah %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel, dan ponsel lain</string>
+
+    <string-array name="steps_samsung">
+        <item>Buka Setelan, Baterai, “Batas penggunaan latar belakang”. Di beberapa ponsel, Baterai ada di dalam “Perawatan perangkat dan baterai” atau “Perawatan perangkat”.</item>
+        <item>Buka “Aplikasi yang tidak pernah tidur” (atau “Aplikasi yang tidak pernah tidur otomatis”), ketuk +, lalu tambahkan Sun Alarm.</item>
+        <item>Pastikan Sun Alarm tidak ada di “Aplikasi tidur” atau “Aplikasi tidur nyenyak”.</item>
+        <item>Buka Setelan, Aplikasi, Sun Alarm, Baterai, lalu pilih “Tidak dibatasi”.</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>Buka Setelan, Aplikasi, Kelola aplikasi, Sun Alarm. Aktifkan “Mulai otomatis”. Di beberapa ponsel, setelan ini ada di Setelan, Aplikasi, Izin, “Mulai otomatis di latar belakang”.</item>
+        <item>Di halaman Sun Alarm, buka “Penghemat baterai” (bisa bernama “Baterai” atau “Daya”), lalu pilih “Tidak ada pembatasan”.</item>
+        <item>Buka “Izin lainnya”. Izinkan “Tampilkan di Layar kunci” dan “Buka jendela baru saat berjalan di latar belakang” (atau “Tampilkan jendela pop-up saat berjalan di latar belakang”), jika ada.</item>
+        <item>Nonaktifkan “Jeda aktivitas aplikasi jika tidak digunakan”.</item>
+        <item>Di aplikasi terbaru, tahan kartu Sun Alarm, lalu ketuk gembok.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>Buka Setelan, Aplikasi, Manajemen aplikasi, Sun Alarm, Penggunaan baterai. Jika tidak ada di sana, cari “Manajemen baterai aplikasi” di Setelan.</item>
+        <item>Aktifkan “Izinkan aktivitas latar belakang”.</item>
+        <item>Aktifkan “Izinkan peluncuran otomatis”, jika ada.</item>
+        <item>Kembali, lalu nonaktifkan “Jeda aktivitas aplikasi jika tidak digunakan”.</item>
+        <item>Di aplikasi terbaru, buka menu pada kartu Sun Alarm, lalu ketuk “Kunci”.</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>Buka Setelan, Baterai, “Manajemen konsumsi daya latar belakang” (atau “Konsumsi daya latar belakang tinggi”). Izinkan untuk Sun Alarm.</item>
+        <item>Cari “Mulai otomatis” di Setelan, lalu aktifkan untuk Sun Alarm.</item>
+        <item>Tahan ikon Sun Alarm, buka Info aplikasi, Izin. Izinkan “Tampilkan di layar kunci” dan “Pop-up latar belakang”, jika ada.</item>
+        <item>Di aplikasi terbaru, kunci Sun Alarm.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>Cari “Peluncuran aplikasi” (atau “Peluncuran”) di Setelan, lalu temukan Sun Alarm.</item>
+        <item>Nonaktifkan “Kelola secara otomatis”.</item>
+        <item>Di jendela yang terbuka, aktifkan “Peluncuran otomatis”, “Peluncuran sekunder”, dan “Berjalan di latar belakang”.</item>
+        <item>Di aplikasi terbaru, geser Sun Alarm ke bawah untuk menguncinya.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>Buka Setelan, Manajemen aplikasi, Daftar aplikasi, Sun Alarm, Baterai, lalu pilih “Tidak dibatasi”.</item>
+        <item>Buka Phone Master, Kotak alat, Manajemen mulai otomatis, lalu izinkan Sun Alarm.</item>
+        <item>Di aplikasi terbaru, kunci Sun Alarm.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>Buka Setelan, Aplikasi, Sun Alarm, Penggunaan baterai aplikasi, lalu pilih “Tidak dibatasi”.</item>
+        <item>Di halaman Sun Alarm, nonaktifkan “Jeda aktivitas aplikasi jika tidak digunakan”.</item>
+    </string-array>
+</resources>

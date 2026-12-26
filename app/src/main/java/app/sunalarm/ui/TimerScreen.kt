@@ -52,8 +52,8 @@ private fun SetTimer(lastTyped: Long, onBack: () -> Unit, onStart: (Long) -> Uni
     var digits by rememberSaveable { mutableStateOf(Countdown.toDigits(lastTyped)) }
     // The time from last time is a suggestion. The first key replaces it.
     var suggested by rememberSaveable { mutableStateOf(true) }
-    val colors = SunColors.at(0f)
-    StatusIcons(white = colors.ink == Look.Paper)
+    val colors = SunColors.at(0f, Look.dark)
+    StatusIcons(white = colors.whiteInk)
     val press = { key: String ->
         digits = ((if (suggested) "" else digits) + key).trimStart('0').takeLast(6)
         suggested = false
@@ -141,8 +141,8 @@ private fun RunningTimer(
     val left = countdown.leftMs(now)
     val phase = countdown.phase(now)
     val part = SunPath.NIGHT + (1 - left.coerceAtLeast(0).toFloat() / countdown.totalMs) * (1 - 2 * SunPath.NIGHT)
-    val colors = pathColors(part)
-    StatusIcons(white = colors.ink == Look.Paper)
+    val colors = pathColors(part, Look.dark)
+    StatusIcons(white = colors.whiteInk)
     TwoParts(
         scene = { SunScene(SunPath.DAY, { part }, { colors }, it) },
         header = { clockSize ->
@@ -175,4 +175,4 @@ private fun RunningTimer(
 }
 
 /** The colors that belong to a place of the sun on its path through the day. */
-fun pathColors(part: Float): SunColors = SunColors.at(SunPath.DAY.height(part) * 120)
+fun pathColors(part: Float, dark: Boolean): SunColors = SunColors.at(SunPath.DAY.height(part) * 120, dark)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">次のアラームと日の出</string>
+    <string name="widget_description">次のアラームが鳴る時刻と、次の日の出の時刻を表示します。</string>
+    <string name="widget_alarm">アラーム %1$s</string>
+    <string name="widget_sunrise">日の出 %1$s %2$s</string>
+    <string name="widget_no_sunrise">日の出なし</string>
+    <string name="widget_check">アラームを確認</string>
+</resources>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">%1$s का अलार्म 10 मिनट तक बजा और फिर रुक गया।</string>
+    <string name="missed_silent">%1$s का अलार्म नहीं बजा। शायद फ़ोन बंद था।</string>
+    <string name="missed_cut_off">%1$s का अलार्म बजना शुरू हुआ, लेकिन फ़ोन ने उसे रोक दिया।</string>
+    <string name="missed_too_late">%1$s का अलार्म नहीं बजा। फ़ोन ने उसे 3 घंटे से ज़्यादा देर से पहुँचाया।</string>
+    <string name="late_title">आपका फ़ोन देर से बजा</string>
+    <string name="late_text">%1$s का अलार्म %2$d मिनट देर से आया। अपने फ़ोन के चरण देखने के लिए Sun Alarm में “सेटिंग”, “अलार्म की जाँच” खोलें।</string>
+
+    <!-- Home -->
+    <string name="lost_banner">आपके फ़ोन ने आपका अलार्म हटा दिया था। वह फिर से लगा दिया गया है।</string>
+    <string name="stopped_banner">Sun Alarm को ज़बरदस्ती रोका गया था, जिससे आपका अलार्म हट गया। वह फिर से लगा दिया गया है।</string>
+    <string name="updated_banner">आपका फ़ोन अपडेट हुआ है। उसकी बैटरी सेटिंग फिर से जाँचें।</string>
+
+    <!-- Health check -->
+    <string name="health_last">पिछला अलार्म जो पहुँचा</string>
+    <string name="health_last_ok">समय पर</string>
+    <string name="health_last_bad">%1$d मिनट देर से। अपने फ़ोन की सेटिंग जाँचें।</string>
+    <string name="health_last_bad_count">%1$d मिनट देर से। पिछले %2$d अलार्म में से %3$d देर से आए। अपने फ़ोन की सेटिंग जाँचें।</string>
+    <string name="health_unused">इस्तेमाल न होने पर ऐप्लिकेशन की गतिविधि रोकें</string>
+    <string name="health_unused_ok">Sun Alarm के लिए बंद है</string>
+    <string name="health_unused_bad">चालू है। अगर कुछ महीनों तक कोई Sun Alarm इस्तेमाल न करे, तो Android इसकी अनुमतियाँ वापस लेकर इसे रोक सकता है। “ठीक करें” पर टैप करें और यह स्विच बंद करें। इसका नाम थोड़ा अलग हो सकता है।</string>
+    <string name="phone_steps_why">कई फ़ोन में बैटरी की अतिरिक्त सेटिंग होती हैं, जिन्हें Sun Alarm नहीं देख सकता। कृपया उन्हें एक बार जाँचें।</string>
+    <string name="phone_steps_open">आपके फ़ोन की सेटिंग</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">आपके फ़ोन की सेटिंग</string>
+    <string name="phone_steps_setup">फ़ोन को आपका अलार्म बनाए रखने दें</string>
+    <string name="phone_steps_intro">कुछ फ़ोन बैटरी बचाने के लिए ऐप्लिकेशन रोक देते हैं। Sun Alarm ये सेटिंग नहीं देख सकता, इसलिए इन्हें एक बार जाँचें, और सिस्टम के बड़े अपडेट के बाद फिर से। अगर आपके फ़ोन पर कोई नाम अलग है, तो उसे फ़ोन की सेटिंग में खोजें।</string>
+    <string name="phone_steps_later">आप यह अभी या बाद में कर सकते हैं। Sun Alarm में ये चरण हमेशा “सेटिंग”, “अलार्म की जाँच” में मिलते हैं।</string>
+    <string name="phone_steps_last">फिर “10 सेकंड में टेस्ट बजाएँ” पर टैप करें और फ़ोन लॉक करें। यह टेस्ट नहीं दिखा सकता कि पूरी रात के बाद क्या होता है, इसलिए पहले कुछ दिनों तक एक दूसरा अलार्म भी रखें।</string>
+    <string name="phone_other">दूसरा फ़ोन</string>
+    <string name="open_never_sleeping">“कभी स्लीप न होने वाले ऐप्स” खोलें</string>
+    <string name="open_autostart">“ऑटोस्टार्ट” खोलें</string>
+    <string name="open_other_permissions">“अन्य अनुमतियाँ” खोलें</string>
+    <string name="open_app_info">ऐप्लिकेशन की जानकारी खोलें</string>
+    <string name="step_spoken">चरण %1$d। %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel और दूसरे फ़ोन</string>
+
+    <string-array name="steps_samsung">
+        <item>सेटिंग, बैटरी, “बैकग्राउंड इस्तेमाल की सीमा” खोलें। कुछ फ़ोन पर बैटरी “बैटरी और डिवाइस केयर” या “डिवाइस केयर” के अंदर होती है।</item>
+        <item>“कभी स्लीप न होने वाले ऐप्स” (या “कभी अपने आप स्लीप न होने वाले ऐप्स”) खोलें, + पर टैप करें और Sun Alarm जोड़ें।</item>
+        <item>जाँचें कि Sun Alarm “स्लीपिंग ऐप्स” या “डीप स्लीपिंग ऐप्स” में न हो।</item>
+        <item>सेटिंग, ऐप्स, Sun Alarm, बैटरी खोलें और “बिना पाबंदी” चुनें।</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>सेटिंग, ऐप्स, ऐप्स मैनेज करें, Sun Alarm खोलें। “ऑटोस्टार्ट” चालू करें। कुछ फ़ोन पर यह सेटिंग, ऐप्स, अनुमतियाँ, “बैकग्राउंड ऑटोस्टार्ट” में होता है।</item>
+        <item>Sun Alarm के पेज पर “बैटरी सेवर” खोलें (इसका नाम “बैटरी” या “पावर” हो सकता है) और “कोई पाबंदी नहीं” चुनें।</item>
+        <item>“अन्य अनुमतियाँ” खोलें। अगर दिखें, तो “लॉक स्क्रीन पर दिखाएँ” और “बैकग्राउंड में चलते समय नई विंडो खोलें” (या “बैकग्राउंड में चलते समय पॉप-अप विंडो दिखाएँ”) की अनुमति दें।</item>
+        <item>“इस्तेमाल न होने पर ऐप्लिकेशन की गतिविधि रोकें” बंद करें।</item>
+        <item>हाल के ऐप्स में Sun Alarm का कार्ड दबाए रखें और ताले पर टैप करें।</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>सेटिंग, ऐप्स, ऐप मैनेजमेंट, Sun Alarm, बैटरी इस्तेमाल खोलें। अगर वह वहाँ नहीं है, तो सेटिंग में “ऐप बैटरी मैनेजमेंट” खोजें।</item>
+        <item>“बैकग्राउंड गतिविधि की अनुमति दें” चालू करें।</item>
+        <item>अगर दिखे, तो “ऑटो लॉन्च की अनुमति दें” चालू करें।</item>
+        <item>वापस जाएँ और “इस्तेमाल न होने पर ऐप्लिकेशन की गतिविधि रोकें” बंद करें।</item>
+        <item>हाल के ऐप्स में Sun Alarm के कार्ड का मेन्यू खोलें और “लॉक करें” पर टैप करें।</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>सेटिंग, बैटरी, “बैकग्राउंड बिजली खपत मैनेजमेंट” (या “बैकग्राउंड में ज़्यादा बिजली खपत”) खोलें। Sun Alarm के लिए इसकी अनुमति दें।</item>
+        <item>सेटिंग में “ऑटोस्टार्ट” खोजें और Sun Alarm के लिए उसे चालू करें।</item>
+        <item>Sun Alarm का आइकॉन दबाए रखें, फिर ऐप की जानकारी, अनुमतियाँ खोलें। अगर दिखें, तो “लॉक स्क्रीन पर दिखाएँ” और “बैकग्राउंड पॉप-अप” की अनुमति दें।</item>
+        <item>हाल के ऐप्स में Sun Alarm को लॉक करें।</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>सेटिंग में “ऐप लॉन्च” (या “लॉन्च”) खोजें और Sun Alarm ढूँढें।</item>
+        <item>“अपने आप मैनेज करें” बंद करें।</item>
+        <item>खुलने वाली विंडो में “ऑटो-लॉन्च”, “सेकंडरी लॉन्च” और “बैकग्राउंड में चलाएँ” चालू करें।</item>
+        <item>हाल के ऐप्स में Sun Alarm को लॉक करने के लिए उस पर नीचे की ओर स्वाइप करें।</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>सेटिंग, ऐप मैनेजमेंट, ऐप लिस्ट, Sun Alarm, बैटरी खोलें और “बिना पाबंदी” चुनें।</item>
+        <item>Phone Master, टूलबॉक्स, ऑटो-स्टार्ट मैनेजमेंट खोलें और Sun Alarm को अनुमति दें।</item>
+        <item>हाल के ऐप्स में Sun Alarm को लॉक करें।</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>सेटिंग, ऐप्स, Sun Alarm, ऐप का बैटरी इस्तेमाल खोलें और “बिना पाबंदी” चुनें।</item>
+        <item>Sun Alarm के पेज पर “इस्तेमाल न होने पर ऐप्लिकेशन की गतिविधि रोकें” बंद करें।</item>
+    </string-array>
+</resources>

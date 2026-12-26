@@ -1,0 +1,15 @@
+Sun Alarm weckt dich nach der Sonne, nicht nach einer festen Uhrzeit. Wähle, wie lange vor oder nach Sonnenaufgang du aufstehen möchtest, und der Wecker wandert jeden Tag mit der Sonne.
+
+<b>Einmal einstellen</b>
+<ul><li>Schiebe die Sonne auf eine beliebige Zeit von 2 Stunden vor bis 2 Stunden nach Sonnenaufgang</li><li>Sieh Sonnenaufgang und Weckzeit nebeneinander</li><li>Lege eine Grenze fest, etwa nie früher als 6:30</li><li>Füge mehrere Wecker hinzu, jeder mit eigenen Tagen, eigenem Ton, eigener Vibration und Schlummerzeit</li><li>Lass einen Morgen aus, ohne die anderen zu ändern</li></ul>
+
+<b>Sanft aufwachen</b>
+<ul><li>Der Ton wird langsam lauter, und auf dem Bildschirm geht eine gezeichnete Sonne auf</li><li>Wach auf mit Rossini, mit dem Glockenspiel oder mit einem Ton von deinem Telefon</li><li>Lass prüfen, ob du wirklich wach bist</li></ul>
+
+<b>Gemacht, um zu klingeln</b>
+<ul><li>Klingelt pünktlich, während das Telefon schläft, und auch nach einem Neustart</li><li>Der Wecker-Check zeigt, was einen Wecker verhindern könnte und wie du es behebst</li><li>Ein Abend-Check warnt dich vor Problemen wie Lautstärke null oder schwachem Akku</li></ul>
+
+<b>Privat</b>
+<ul><li>Funktioniert komplett offline und hat keine Internetberechtigung</li><li>Kein Konto, keine Werbung, keine Analyse, keine Google Play-Dienste</li><li>Verwendet nur deinen ungefähren Standort oder eine Stadt deiner Wahl</li></ul>
+
+Benötigt Android 13 oder neuer. Manche Telefone schränken Apps ein, um Akku zu sparen. Starte deshalb den Testwecker im Wecker-Check, bevor du dich auf Sun Alarm verlässt.

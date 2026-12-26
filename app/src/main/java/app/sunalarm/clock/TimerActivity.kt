@@ -39,8 +39,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import app.sunalarm.R
+import app.sunalarm.alarm.RingingActivity
 import app.sunalarm.alarm.RoundButton
+import app.sunalarm.data.LookStore
 import app.sunalarm.domain.Countdown
 import app.sunalarm.ui.BigClock
 import app.sunalarm.ui.Look
@@ -60,7 +63,14 @@ import java.time.Instant
  */
 class TimerActivity : ComponentActivity() {
     private val ended = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = finish()
+        override fun onReceive(context: Context, intent: Intent) {
+            val alarm = intent.getBundleExtra(TimerService.EXTRA_ALARM)
+            // Behind a dark screen Android opens the alarm by itself.
+            if (alarm != null && !isFinishing && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                runCatching { startActivity(RingingActivity.intent(context, alarm)) }
+            }
+            finish()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,8 +96,10 @@ class TimerActivity : ComponentActivity() {
     private fun show(intent: Intent) {
         val now = System.currentTimeMillis()
         val end = intent.getLongExtra(EXTRA_ENDED, now).coerceIn(now - Countdown.RING_LIMIT_MS, now)
+        // Read once, so that the picture does not change under a finger when the phone turns light at sunrise.
+        val dark = LookStore(this).load().isDark(resources.configuration)
         setContent {
-            SunAlarmTheme {
+            SunAlarmTheme(dark) {
                 // Closes a left-over screen: the service answers with ACTION_ENDED when nothing rings, or when an alarm does.
                 LaunchedEffect(Unit) {
                     while (true) {
@@ -130,7 +142,7 @@ fun TimerEndedScreen(endedAtMs: Long, onStop: () -> Unit, onPlus: () -> Unit) {
             delay(250)
         }
     }
-    val colors = SunColors.at(-60f)
+    val colors = SunColors.at(-60f, Look.dark)
     StatusIcons(white = true, navigationToo = true)
     Box(Modifier.fillMaxSize()) {
         SunScene(SunPath.DAY, { 1f }, { colors }, Modifier.fillMaxSize(), raised = true)

@@ -1,0 +1,41 @@
+Règles de confidentialité de Sun Alarm
+
+Dernière mise à jour : 26 décembre 2026
+
+Ces règles de confidentialité concernent l’application Android Sun Alarm, créée par purskyi. Le code source se trouve sur https://github.com/purskyi/sun-alarm.
+
+En bref
+Sun Alarm ne collecte rien et ne partage rien. L’application n’a pas accès à Internet, elle ne peut donc envoyer vos données nulle part. Il n’y a ni compte, ni publicité, ni statistiques d’utilisation.
+
+Ce que l’application utilise, uniquement sur votre téléphone
+
+Position. Sun Alarm doit savoir à peu près où vous êtes pour calculer l’heure du lever du soleil. Si vous l’autorisez, Android donne à l’application une position approximative. L’application la lit quand vous le demandez, puis de nouveau pendant qu’elle est ouverte si la position enregistrée a plus de 7 jours. Elle ne lit jamais votre position en arrière-plan. La position est arrondie à deux décimales, soit environ 1 km. Seule la plus récente est conservée. Si l’espace de stockage de votre téléphone est plein, une copie de sécurité peut contenir la précédente jusqu’à l’enregistrement suivant. Vous pouvez aussi choisir une ville ou saisir des coordonnées et ne jamais accorder l’accès à la position.
+
+Alarmes et paramètres. L’application enregistre les heures de vos alarmes, le nom que vous saisissez pour une alarme, le son que vous choisissez et vos paramètres. Un nom s’affiche quand son alarme sonne, même sur l’écran de verrouillage.
+
+Horloge, minuteur et chronomètre. L’application enregistre les villes que vous ajoutez à l’horloge, le minuteur, la durée du dernier minuteur, le chronomètre avec ses tours et le dernier jour où elle a montré l’animation d’un jour particulier.
+
+État du téléphone. Pour vous avertir de tout ce qui pourrait bloquer une alarme, l’application examine des réglages comme le volume de l’alarme, le mode Ne pas déranger, le niveau de la batterie, les restrictions de batterie et l’espace libre. Elle retient aussi de combien de secondes les 7 dernières alarmes étaient en retard, sans leurs heures, ainsi que la version du système du téléphone, pour remarquer une mise à jour. Quand vous ouvrez l’application, elle demande à Android si elle a été arrêtée et quand sonne la prochaine alarme du téléphone, pour remarquer une alarme perdue.
+
+Partage
+Nous ne recevons, ne collectons, ne vendons et ne partageons aucune de ces données. Android peut lui-même montrer l’heure de votre prochaine alarme aux autres applications de votre téléphone, comme pour tout réveil. Si vous ajoutez le widget Sun Alarm, votre application d’écran d’accueil affiche l’heure de votre prochaine alarme et du prochain lever du soleil. Elle ne reçoit pas votre position. Si vous nous écrivez sur GitHub, votre message y est public.
+
+Sécurité
+Votre position, vos paramètres, vos villes et le chronomètre sont conservés dans l’espace privé de l’application, qu’Android protège et chiffre. Ils sont exclus des sauvegardes et des transferts vers un autre téléphone. Les prochaines heures de sonnerie, les jours d’une pause, les réglages du son et le minuteur sont conservés là où l’application peut les lire avant le premier déverrouillage du téléphone après un redémarrage, afin que l’alarme et le minuteur puissent quand même sonner. Les notes sur les alarmes en retard, la version du système, le dernier jour particulier et votre choix du mode clair ou sombre y sont aussi conservés. Votre position n’y est pas enregistrée.
+
+Durée de conservation des données et suppression
+Les données restent sur votre téléphone jusqu’à ce que vous les modifiiez ou les supprimiez. « Supprimer toutes mes données », dans les paramètres, efface vos alarmes, votre position, vos paramètres, vos villes, le minuteur, le chronomètre, ainsi que les notes sur les alarmes en retard et la version du système. Désinstaller l’application les efface aussi. Nous n’avons aucune copie, nous n’avons donc rien à supprimer.
+
+Autorisations
+- Position approximative : calculer le lever du soleil. Facultatif.
+- Notifications et alarmes en plein écran : afficher Répéter et Arrêter quand l’alarme sonne, afficher un minuteur que vous avez lancé et vous avertir des problèmes.
+- Alarmes exactes, lancement au démarrage, service de premier plan, maintien en éveil et vibreur : faire sonner l’alarme et le minuteur à l’heure, même après un redémarrage, et continuer de sonner quand l’écran est éteint.
+
+Enfants
+Sun Alarm ne collecte de données sur personne, enfants compris.
+
+Modifications
+Si ces règles changent, la nouvelle version paraît ici et dans l’application avec une nouvelle date.
+
+Contact
+Posez vos questions sur la confidentialité sur https://github.com/purskyi/sun-alarm/issues.

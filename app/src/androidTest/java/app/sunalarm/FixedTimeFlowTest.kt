@@ -95,6 +95,8 @@ class FixedTimeFlowTest {
         waitUntil("the notification") { notifications.activeNotifications.any { it.id == Notifications.ID_RINGING } }
         val shown = notifications.activeNotifications.first { it.id == Notifications.ID_RINGING }.notification
         assertEquals("Train", shown.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        // The notification is there a moment before the sound.
+        waitUntil("the ring") { RingService.isRinging }
         command(RingService.ACTION_SNOOZE)
         waitForSilence()
         assertEquals(setOf(1), scheduler.upcoming().snoozed)

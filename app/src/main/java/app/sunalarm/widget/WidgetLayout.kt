@@ -175,9 +175,10 @@ class WidgetLayout(
         /**
          * How much smaller the pictures must be made so that all of them stay well inside the limit of Android,
          * which is 6 bytes for each pixel of the screen. Android 17 refuses a widget above it.
+         * [versions] is 2 when a light and a dark picture go along.
          */
-        fun pictureScale(sizes: List<Pair<Float, Float>>, density: Float, screenPixels: Long): Float {
-            val bytes = sizes.sumOf { (w, h) -> w.toDouble() * h * density * density * 4 }
+        fun pictureScale(sizes: List<Pair<Float, Float>>, density: Float, screenPixels: Long, versions: Int = 1): Float {
+            val bytes = versions * sizes.sumOf { (w, h) -> w.toDouble() * h * density * density * 4 }
             val allowed = screenPixels * 3.0
             return if (bytes <= allowed || bytes <= 0) 1f else sqrt(allowed / bytes).toFloat()
         }

@@ -44,7 +44,6 @@ import app.sunalarm.location.CityZones
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import kotlin.math.abs
 
 /** The time now, the timer, the stopwatch, today's daylight and the time in other cities. */
@@ -71,8 +70,8 @@ fun ClockScreen(
     val today = now.atZone(zone).toLocalDate()
     val day = remember(place, zone, today) { SunDay(today, place, zone) }
     val solstice = remember(place, zone, today) { place?.let { SolsticeCalculator.next(today, it, zone) } }
-    val colors = SunColors.at(day.minutesFromHorizon(now))
-    StatusIcons(white = colors.ink == Look.Paper)
+    val colors = SunColors.at(day.minutesFromHorizon(now), Look.dark)
+    StatusIcons(white = colors.whiteInk)
     var searching by rememberSaveable { mutableStateOf(false) }
     var removing by remember { mutableStateOf<City?>(null) }
 
@@ -204,8 +203,8 @@ private fun differenceText(context: Context, now: Instant, here: ZoneId, there: 
     return context.getString(R.string.day_and_time, context.getString(day), difference)
 }
 
-private fun longDate(context: Context, date: LocalDate): String = DateTimeFormatter
-    .ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale(context), "EEEEdMMMM"), locale(context)).format(date)
+private fun longDate(context: Context, date: LocalDate): String =
+    dateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale(context), "EEEEdMMMM"), locale(context)).format(date)
 
 private fun sunText(context: Context, date: LocalDate, place: Place, zone: ZoneId): String? {
     val rise = (SolarCalculator.sunrise(date, place.latitude, place.longitude, zone) as? SunEvent.At)?.instant ?: return null

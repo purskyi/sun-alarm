@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">La sveglia delle %1$s ha suonato per 10 minuti e poi si è fermata.</string>
+    <string name="missed_silent">La sveglia delle %1$s non ha suonato. Forse il telefono era spento.</string>
+    <string name="missed_cut_off">La sveglia delle %1$s ha iniziato a suonare, ma il telefono l’ha interrotta.</string>
+    <string name="missed_too_late">La sveglia delle %1$s non ha suonato. Il telefono l’ha consegnata con più di 3 ore di ritardo.</string>
+    <string name="late_title">Il telefono ha suonato in ritardo</string>
+    <string name="late_text">La sveglia delle %1$s è arrivata con %2$d min di ritardo. In Sun Alarm apri Impostazioni, Controllo della sveglia per vedere i passaggi per il tuo telefono.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">Il telefono aveva rimosso la sveglia. È stata impostata di nuovo.</string>
+    <string name="stopped_banner">L’arresto di Sun Alarm è stato forzato e la sveglia è stata rimossa. È stata impostata di nuovo.</string>
+    <string name="updated_banner">Il telefono è stato aggiornato. Controlla di nuovo le impostazioni della batteria.</string>
+
+    <!-- Health check -->
+    <string name="health_last">Ultima sveglia arrivata</string>
+    <string name="health_last_ok">Puntuale</string>
+    <string name="health_last_bad">%1$d min di ritardo. Controlla le impostazioni per il tuo telefono.</string>
+    <string name="health_last_bad_count">%1$d min di ritardo. Ultime sveglie: %2$d, di cui in ritardo: %3$d. Controlla le impostazioni per il tuo telefono.</string>
+    <string name="health_unused">Metti in pausa attività app se inutilizzata</string>
+    <string name="health_unused_ok">Disattivata per Sun Alarm</string>
+    <string name="health_unused_bad">Attiva. Se nessuno usa Sun Alarm per alcuni mesi, Android può toglierle le autorizzazioni e fermarla. Tocca Correggi e disattiva questa opzione. Il nome può essere leggermente diverso.</string>
+    <string name="phone_steps_why">Molti telefoni hanno impostazioni aggiuntive della batteria che Sun Alarm non può vedere. Controllale una volta.</string>
+    <string name="phone_steps_open">Impostazioni per il tuo telefono</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">Impostazioni per il tuo telefono</string>
+    <string name="phone_steps_setup">Fai in modo che il telefono mantenga la sveglia</string>
+    <string name="phone_steps_intro">Alcuni telefoni fermano le app per risparmiare batteria. Sun Alarm non può vedere queste impostazioni, quindi controllale una volta, e di nuovo dopo un grande aggiornamento del sistema. Se un nome è diverso sul tuo telefono, cercalo nelle impostazioni del telefono.</string>
+    <string name="phone_steps_later">Puoi farlo ora o più tardi. In Sun Alarm i passaggi sono sempre in Impostazioni, Controllo della sveglia.</string>
+    <string name="phone_steps_last">Poi tocca «Prova la sveglia tra 10 secondi» e blocca il telefono. Questa prova non mostra cosa succede dopo una notte intera, quindi tieni una seconda sveglia per i primi giorni.</string>
+    <string name="phone_other">Altro telefono</string>
+    <string name="open_never_sleeping">Apri «App mai in sospensione»</string>
+    <string name="open_autostart">Apri «Avvio automatico»</string>
+    <string name="open_other_permissions">Apri «Altre autorizzazioni»</string>
+    <string name="open_app_info">Apri informazioni app</string>
+    <string name="step_spoken">Passaggio %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel e altri telefoni</string>
+
+    <string-array name="steps_samsung">
+        <item>Apri Impostazioni, Batteria, «Limiti per l’uso in background». Su alcuni telefoni Batteria si trova in «Assistenza dispositivo e batteria» o «Assistenza dispositivo».</item>
+        <item>Apri «App mai in sospensione» (o «App mai in sospensione automatica»), tocca + e aggiungi Sun Alarm.</item>
+        <item>Controlla che Sun Alarm non sia in «App in sospensione» o «App in sospensione avanzata».</item>
+        <item>Apri Impostazioni, Applicazioni, Sun Alarm, Batteria e scegli «Senza restrizioni».</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>Apri Impostazioni, App, Gestisci app, Sun Alarm. Attiva «Avvio automatico». Su alcuni telefoni si trova in Impostazioni, App, Autorizzazioni, «Avvio automatico in background».</item>
+        <item>Nella pagina di Sun Alarm apri «Risparmio batteria» (può chiamarsi «Batteria» o «Alimentazione») e scegli «Nessuna restrizione».</item>
+        <item>Apri «Altre autorizzazioni». Consenti «Mostra nella schermata di blocco» e «Apri nuove finestre durante l’esecuzione in background» (o «Mostra finestre pop-up durante l’esecuzione in background»), se le vedi.</item>
+        <item>Disattiva «Metti in pausa attività app se inutilizzata».</item>
+        <item>Nelle app recenti tieni premuta la scheda di Sun Alarm e tocca il lucchetto.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>Apri Impostazioni, App, Gestione app, Sun Alarm, Utilizzo batteria. Se non c’è, cerca nelle impostazioni «Gestione batteria app».</item>
+        <item>Attiva «Consenti attività in background».</item>
+        <item>Attiva «Consenti avvio automatico», se lo vedi.</item>
+        <item>Torna indietro e disattiva «Metti in pausa attività app se inutilizzata».</item>
+        <item>Nelle app recenti apri il menu sulla scheda di Sun Alarm e tocca «Blocca».</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>Apri Impostazioni, Batteria, «Gestione consumo energetico in background» (o «Consumo energetico elevato in background»). Consentilo per Sun Alarm.</item>
+        <item>Cerca «Avvio automatico» nelle impostazioni e attivalo per Sun Alarm.</item>
+        <item>Tieni premuta l’icona di Sun Alarm e apri Informazioni app, Autorizzazioni. Consenti «Mostra nella schermata di blocco» e «Pop-up in background», se li vedi.</item>
+        <item>Nelle app recenti blocca Sun Alarm con il lucchetto.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>Cerca «Avvio app» (o «Avvio») nelle impostazioni e trova Sun Alarm.</item>
+        <item>Disattiva «Gestisci automaticamente».</item>
+        <item>Nella finestra che si apre attiva «Avvio automatico», «Avvio secondario» ed «Esegui in background».</item>
+        <item>Nelle app recenti scorri verso il basso su Sun Alarm per bloccarla.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>Apri Impostazioni, Gestione app, Elenco app, Sun Alarm, Batteria e scegli «Senza restrizioni».</item>
+        <item>Apri Phone Master, Strumenti, Gestione avvio automatico e consenti Sun Alarm.</item>
+        <item>Nelle app recenti blocca Sun Alarm con il lucchetto.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>Apri Impostazioni, App, Sun Alarm, Utilizzo batteria dell’app e scegli «Senza restrizioni».</item>
+        <item>Nella pagina di Sun Alarm disattiva «Metti in pausa attività app se inutilizzata».</item>
+    </string-array>
+</resources>

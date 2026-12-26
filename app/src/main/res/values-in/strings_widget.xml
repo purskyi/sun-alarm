@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">Alarm berikutnya dan matahari terbit</string>
+    <string name="widget_description">Menampilkan kapan alarm berikutnya berbunyi dan kapan matahari terbit lagi.</string>
+    <string name="widget_alarm">Alarm %1$s</string>
+    <string name="widget_sunrise">Matahari terbit %1$s %2$s</string>
+    <string name="widget_no_sunrise">Tak ada matahari terbit</string>
+    <string name="widget_check">Periksa alarm Anda</string>
+</resources>

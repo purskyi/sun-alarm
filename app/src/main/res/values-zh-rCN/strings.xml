@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">闹钟响铃</string>
+    <string name="channel_backup">备用闹钟铃声</string>
+    <string name="channel_missed">错过的闹钟</string>
+    <string name="ringing_title">早上好</string>
+    <string name="ringing_title_plain">闹钟</string>
+    <string name="backup_text">闹钟正在响铃。点按即可打开 Sun Alarm。</string>
+    <string name="missed_title">错过的闹钟</string>
+    <string name="missed_overtaken">%1$s 的闹钟没有响。在新时区中，该时间已经过去。</string>
+    <string name="awake_question">你醒了吗？</string>
+    <string name="awake_text">如果不回应，闹钟将在 %1$s 再次响铃。</string>
+    <string name="awake_yes">我醒了</string>
+    <string name="evening_title">请检查 %1$s 的闹钟</string>
+    <string name="evening_battery">电量为 %1$d%%，手机未在充电。</string>
+    <string name="snooze_for">%1$d 分钟后再响</string>
+    <string name="dismiss">关闭</string>
+    <string name="slide_to_dismiss">滑动即可关闭</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">日出 %1$s → 闹钟 %2$s</string>
+    <string name="sunrise_line_spoken">日出 %1$s，闹钟 %2$s，%3$s</string>
+    <string name="no_sunrise_line">%1$s → 闹钟 %2$s</string>
+    <string name="fallback_used">无日出日子的时间</string>
+    <string name="no_sunrise_line_spoken">%1$s，闹钟 %2$s，%3$s</string>
+    <string name="polar_day">无日出，太阳不落</string>
+    <string name="polar_night">无日出，太阳不升</string>
+    <string name="no_place">未保存位置</string>
+    <string name="min_before">提前 %1$d 分钟</string>
+    <string name="min_after">推后 %1$d 分钟</string>
+    <string name="at_sunrise">日出时</string>
+    <string name="min_before_sunrise">日出前 %1$d 分钟</string>
+    <string name="min_after_sunrise">日出后 %1$d 分钟</string>
+    <string name="limited_not_before">不早于 %1$s</string>
+    <string name="limited_not_after">不晚于 %1$s</string>
+    <string name="today">今天</string>
+    <string name="tomorrow">明天</string>
+    <string name="day_and_time">%1$s %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">再次响铃</string>
+    <string name="again_snoozed">稍后再响</string>
+    <string name="again_no_answer">如果你没有确认已醒来</string>
+    <string name="kept_time">在位置或时区改变之前设定</string>
+    <string name="next_alarm">下一个闹钟：%1$s</string>
+    <string name="next_today">下一个闹钟，今天</string>
+    <string name="next_tomorrow">下一个闹钟，明天</string>
+    <string name="next_on">下一个闹钟，%1$s</string>
+    <string name="sun_at">日出 %1$s</string>
+    <string name="no_alarm_on">没有开启的闹钟</string>
+    <string name="add_alarm">添加闹钟</string>
+    <string name="settings">设置</string>
+    <string name="alarm_switch">%1$s 的闹钟</string>
+    <string name="every_day">每天</string>
+    <string name="weekdays">周一至周五</string>
+    <string name="weekends">周末</string>
+    <string name="once">仅一次</string>
+    <string name="once_on">仅一次，%1$s</string>
+    <string name="fixed_line">固定时间</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s，另有 %2$d 个</string>
+    <string name="problem_banner">有问题可能导致闹钟不响。</string>
+    <string name="problem_notifications">通知已关闭。你将看不到“稍后再响”和“关闭”。</string>
+    <string name="problem_full_screen">闹钟可能无法在锁定屏幕上打开。</string>
+    <string name="problem_exact">精确闹钟已关闭。闹钟可能会延迟响铃。</string>
+    <string name="problem_dnd">勿扰模式屏蔽了闹钟。</string>
+    <string name="problem_background">后台使用受限制。这可能导致闹钟不响。</string>
+    <string name="problem_storage">存储空间快满了。手机可能会丢失对闹钟的更改。</string>
+    <string name="problem_next">闹钟未设定。</string>
+    <string name="volume_banner">闹钟音量为零。你将听不到闹钟。</string>
+    <string name="travel_banner">时区已改变。闹钟仍以已保存位置的日出为准。</string>
+    <string name="travel_banner_place">时区已改变。闹钟仍以%1$s的日出为准。</string>
+    <string name="check">检查</string>
+    <string name="fix">修复</string>
+    <string name="update">更新</string>
+
+    <string name="off">关闭</string>
+    <string name="day_spoken">%1$s，闹钟 %2$s，日出 %3$s</string>
+    <string name="slide_sun">滑动太阳即可更改时间</string>
+    <string name="preview">预览</string>
+    <string name="preview_silent">预览，无声音</string>
+    <string name="earlier">提前 5 分钟</string>
+    <string name="later">推后 5 分钟</string>
+    <string name="earlier_word">提前</string>
+    <string name="later_word">推后</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">编辑闹钟</string>
+    <string name="back">返回</string>
+    <string name="save">保存</string>
+    <string name="save_question">要保存此闹钟吗？</string>
+    <string name="do_not_save">不保存</string>
+    <string name="rings_today">今天 %1$s 响铃</string>
+    <string name="rings_tomorrow">明天 %1$s 响铃</string>
+    <string name="rings_on">%1$s %2$s 响铃</string>
+    <string name="alarm_deleted">闹钟已删除</string>
+    <string name="delete">删除</string>
+    <string name="cancel">取消</string>
+    <string name="ok">确定</string>
+    <string name="with_the_sun">跟随太阳</string>
+    <string name="at_a_time">固定时间</string>
+    <string name="change_alarm_time">更改时间</string>
+    <string name="tap_time">%1$s，点按时间即可更改</string>
+    <string name="sunrise_is_at">日出时间为 %1$s</string>
+    <string name="rings_once">没有重复日期。响一次（%1$s），然后自动关闭。</string>
+    <string name="label">标签</string>
+    <string name="no_label">无</string>
+    <string name="edit_label">编辑标签</string>
+    <string name="label_why">闹钟响铃时显示，锁定屏幕上也会显示。</string>
+    <string name="choose_a_day">请至少选择一天。</string>
+    <string name="not_before">不早于</string>
+    <string name="not_after">不晚于</string>
+    <string name="limits">限制</string>
+    <string name="limits_none">无</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">“不早于”的时间必须在“不晚于”之前。</string>
+    <string name="change_time">更改：%1$s</string>
+    <string name="sound">铃声</string>
+    <string name="bundled_sound">日出钟声</string>
+    <string name="phone_sound">本机铃声</string>
+    <string name="choose_sound">从手机中选择</string>
+    <string name="use_bundled">使用日出钟声</string>
+    <string name="music">罗西尼《威廉·退尔》</string>
+    <string name="use_music">使用罗西尼《威廉·退尔》</string>
+    <string name="credits">音乐和许可</string>
+    <string name="music_changes">作曲：焦阿基诺·罗西尼。已截短为循环播放的片段，并提高了轻柔音符的音量。</string>
+    <string name="sound_unreadable">无法打开该铃声。请选择其他铃声。</string>
+    <string name="fade_in">%1$d 秒内逐渐增大</string>
+    <string name="fade_off">不渐强，直接以最大音量响铃</string>
+    <string name="fade_short">%1$d 秒内渐强</string>
+    <string name="fade_off_short">直接最大音量</string>
+    <string name="vibrate">振动</string>
+    <string name="snooze">稍后再响</string>
+    <string name="ring_limit">响铃 10 分钟。如果你没有反应，闹钟会停止，当天不再响铃。</string>
+    <string name="wake_check">询问我是否已醒来</string>
+    <string name="wake_check_why">关闭闹钟 5 分钟后询问你。如果没有回应，3 分钟后会再响一次。</string>
+    <string name="skip_ring">仅跳过 %1$s</string>
+    <string name="skips">将跳过 %1$s</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">跳过或暂停</string>
+    <string name="next_days">接下来 5 天</string>
+    <string name="sunrise_key">↑ 日出</string>
+    <string name="skip_title">跳过一次响铃</string>
+    <string name="skip_why">只跳过这一次。闹钟在其他日子仍然开启。</string>
+    <string name="pause_title">暂停所有闹钟</string>
+    <string name="pause_why">适合假期。这些天所有闹钟都不会响，只为某一天单独设置的闹钟除外。之后闹钟会自动恢复。最长可暂停 %1$d 天。</string>
+    <string name="pause_from">第一个安静日</string>
+    <string name="pause_until">最后一个安静日</string>
+    <string name="pause_first_ring">暂停后的第一个闹钟：%1$s</string>
+    <string name="pause_start">暂停至 %1$s</string>
+    <string name="pause_end">结束暂停</string>
+    <string name="paused">已暂停</string>
+    <string name="paused_until">已暂停至 %1$s</string>
+    <string name="pause_planned">计划暂停：%1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">闹钟前通知</string>
+    <string name="early_notice_why">提前一小时发出静音通知。如果你已经起床，点按其中的按钮只会跳过这一次。手机需要解锁才能使用。</string>
+    <string name="early_title">已经起床了？</string>
+    <string name="early_text">闹钟将在 %1$s 响铃。</string>
+    <string name="early_skip">跳过这一次</string>
+    <string name="early_skipped">将跳过 %1$s 的闹钟</string>
+    <string name="early_status">已经起床了？闹钟时间为 %1$s。</string>
+    <string name="skip">跳过</string>
+    <string name="undo">撤消</string>
+    <string name="minutes_short">%1$d 分钟</string>
+    <string name="offset_slider">日出前或日出后的分钟数</string>
+
+    <!-- Place -->
+    <string name="location">位置</string>
+    <string name="location_why">Sun Alarm 需要知道你的大致位置才能计算日出时间。Android 只提供一次大致位置。该位置会取整到约 1 公里，仅保留在本机，绝不会在后台读取。</string>
+    <string name="use_location">使用我的大致位置</string>
+    <string name="update_location">立即更新位置</string>
+    <string name="locating">正在查找你的位置…</string>
+    <string name="choose_city">选择城市</string>
+    <string name="search_city">用英文搜索城市或国家</string>
+    <string name="no_city_found">未找到城市。请输入英文名称，例如 Beijing。你也可以尝试附近更大的城市，或输入坐标。</string>
+    <string name="enter_coordinates">输入坐标</string>
+    <string name="latitude">纬度（−90 到 90）</string>
+    <string name="longitude">经度（−180 到 180）</string>
+    <string name="coordinates_invalid">请输入 −90 到 90 的纬度和 −180 到 180 的经度。</string>
+    <string name="place_approximate">大致位置（%1$s, %2$s）</string>
+    <string name="place_named">%1$s（%2$s, %3$s）</string>
+    <string name="place_manual">坐标 %1$s, %2$s</string>
+    <string name="location_updated">位置已更新</string>
+    <string name="location_denied">未获得位置权限。请改为选择城市。</string>
+    <string name="location_denied_kept">未获得位置权限。仍使用已保存的位置。</string>
+    <string name="location_off">位置信息已关闭。请改为选择城市。</string>
+    <string name="location_off_kept">位置信息已关闭。仍使用已保存的位置。</string>
+    <string name="location_timeout">未能及时找到位置。请改为选择城市。</string>
+    <string name="location_timeout_kept">未能及时找到位置。仍使用已保存的位置。</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">随太阳醒来</string>
+    <string name="setup_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="setup_notifications">让闹钟能够显示</string>
+    <string name="setup_notifications_why">闹钟响铃时，通知会显示“稍后再响”和“关闭”按钮，锁定屏幕上也会显示。没有通知，你可能难以关闭闹钟。你启动的计时器也需要通知。除了闹钟出现问题时，Sun Alarm 不会发送其他通知。</string>
+    <string name="allow_notifications">允许通知</string>
+    <string name="setup_full_screen_why">手机还需要获得权限，才能在锁定屏幕上打开闹钟。</string>
+    <string name="allow_full_screen">允许全屏闹钟</string>
+    <string name="not_now">以后再说</string>
+    <string name="setup_first">你的第一个闹钟</string>
+    <string name="setup_first_alarm">每天日出时响铃。你可以随时更改。</string>
+    <string name="next">下一步</string>
+    <string name="keep_it">保持不变</string>
+    <string name="change">更改</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">无日出日子的时间</string>
+    <string name="fallback_why">用于极北和极南地区，以及尚未保存位置时。</string>
+    <string name="health_check">闹钟检查</string>
+    <string name="health_why">查看本机上是否有问题可能导致闹钟不响。</string>
+    <string name="dark_mode">深色模式</string>
+    <string name="dark_mode_why">适用于整个应用、响铃屏幕和小组件。</string>
+    <string name="look_system">系统</string>
+    <string name="look_light">浅色</string>
+    <string name="look_dark">深色</string>
+    <string name="extra_safety">额外保障</string>
+    <string name="evening_check">晚间检查</string>
+    <string name="evening_check_why">在闹钟响铃前 9 小时检查本机。只有当音量为零或电量不足等问题可能导致闹钟不响时，你才会收到通知。</string>
+    <string name="loud">调高过低的音量</string>
+    <string name="loud_why" formatted="false">闹钟响铃时将音量调高到 70%，之后恢复原来的音量。</string>
+    <string name="privacy">隐私</string>
+    <string name="privacy_text">Sun Alarm 无法访问互联网。你的位置和闹钟只保留在本机，不会包含在备份中。Android 会向本机上的其他应用显示下一个闹钟的时间。</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="delete_data">删除我的所有数据</string>
+    <string name="delete_data_question">要删除所有闹钟、你的位置、计时器、秒表、你的城市和所有设置吗？此操作无法撤消。</string>
+    <string name="save_failed">无法保存。请检查手机是否有可用存储空间。</string>
+    <string name="too_many_alarms">最多可以设置 50 个闹钟。</string>
+    <string name="no_screen">本机没有该设置页面。请在系统设置中查找。</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">一切正常</string>
+    <plurals name="health_to_fix">
+        <item quantity="other">%1$d 个问题需要修复</item>
+    </plurals>
+    <string name="status_ok">正常</string>
+    <string name="status_problem">有问题</string>
+    <string name="health_notifications">通知</string>
+    <string name="health_notifications_ok">已允许</string>
+    <string name="health_notifications_bad">已关闭。你将看不到“稍后再响”和“关闭”。</string>
+    <string name="health_full_screen">全屏闹钟</string>
+    <string name="health_full_screen_ok">已允许</string>
+    <string name="health_full_screen_bad">已关闭。闹钟仍会响铃，但只显示通知。</string>
+    <string name="health_exact">准时响铃</string>
+    <string name="health_exact_ok">已允许</string>
+    <string name="health_exact_bad">已关闭。闹钟可能会延迟响铃。</string>
+    <string name="health_volume">闹钟音量</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">为零。手机只会振动。</string>
+    <string name="health_dnd">勿扰模式</string>
+    <string name="health_dnd_ok">不会屏蔽闹钟</string>
+    <string name="health_dnd_bad">已开启，并且会将闹钟静音。</string>
+    <string name="health_battery">电池优化</string>
+    <string name="health_battery_ok">已对 Sun Alarm 关闭</string>
+    <string name="health_battery_bad">已开启。部分手机会为了省电而停止闹钟。请将 Sun Alarm 设为“无限制”或“不优化”。</string>
+    <string name="health_background">后台使用</string>
+    <string name="health_background_ok">不受限制</string>
+    <string name="health_background_bad">受限制。这可能导致闹钟不响。</string>
+    <string name="health_storage">可用存储空间</string>
+    <string name="health_storage_ok">充足</string>
+    <string name="health_storage_bad">即将用尽。手机可能会丢失你对闹钟的更改。</string>
+    <string name="health_place">用于计算日出的位置</string>
+    <string name="health_place_ok">已保存</string>
+    <string name="health_place_bad">缺失。跟随太阳的闹钟会在你为无日出日子设定的时间响铃。</string>
+    <string name="health_next">下一个已设定的闹钟</string>
+    <string name="health_next_none">没有开启的闹钟。请开启或添加一个。</string>
+    <string name="health_next_bad">未设定。点按“修复”即可重新设定。</string>
+    <string name="test_alarm">10 秒后测试响铃</string>
+    <string name="test_scheduled">现在请锁定手机。测试将在 10 秒后响铃。</string>
+</resources>

@@ -195,6 +195,7 @@ class ScreensTest {
         openEdit()
         compose.onNodeWithTag("offset").assert(hasRange(-30f))
         compose.onNodeWithTag("offset").performSemanticsAction(SemanticsActions.SetProgress) { it(45f) }
+        compose.waitForIdle()
         // The back gesture asks too.
         scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         waitFor(hasText(text(R.string.save_question)))
@@ -329,7 +330,7 @@ class ScreensTest {
         waitUntil("the saved pause") { settings().pause == pause }
         waitUntil("a plan without quiet days") { plans().single().let { it.pause == pause && it.rings.none { ring -> ring.date in pause } } }
         assertTrue(plans().single().rings.any { it.date > pause.until })
-        waitFor(hasText(text(R.string.paused)))
+        waitFor(hasText(text(R.string.paused_until, shortDate(app, pause.until))))
 
         openSkipOrPause()
         compose.onNodeWithText(text(R.string.pause_end)).performScrollTo().performClick()

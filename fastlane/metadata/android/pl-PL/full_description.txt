@@ -1,0 +1,15 @@
+Sun Alarm budzi Cię ze słońcem, a nie o stałej godzinie. Wybierz, ile czasu przed wschodem lub po wschodzie słońca chcesz wstać, a budzik każdego dnia przesunie się razem ze słońcem.
+
+<b>Ustaw raz</b>
+<ul><li>Przesuń słońce na dowolny czas od 2 godzin przed wschodem do 2 godzin po nim</li><li>Zobacz wschód słońca i godzinę budzika obok siebie</li><li>Ustaw granicę, na przykład nie wcześniej niż 6:30</li><li>Dodaj kilka budzików, każdy z własnymi dniami, dźwiękiem, wibracjami i drzemką</li><li>Pomiń jeden poranek bez zmiany pozostałych</li></ul>
+
+<b>Budź się łagodnie</b>
+<ul><li>Dźwięk stopniowo narasta, a na ekranie wschodzi narysowane słońce</li><li>Budź się przy muzyce Rossiniego, dzwonkach lub dźwięku z telefonu</li><li>Włącz sprawdzanie, czy naprawdę już nie śpisz</li></ul>
+
+<b>Stworzony, by dzwonić</b>
+<ul><li>Dzwoni na czas, gdy telefon jest uśpiony, i po ponownym uruchomieniu</li><li>Kontrola budzika pokazuje, co może go zatrzymać i jak to naprawić</li><li>Kontrola wieczorna ostrzega o problemach, takich jak zerowa głośność lub słaba bateria</li></ul>
+
+<b>Prywatny</b>
+<ul><li>Działa całkowicie offline i nie ma uprawnienia do internetu</li><li>Bez konta, reklam, analityki i Usług Google Play</li><li>Korzysta tylko z przybliżonej lokalizacji lub wybranego miasta</li></ul>
+
+Wymaga Androida 13 lub nowszego. Niektóre telefony ograniczają aplikacje, aby oszczędzać baterię, dlatego przed poleganiem na Sun Alarm uruchom test w kontroli budzika.

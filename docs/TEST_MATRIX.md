@@ -143,8 +143,8 @@ Notes
 ### 10. Clock, timer, stopwatch, longest and shortest day
 
 Added on 26 December 2026. On the PC, together with fixed-time alarms and section 11: **130 of 130 unit tests** passed, lint without errors, the manifest check
-without a new permission, and an unsigned release build. **`ClockTest` compiles and has not been run on any emulator or phone**, and nobody has seen
-these screens in the running app yet. The results in the summary above are from before this change.
+without a new permission, and an unsigned release build. `ClockTest` ran later on an
+emulator with Android 16, see section 13. The results in the summary above are from before this change.
 
 | Scenario | Android | Expected result | Test name |
 |---|---|---|---|
@@ -152,17 +152,17 @@ these screens in the running app yet. The results in the summary above are from 
 | Both halves of the earth, equator, polar circles | PC | Right day, no day, or no sunset and sunrise | `SolsticeTest` |
 | Moments of the equal days 2024 to 2026 | PC | Within 20 minutes of the published ones | `SolsticeTest.equalDaysMatchThePublishedMoments` |
 | Animations of the four days: nothing jumps, right last picture, words readable | PC | As designed | `DayMotionTest` |
-| Snooze and Turn off during the animation, a tap closes it, once a day | not run | Buttons work from the first moment | `ClockTest.theSpecialDayNeverCoversSnoozeAndDismiss`, `theSpecialDayGoesAwayWithATap`, `aSpecialDayPlaysByItselfOnlyOnce` |
+| Snooze and Turn off during the animation, a tap closes it, once a day | 16 | Buttons work from the first moment | `ClockTest.theSpecialDayNeverCoversSnoozeAndDismiss`, `theSpecialDayGoesAwayWithATap`, `aSpecialDayPlaysByItselfOnlyOnce` |
 | Timer and stopwatch: pause, restart, clock change, laps | PC | Time stays right | `TimerAndStopwatchTest` |
 | Time zone of every city | PC | Exists and has the right difference | `CityZonesTest` |
-| Timer rings, stops, one more minute | not run | Sound starts and ends | `ClockTest.theTimerRingsAtItsEndAndStops`, `oneMoreMinuteStopsTheSoundAndRunsOn` |
-| Timer and alarm together | not run | The alarm rings, the timer waits | `ClockTest.anAlarmSilencesTheTimerAndNotTheOtherWayRound`, `aTimerThatEndsDuringAnAlarmStaysQuiet` |
-| New screens on 7 displays | not run | Nothing important cut off | `ClockTest.theNewScreensFitEveryDisplay` |
+| Timer rings, stops, one more minute | 16 | Sound starts and ends | `ClockTest.theTimerRingsAtItsEndAndStops`, `oneMoreMinuteStopsTheSoundAndRunsOn` |
+| Timer and alarm together | 16 | The alarm rings, the timer waits | `ClockTest.anAlarmSilencesTheTimerAndNotTheOtherWayRound`, `aTimerThatEndsDuringAnAlarmStaysQuiet` |
+| New screens on 7 displays | 16 | Nothing important cut off | `ClockTest.theNewScreensFitEveryDisplay` |
 | Timer in Doze, after a restart, after a kill | none | See the manual checklist, steps 33 to 37 | **Not tested** |
 
 ### 11. Phone makers (added on 26 December 2026)
 
-Run on the PC only. The tests in `PhoneMakersTest` are written and compile, but **they have not run on an emulator or a phone yet**.
+The tests in `PhoneMakersTest` ran on an emulator with Android 16, not on phones of these makers.
 
 | Scenario | Android | Expected result | Test name |
 |---|---|---|---|
@@ -173,7 +173,41 @@ Run on the PC only. The tests in `PhoneMakersTest` are written and compile, but 
 | System alarm gone: none, earlier, same, later | PC | Noticed only when none or a later one is left | `LatePhoneTest.aLostSystemAlarmIsNoticed` |
 | Late alarms during travel, 40,000 random cases | PC | No ring comes twice | `LateTravelTest.noMorningRingsTwiceOnALatePhoneThatTravels` |
 | Maker names, also unknown ones | PC | The right steps | `LatePhoneTest.theMakerIsFoundByItsFirstWord` |
-| Rings, notifications, buttons and screens of all this | none | See the names in the class | `PhoneMakersTest`, **not run** |
+| Rings, notifications, buttons and screens of all this | 16 | See the names in the class | `PhoneMakersTest` |
+
+### 12. Dark mode (added on 26 December 2026)
+
+`DarkModeTest` ran on an emulator with Android 16.
+
+| Scenario | Android | Expected result | Test name |
+|---|---|---|---|
+| Text, buttons and messages in light and dark | PC | Contrast of at least 4.5 (4.4 on the light sky 16 minutes before sunrise, as before) | `LookTest`, `DayMotionTest`, `WidgetLayoutTest.wordsCanBeReadOnEverySky` |
+| Light mode | PC | Keeps the approved colors | `LookTest.lightModeKeepsTheApprovedColors` |
+| No choice, or a damaged file | PC | Follows the phone | `LookTest.aMissingOrDamagedFileFollowsThePhone` |
+| Choice in Settings, app closed and opened again | 16 | Used at once and kept | `DarkModeTest.theChoiceIsUsedAtOnceAndKept` |
+| Widget: phone changes between light and dark | 16 | The launcher shows the other picture | `DarkModeTest.theWidgetFollowsThePhoneOrTheChoice` |
+| Ringing screen in the dark | 16 | Snooze and the slider are easy to see | `DarkModeTest.bothButtonsOfTheRingingScreenStandOutInTheDark` |
+| Phone turns light or dark while an alarm rings | none | The picture stays as it was | **Not tested** |
+
+### 13. The whole next version on Android 13, 16 and 17 (26 December 2026)
+
+One emulator at a time, without sound output.
+
+**Android 13 and Android 17:** all 161 device tests were started in one run on each. On both, 160 passed, none failed, and 1 was skipped because
+it is only for the other version.
+
+**Android 16:** all 161 device tests were started in one run on the final app code.
+
+- 158 passed and 1 was skipped, because it is only for Android 13.
+- 2 failed because of mistakes in the tests: `FixedTimeFlowTest.aOneTimeAlarmRingsSnoozesAndThenStaysOff` pressed Snooze before the ring had
+  fully started, and `TroubleTest.missedAlarmsAndAnOpenQuestionComeBackAfterTheRing` counted a header that Android itself adds to notifications.
+  Both tests were corrected, and then both classes passed in full (6 and 14 tests). The app was not changed for this.
+- An earlier run found one fault in the app: when an alarm started while the screen of a ringing timer was open on a locked phone, it rang, but its
+  own screen did not open. This is fixed.
+- The music repeats: checked for 110 seconds through the playback state of Android, not by ear. It stops with the alarm.
+- Pictures of the screens were looked at in light and dark, and in 6 languages with normal and double text size.
+
+The next version has not run on Android 14 and 15. The pictures of the screens are from Android 16 only.
 
 ## Expected limits
 

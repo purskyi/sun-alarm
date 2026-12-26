@@ -1,0 +1,41 @@
+Informativa sulla privacy di Sun Alarm
+
+Ultimo aggiornamento: 26 dicembre 2026
+
+Questa informativa sulla privacy riguarda l’app Android Sun Alarm, creata da purskyi. Il codice sorgente è disponibile su https://github.com/purskyi/sun-alarm.
+
+In breve
+Sun Alarm non raccoglie e non condivide nulla. Non ha accesso a Internet, quindi non può inviare i tuoi dati da nessuna parte. Non ci sono account, pubblicità o analisi statistiche.
+
+Che cosa usa l’app, solo sul tuo telefono
+
+Posizione. Sun Alarm deve sapere all’incirca dove sei per calcolare l’ora dell’alba. Se lo consenti, Android fornisce all’app una posizione approssimativa. L’app la legge quando lo chiedi, e di nuovo mentre è aperta se la posizione salvata ha più di 7 giorni. Non legge mai la tua posizione in background. La posizione viene arrotondata a due decimali, cioè a circa 1 km. Viene conservata solo l’ultima. Se la memoria del telefono è piena, una copia di sicurezza può contenere la precedente fino al salvataggio successivo. In alternativa puoi scegliere una città o inserire le coordinate e non concedere mai l’autorizzazione alla posizione.
+
+Sveglie e impostazioni. L’app salva gli orari delle sveglie, l’etichetta che scrivi per una sveglia, il suono che scegli e le tue impostazioni. L’etichetta appare quando la sua sveglia suona, anche nella schermata di blocco.
+
+Orologio, timer e cronometro. L’app salva le città che aggiungi all’orologio, il timer, la durata dell’ultimo timer, il cronometro con i suoi giri e l’ultimo giorno in cui ha mostrato l’animazione di un giorno speciale.
+
+Stato del telefono. Per avvisarti di tutto ciò che potrebbe bloccare una sveglia, l’app controlla impostazioni come il volume della sveglia, Non disturbare, il livello e le restrizioni della batteria e lo spazio libero. Ricorda anche di quanti secondi hanno tardato le ultime 7 sveglie, senza i loro orari, e la versione del sistema del telefono, per accorgersi di un aggiornamento. Quando apri l’app, chiede ad Android se è stata fermata e quando suona la prossima sveglia del telefono, per accorgersi di una sveglia andata persa.
+
+Condivisione
+Non riceviamo, raccogliamo, vendiamo o condividiamo nessuno di questi dati. Android stesso può mostrare l’ora della prossima sveglia alle altre app del telefono, come fa per ogni sveglia. Se aggiungi il widget di Sun Alarm, l’app della schermata Home mostra l’ora della prossima sveglia e della prossima alba. Non riceve la tua posizione. Se ci scrivi su GitHub, il tuo messaggio lì è pubblico.
+
+Sicurezza
+La tua posizione, le tue impostazioni, le tue città e il cronometro sono conservati nello spazio privato dell’app, che Android protegge e cripta. Sono esclusi dai backup e dai trasferimenti a un altro telefono. I prossimi orari di sveglia, i giorni di una pausa, le impostazioni del suono e il timer sono conservati dove l’app può leggerli prima che tu sblocchi il telefono per la prima volta dopo un riavvio, così la sveglia e il timer possono suonare comunque. Lì si trovano anche le note sulle sveglie in ritardo, la versione del sistema, l’ultimo giorno speciale e la tua scelta tra tema chiaro e scuro. La tua posizione non è salvata lì.
+
+Per quanto tempo restano i dati e come eliminarli
+I dati restano sul telefono finché non li modifichi o li elimini. «Elimina tutti i miei dati», nelle Impostazioni, rimuove le sveglie, la posizione, le impostazioni, le città, il timer, il cronometro e le note sulle sveglie in ritardo e sulla versione del sistema. Anche disinstallare l’app li rimuove. Non ne abbiamo alcuna copia, quindi non c’è nulla che dobbiamo eliminare.
+
+Autorizzazioni
+- Posizione approssimativa: calcolare l’alba. Facoltativa.
+- Notifiche e sveglie a schermo intero: mostrare Posticipa e Disattiva quando la sveglia suona, mostrare un timer che hai avviato e avvisarti dei problemi.
+- Sveglie esatte, esecuzione all’avvio, servizio in primo piano, mantenimento attivo e vibrazione: far suonare la sveglia e il timer in orario, anche dopo un riavvio, e continuare a suonare con lo schermo spento.
+
+Minori
+Sun Alarm non raccoglie dati di nessuno, minori compresi.
+
+Modifiche
+Se questa informativa cambia, la nuova versione compare qui e nell’app con una nuova data.
+
+Contatti
+Fai le tue domande sulla privacy su https://github.com/purskyi/sun-alarm/issues.

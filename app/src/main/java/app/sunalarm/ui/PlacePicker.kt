@@ -103,7 +103,7 @@ fun CitySearch(onClose: () -> Unit, onCity: (City) -> Unit) = Dialog(
     val cities = remember(query) { Cities.search(query) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    DarkStatusIcons()
+    DialogStatusIcons(white = Look.dark)
     Box(Modifier.fillMaxSize().background(Look.Paper).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             WordButton(stringResource(R.string.back), onClose, Look.Ink)
@@ -130,11 +130,11 @@ fun CitySearch(onClose: () -> Unit, onCity: (City) -> Unit) = Dialog(
 
 /** A dialog has its own window, which would otherwise show white icons on white. */
 @Composable
-private fun DarkStatusIcons() {
+private fun DialogStatusIcons(white: Boolean) {
     val view = LocalView.current
-    LaunchedEffect(view) {
+    LaunchedEffect(view, white) {
         (view.parent as? DialogWindowProvider)?.window?.let {
-            WindowCompat.getInsetsController(it, view).isAppearanceLightStatusBars = true
+            WindowCompat.getInsetsController(it, view).isAppearanceLightStatusBars = !white
         }
     }
 }

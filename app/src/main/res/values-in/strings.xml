@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">Alarm berbunyi</string>
+    <string name="channel_backup">Suara alarm cadangan</string>
+    <string name="channel_missed">Alarm terlewat</string>
+    <string name="ringing_title">Selamat pagi</string>
+    <string name="ringing_title_plain">Alarm</string>
+    <string name="backup_text">Alarm Anda berbunyi. Ketuk untuk membuka Sun Alarm.</string>
+    <string name="missed_title">Alarm terlewat</string>
+    <string name="missed_overtaken">Alarm pukul %1$s tidak berbunyi. Waktu itu sudah lewat di zona waktu yang baru.</string>
+    <string name="awake_question">Sudah bangun?</string>
+    <string name="awake_text">Jika tidak dijawab, alarm berbunyi lagi pukul %1$s.</string>
+    <string name="awake_yes">Sudah bangun</string>
+    <string name="evening_title">Periksa alarm pukul %1$s</string>
+    <string name="evening_battery">Baterai %1$d%% dan ponsel tidak sedang diisi daya.</string>
+    <string name="snooze_for">Tunda %1$d mnt</string>
+    <string name="dismiss">Matikan</string>
+    <string name="slide_to_dismiss">Geser untuk mematikan</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">Matahari terbit %1$s → Alarm %2$s</string>
+    <string name="sunrise_line_spoken">Matahari terbit %1$s, alarm %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → Alarm %2$s</string>
+    <string name="fallback_used">waktu untuk hari tanpa matahari terbit</string>
+    <string name="no_sunrise_line_spoken">%1$s, alarm %2$s, %3$s</string>
+    <string name="polar_day">Matahari tidak terbit karena tidak terbenam</string>
+    <string name="polar_night">Matahari tidak terbit sepanjang hari</string>
+    <string name="no_place">Belum ada lokasi tersimpan</string>
+    <string name="min_before">%1$d mnt sebelumnya</string>
+    <string name="min_after">%1$d mnt sesudahnya</string>
+    <string name="at_sunrise">Saat terbit</string>
+    <string name="min_before_sunrise">%1$d mnt sebelum matahari terbit</string>
+    <string name="min_after_sunrise">%1$d mnt setelah matahari terbit</string>
+    <string name="limited_not_before">paling awal %1$s</string>
+    <string name="limited_not_after">paling lambat %1$s</string>
+    <string name="today">Hari ini</string>
+    <string name="tomorrow">Besok</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">Berbunyi lagi</string>
+    <string name="again_snoozed">Ditunda</string>
+    <string name="again_no_answer">Jika Anda tidak menyatakan sudah bangun</string>
+    <string name="kept_time">dijadwalkan sebelum lokasi atau zona waktu Anda berubah</string>
+    <string name="next_alarm">Alarm berikutnya: %1$s</string>
+    <string name="next_today">Alarm berikutnya, hari ini</string>
+    <string name="next_tomorrow">Alarm berikutnya, besok</string>
+    <string name="next_on">Alarm berikutnya, %1$s</string>
+    <string name="sun_at">Matahari pukul %1$s</string>
+    <string name="no_alarm_on">Tidak ada alarm aktif</string>
+    <string name="add_alarm">Tambah alarm</string>
+    <string name="settings">Setelan</string>
+    <string name="alarm_switch">Alarm pukul %1$s</string>
+    <string name="every_day">Setiap hari</string>
+    <string name="weekdays">Senin sampai Jumat</string>
+    <string name="weekends">Akhir pekan</string>
+    <string name="once">Sekali</string>
+    <string name="once_on">Sekali, %1$s</string>
+    <string name="fixed_line">Waktu tetap</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s dan %2$d lagi</string>
+    <string name="problem_banner">Ada yang dapat menghentikan alarm Anda.</string>
+    <string name="problem_notifications">Notifikasi nonaktif. Anda tidak akan melihat Tunda dan Matikan.</string>
+    <string name="problem_full_screen">Alarm mungkin tidak terbuka di atas layar kunci.</string>
+    <string name="problem_exact">Alarm tepat waktu nonaktif. Alarm dapat berbunyi terlambat.</string>
+    <string name="problem_dnd">Mode Jangan Ganggu memblokir alarm Anda.</string>
+    <string name="problem_background">Penggunaan latar belakang dibatasi. Ini dapat menghentikan alarm Anda.</string>
+    <string name="problem_storage">Penyimpanan hampir penuh. Ponsel dapat kehilangan perubahan pada alarm Anda.</string>
+    <string name="problem_next">Alarm Anda belum dijadwalkan.</string>
+    <string name="volume_banner">Volume alarm nol. Anda tidak akan mendengar alarm.</string>
+    <string name="travel_banner">Zona waktu baru. Alarm Anda tetap mengikuti matahari terbit di lokasi yang tersimpan.</string>
+    <string name="travel_banner_place">Zona waktu baru. Alarm Anda tetap mengikuti matahari terbit di %1$s.</string>
+    <string name="check">Periksa</string>
+    <string name="fix">Perbaiki</string>
+    <string name="update">Perbarui</string>
+
+    <string name="off">Mati</string>
+    <string name="day_spoken">%1$s, alarm %2$s, matahari terbit %3$s</string>
+    <string name="slide_sun">Geser matahari untuk mengubah waktu</string>
+    <string name="preview">Pratinjau</string>
+    <string name="preview_silent">Pratinjau, tanpa suara</string>
+    <string name="earlier">5 mnt lebih awal</string>
+    <string name="later">5 mnt lebih lambat</string>
+    <string name="earlier_word">Awal</string>
+    <string name="later_word">Lambat</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="back">Kembali</string>
+    <string name="save">Simpan</string>
+    <string name="save_question">Simpan alarm ini?</string>
+    <string name="do_not_save">Jangan simpan</string>
+    <string name="rings_today">Berbunyi hari ini pukul %1$s</string>
+    <string name="rings_tomorrow">Berbunyi besok pukul %1$s</string>
+    <string name="rings_on">Berbunyi %1$s pukul %2$s</string>
+    <string name="alarm_deleted">Alarm dihapus</string>
+    <string name="delete">Hapus</string>
+    <string name="cancel">Batal</string>
+    <string name="ok">Oke</string>
+    <string name="with_the_sun">Ikut matahari</string>
+    <string name="at_a_time">Waktu tetap</string>
+    <string name="change_alarm_time">Ubah waktu</string>
+    <string name="tap_time">%1$s, ketuk waktu untuk mengubahnya</string>
+    <string name="sunrise_is_at">Matahari terbit pukul %1$s</string>
+    <string name="rings_once">Tanpa hari berulang. Berbunyi sekali (%1$s), lalu mati sendiri.</string>
+    <string name="label">Label</string>
+    <string name="no_label">Tidak ada</string>
+    <string name="edit_label">Edit label</string>
+    <string name="label_why">Ditampilkan saat alarm berbunyi, juga di layar kunci.</string>
+    <string name="choose_a_day">Pilih setidaknya satu hari.</string>
+    <string name="not_before">Paling awal</string>
+    <string name="not_after">Paling lambat</string>
+    <string name="limits">Batas</string>
+    <string name="limits_none">Tidak ada</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">Waktu “Paling awal” harus sebelum “Paling lambat”.</string>
+    <string name="change_time">Ubah: %1$s</string>
+    <string name="sound">Suara</string>
+    <string name="bundled_sound">Lonceng matahari terbit</string>
+    <string name="phone_sound">Suara dari ponsel ini</string>
+    <string name="choose_sound">Pilih dari ponsel</string>
+    <string name="use_bundled">Pakai lonceng matahari terbit</string>
+    <string name="music">Rossini, William Tell</string>
+    <string name="use_music">Pakai Rossini, William Tell</string>
+    <string name="credits">Musik dan lisensi</string>
+    <string name="music_changes">Digubah oleh Gioachino Rossini. Dipersingkat agar dapat diputar berulang, dengan nada lembut dikeraskan.</string>
+    <string name="sound_unreadable">Suara itu tidak dapat dibuka. Pilih yang lain.</string>
+    <string name="fade_in">Makin keras selama %1$d dtk</string>
+    <string name="fade_off">Tanpa naik perlahan, langsung volume penuh</string>
+    <string name="fade_short">makin keras selama %1$d dtk</string>
+    <string name="fade_off_short">langsung volume penuh</string>
+    <string name="vibrate">Getar</string>
+    <string name="snooze">Tunda</string>
+    <string name="ring_limit">Berbunyi selama 10 menit. Jika Anda tidak bereaksi, alarm berhenti dan tidak berbunyi lagi hari itu.</string>
+    <string name="wake_check">Tanyakan apakah saya sudah bangun</string>
+    <string name="wake_check_why">Bertanya 5 mnt setelah alarm dimatikan. Jika tidak dijawab, alarm berbunyi sekali lagi 3 mnt kemudian.</string>
+    <string name="skip_ring">Lewati hanya %1$s</string>
+    <string name="skips">Melewati %1$s</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">Lewati atau jeda</string>
+    <string name="next_days">5 hari berikutnya</string>
+    <string name="sunrise_key">↑ Matahari terbit</string>
+    <string name="skip_title">Lewati satu alarm</string>
+    <string name="skip_why">Hanya melewati kali ini. Alarm tetap aktif pada semua hari lain.</string>
+    <string name="pause_title">Jeda semua alarm</string>
+    <string name="pause_why">Untuk liburan. Tidak ada alarm yang berbunyi pada hari-hari ini, kecuali yang Anda setel untuk satu hari saja. Setelah itu alarm berbunyi lagi dengan sendirinya. Jeda dapat berlangsung hingga %1$d hari.</string>
+    <string name="pause_from">Hari tenang pertama</string>
+    <string name="pause_until">Hari tenang terakhir</string>
+    <string name="pause_first_ring">Alarm pertama setelah jeda: %1$s</string>
+    <string name="pause_start">Jeda sampai %1$s</string>
+    <string name="pause_end">Akhiri jeda</string>
+    <string name="paused">Dijeda</string>
+    <string name="paused_until">Dijeda sampai %1$s</string>
+    <string name="pause_planned">Jeda direncanakan: %1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">Pemberitahuan sebelum alarm</string>
+    <string name="early_notice_why">Notifikasi tanpa suara satu jam sebelumnya. Jika Anda sudah bangun, tombolnya hanya melewati alarm kali itu. Kunci ponsel harus terbuka untuk ini.</string>
+    <string name="early_title">Sudah bangun?</string>
+    <string name="early_text">Alarm berbunyi pukul %1$s.</string>
+    <string name="early_skip">Lewati kali ini</string>
+    <string name="early_skipped">Alarm pukul %1$s dilewati</string>
+    <string name="early_status">Sudah bangun? Alarm pukul %1$s.</string>
+    <string name="skip">Lewati</string>
+    <string name="undo">Urungkan</string>
+    <string name="minutes_short">%1$d mnt</string>
+    <string name="offset_slider">Menit sebelum atau sesudah matahari terbit</string>
+
+    <!-- Place -->
+    <string name="location">Lokasi</string>
+    <string name="location_why">Sun Alarm perlu tahu kira-kira di mana Anda berada untuk menghitung waktu matahari terbit. Android memberikan perkiraan posisi, satu kali. Posisi dibulatkan sekitar 1 km, tetap di ponsel ini, dan tidak pernah dibaca di latar belakang.</string>
+    <string name="use_location">Pakai perkiraan lokasi saya</string>
+    <string name="update_location">Perbarui lokasi sekarang</string>
+    <string name="locating">Mencari lokasi Anda…</string>
+    <string name="choose_city">Pilih kota</string>
+    <string name="search_city">Kota atau negara (Inggris)</string>
+    <string name="no_city_found">Kota tidak ditemukan. Tulis nama dalam bahasa Inggris, misalnya Singapore. Anda juga dapat mencoba kota terdekat yang lebih besar atau memasukkan koordinat.</string>
+    <string name="enter_coordinates">Masukkan koordinat</string>
+    <string name="latitude">Lintang (−90 hingga 90)</string>
+    <string name="longitude">Bujur (−180 hingga 180)</string>
+    <string name="coordinates_invalid">Masukkan lintang dari −90 hingga 90 dan bujur dari −180 hingga 180.</string>
+    <string name="place_approximate">Perkiraan lokasi (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">Koordinat %1$s, %2$s</string>
+    <string name="location_updated">Lokasi diperbarui</string>
+    <string name="location_denied">Lokasi tidak diizinkan. Pilih kota saja.</string>
+    <string name="location_denied_kept">Lokasi tidak diizinkan. Lokasi tersimpan Anda tetap dipakai.</string>
+    <string name="location_off">Lokasi dinonaktifkan. Pilih kota saja.</string>
+    <string name="location_off_kept">Lokasi dinonaktifkan. Lokasi tersimpan Anda tetap dipakai.</string>
+    <string name="location_timeout">Lokasi tidak ditemukan tepat waktu. Pilih kota saja.</string>
+    <string name="location_timeout_kept">Lokasi tidak ditemukan tepat waktu. Lokasi tersimpan Anda tetap dipakai.</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">Bangun bersama matahari</string>
+    <string name="setup_step">Langkah %1$d dari %2$d</string>
+    <string name="setup_notifications">Izinkan alarm muncul</string>
+    <string name="setup_notifications_why">Notifikasi menampilkan tombol Tunda dan Matikan saat alarm berbunyi, juga di layar kunci. Tanpa notifikasi, alarm mungkin sulit dihentikan. Timer yang Anda mulai juga memakainya. Sun Alarm tidak memberi tahu hal lain, kecuali masalah pada alarm Anda.</string>
+    <string name="allow_notifications">Izinkan notifikasi</string>
+    <string name="setup_full_screen_why">Ponsel Anda juga perlu izin untuk membuka alarm di atas layar kunci.</string>
+    <string name="allow_full_screen">Izinkan alarm layar penuh</string>
+    <string name="not_now">Nanti saja</string>
+    <string name="setup_first">Alarm pertama Anda</string>
+    <string name="setup_first_alarm">Saat matahari terbit, setiap hari. Anda dapat mengubahnya kapan saja.</string>
+    <string name="next">Lanjut</string>
+    <string name="keep_it">Biarkan begini</string>
+    <string name="change">Ubah</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">Waktu untuk hari tanpa matahari terbit</string>
+    <string name="fallback_why">Dipakai di ujung utara dan selatan, dan selama belum ada lokasi tersimpan.</string>
+    <string name="health_check">Pemeriksaan alarm</string>
+    <string name="health_why">Lihat apakah ada sesuatu di ponsel ini yang dapat menghentikan alarm Anda.</string>
+    <string name="dark_mode">Mode gelap</string>
+    <string name="dark_mode_why">Untuk seluruh aplikasi, layar saat alarm berbunyi, dan widget.</string>
+    <string name="look_system">Sistem</string>
+    <string name="look_light">Terang</string>
+    <string name="look_dark">Gelap</string>
+    <string name="extra_safety">Keamanan ekstra</string>
+    <string name="evening_check">Pemeriksaan malam</string>
+    <string name="evening_check_why">Memeriksa ponsel ini 9 jam sebelum alarm. Anda menerima notifikasi hanya jika ada yang dapat menghentikannya, seperti volume nol atau baterai lemah.</string>
+    <string name="loud">Naikkan volume rendah</string>
+    <string name="loud_why" formatted="false">Menaikkan volume alarm menjadi 70% saat alarm berbunyi, lalu mengembalikannya.</string>
+    <string name="privacy">Privasi</string>
+    <string name="privacy_text">Sun Alarm tidak memiliki akses internet. Lokasi dan alarm Anda tetap di ponsel ini dan tidak disertakan dalam cadangan. Android menampilkan waktu alarm berikutnya kepada aplikasi lain di ponsel ini.</string>
+    <string name="privacy_policy">Kebijakan privasi</string>
+    <string name="delete_data">Hapus semua data saya</string>
+    <string name="delete_data_question">Hapus semua alarm, lokasi Anda, timer, stopwatch, kota Anda, dan semua setelan? Tindakan ini tidak dapat diurungkan.</string>
+    <string name="save_failed">Tidak dapat menyimpan. Periksa apakah ponsel memiliki ruang kosong.</string>
+    <string name="too_many_alarms">Anda dapat memiliki hingga 50 alarm.</string>
+    <string name="no_screen">Ponsel ini tidak memiliki layar setelan itu. Cari di setelan sistem.</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">Semuanya baik</string>
+    <plurals name="health_to_fix">
+        <item quantity="other">%1$d hal perlu diperbaiki</item>
+    </plurals>
+    <string name="status_ok">Oke</string>
+    <string name="status_problem">Masalah</string>
+    <string name="health_notifications">Notifikasi</string>
+    <string name="health_notifications_ok">Diizinkan</string>
+    <string name="health_notifications_bad">Nonaktif. Anda tidak akan melihat Tunda dan Matikan.</string>
+    <string name="health_full_screen">Alarm layar penuh</string>
+    <string name="health_full_screen_ok">Diizinkan</string>
+    <string name="health_full_screen_bad">Nonaktif. Alarm tetap berbunyi, tetapi hanya menampilkan notifikasi.</string>
+    <string name="health_exact">Waktu alarm yang tepat</string>
+    <string name="health_exact_ok">Diizinkan</string>
+    <string name="health_exact_bad">Nonaktif. Alarm dapat berbunyi terlambat.</string>
+    <string name="health_volume">Volume alarm</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">Nol. Ponsel hanya akan bergetar.</string>
+    <string name="health_dnd">Jangan Ganggu</string>
+    <string name="health_dnd_ok">Tidak memblokir alarm</string>
+    <string name="health_dnd_bad">Aktif, dan membisukan alarm.</string>
+    <string name="health_battery">Pengoptimalan baterai</string>
+    <string name="health_battery_ok">Nonaktif untuk Sun Alarm</string>
+    <string name="health_battery_bad">Aktif. Beberapa ponsel menghentikan alarm untuk menghemat baterai. Setel Sun Alarm ke “Tidak dibatasi” atau “Jangan optimalkan”.</string>
+    <string name="health_background">Penggunaan latar belakang</string>
+    <string name="health_background_ok">Tidak dibatasi</string>
+    <string name="health_background_bad">Dibatasi. Ini dapat menghentikan alarm.</string>
+    <string name="health_storage">Ruang kosong</string>
+    <string name="health_storage_ok">Cukup</string>
+    <string name="health_storage_bad">Hampir penuh. Ponsel mungkin kehilangan perubahan pada alarm Anda.</string>
+    <string name="health_place">Lokasi untuk matahari terbit</string>
+    <string name="health_place_ok">Tersimpan</string>
+    <string name="health_place_bad">Tidak ada. Alarm yang mengikuti matahari berbunyi pada waktu Anda untuk hari tanpa matahari terbit.</string>
+    <string name="health_next">Alarm terjadwal berikutnya</string>
+    <string name="health_next_none">Tidak ada alarm aktif. Aktifkan atau tambahkan satu alarm.</string>
+    <string name="health_next_bad">Belum dijadwalkan. Ketuk Perbaiki untuk menjadwalkannya lagi.</string>
+    <string name="test_alarm">Bunyikan tes dalam 10 detik</string>
+    <string name="test_scheduled">Kunci ponsel Anda sekarang. Tes berbunyi dalam 10 detik.</string>
+</resources>

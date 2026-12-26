@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -84,7 +85,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val dark = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-        val light = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, Look.Ink.toArgb())
+        val light = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, Look.Black.toArgb())
         enableEdgeToEdge(dark, light)
         super.onCreate(savedInstanceState)
         // The volume keys change the alarm volume while the app is open.
@@ -122,7 +123,10 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        setContent { SunAlarmTheme { SunAlarmRoot(model, clock) } }
+        setContent {
+            val state by model.state.collectAsStateWithLifecycle()
+            SunAlarmTheme(state.look.isDark(LocalConfiguration.current)) { SunAlarmRoot(model, clock) }
+        }
     }
 
     override fun onResume() {
@@ -189,7 +193,7 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
     }
     // The screens with a sky of their own set the icons themselves.
     if (!settings.setupDone || route !in OWN_SKY) {
-        StatusIcons(white = sky != null && SunColors.at(sky).ink == Look.Paper, screen = route)
+        StatusIcons(white = if (sky == null) Look.dark else SunColors.at(sky, Look.dark).whiteInk, screen = route)
     }
     val onTab = { chosen: Tab ->
         tab = chosen
@@ -257,6 +261,8 @@ private fun SunAlarmRoot(model: AppViewModel, clock: ClockModel) {
             route == Route.PREVIEW && alarm != null -> Preview(alarm) { route = Route.EDIT }
             route == Route.SETTINGS -> SettingsScreen(
                 settings, state.locating, model::locate, model::setPlace, model::setFallbackTime, model::setEveningCheck, model::setLoud, model::setEarlyNotice,
+                look = state.look,
+                onLook = model::setLook,
                 onHealth = { route = Route.HEALTH },
                 onPolicy = { route = Route.PRIVACY },
                 onDeleteAll = {

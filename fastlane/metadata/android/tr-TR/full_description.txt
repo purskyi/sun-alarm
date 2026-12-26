@@ -1,0 +1,15 @@
+Sun Alarm sizi sabit bir saate göre değil, güneşe göre uyandırır. Gün doğumundan ne kadar önce veya sonra kalkmak istediğinizi seçin, alarm her gün güneşle birlikte değişsin.
+
+<b>Bir kez ayarlayın</b>
+<ul><li>Güneşi, gün doğumundan 2 saat öncesi ile 2 saat sonrası arasında istediğiniz ana kaydırın</li><li>Gün doğumunu ve alarm saatinizi yan yana görün</li><li>En erken 6:30 gibi bir sınır koyun</li><li>Her birinin günleri, sesi, titreşimi ve ertelemesi ayrı olan birden fazla alarm ekleyin</li><li>Diğerlerini değiştirmeden tek bir sabahı atlayın</li></ul>
+
+<b>Yavaşça uyanın</b>
+<ul><li>Ses yavaşça yükselir ve ekranda çizilmiş bir güneş doğar</li><li>Rossini, çanlar veya telefonunuzdaki bir sesle uyanın</li><li>Gerçekten uyanıp uyanmadığınızın kontrol edilmesini isteyin</li></ul>
+
+<b>Çalmak için yapıldı</b>
+<ul><li>Telefon uykudayken ve yeniden başlatmadan sonra zamanında çalar</li><li>Alarm kontrolü, alarmı neyin durdurabileceğini ve nasıl düzeltileceğini gösterir</li><li>Akşam kontrolü, sıfır ses veya düşük pil gibi sorunlar için sizi uyarır</li></ul>
+
+<b>Gizli</b>
+<ul><li>Tamamen çevrimdışı çalışır ve internet izni yoktur</li><li>Hesap yok, reklam yok, analiz yok, Google Play Hizmetleri yok</li><li>Yalnızca yaklaşık konumunuzu veya seçtiğiniz bir şehri kullanır</li></ul>
+
+Android 13 veya üstü gerekir. Bazı telefonlar pil tasarrufu için uygulamaları sınırlar, bu yüzden Sun Alarm’a güvenmeden önce alarm kontrolündeki denemeyi çalıştırın.

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">Çalan alarm</string>
+    <string name="channel_backup">Yedek alarm sesi</string>
+    <string name="channel_missed">Kaçırılan alarmlar</string>
+    <string name="ringing_title">Günaydın</string>
+    <string name="ringing_title_plain">Alarm</string>
+    <string name="backup_text">Alarmınız çalıyor. Sun Alarm’ı açmak için dokunun.</string>
+    <string name="missed_title">Kaçırılan alarm</string>
+    <string name="missed_overtaken">Saat %1$s alarmı çalmadı. Yeni saat diliminde bu saat zaten geçmişti.</string>
+    <string name="awake_question">Uyandınız mı?</string>
+    <string name="awake_text">Yanıt vermezseniz alarm yeniden çalacak: %1$s.</string>
+    <string name="awake_yes">Uyandım</string>
+    <string name="evening_title">Alarmınızı kontrol edin: %1$s</string>
+    <string name="evening_battery">Pil düzeyi %%%1$d ve telefon şarj olmuyor.</string>
+    <string name="snooze_for">%1$d dk ertele</string>
+    <string name="dismiss">Kapat</string>
+    <string name="slide_to_dismiss">Kapatmak için kaydırın</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">Gün doğumu %1$s → Alarm %2$s</string>
+    <string name="sunrise_line_spoken">Gün doğumu %1$s, alarm %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → Alarm %2$s</string>
+    <string name="fallback_used">gün doğumu olmayan günler için saat</string>
+    <string name="no_sunrise_line_spoken">%1$s, alarm %2$s, %3$s</string>
+    <string name="polar_day">Gün doğumu yok, güneş batmıyor</string>
+    <string name="polar_night">Gün doğumu yok, güneş doğmuyor</string>
+    <string name="no_place">Kayıtlı konum yok</string>
+    <string name="min_before">%1$d dk önce</string>
+    <string name="min_after">%1$d dk sonra</string>
+    <string name="at_sunrise">Gün doğumunda</string>
+    <string name="min_before_sunrise">Gün doğumundan %1$d dk önce</string>
+    <string name="min_after_sunrise">Gün doğumundan %1$d dk sonra</string>
+    <string name="limited_not_before">en erken %1$s</string>
+    <string name="limited_not_after">en geç %1$s</string>
+    <string name="today">Bugün</string>
+    <string name="tomorrow">Yarın</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">Yeniden çalacak</string>
+    <string name="again_snoozed">Ertelendi</string>
+    <string name="again_no_answer">Uyanık olduğunuzu söylemezseniz</string>
+    <string name="kept_time">konumunuz veya saat diliminiz değişmeden önce planlandı</string>
+    <string name="next_alarm">Sonraki alarm: %1$s</string>
+    <string name="next_today">Sonraki alarm, bugün</string>
+    <string name="next_tomorrow">Sonraki alarm, yarın</string>
+    <string name="next_on">Sonraki alarm, %1$s</string>
+    <string name="sun_at">Güneş: %1$s</string>
+    <string name="no_alarm_on">Açık alarm yok</string>
+    <string name="add_alarm">Alarm ekle</string>
+    <string name="settings">Ayarlar</string>
+    <string name="alarm_switch">Saat %1$s alarmı</string>
+    <string name="every_day">Her gün</string>
+    <string name="weekdays">Hafta içi</string>
+    <string name="weekends">Hafta sonu</string>
+    <string name="once">Bir kez</string>
+    <string name="once_on">Bir kez, %1$s</string>
+    <string name="fixed_line">Sabit saat</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s ve %2$d alarm daha</string>
+    <string name="problem_banner">Bir şey alarmınızı engelleyebilir.</string>
+    <string name="problem_notifications">Bildirimler kapalı. Ertele ve Kapat düğmelerini görmezsiniz.</string>
+    <string name="problem_full_screen">Alarm, kilit ekranının üzerinde açılmayabilir.</string>
+    <string name="problem_exact">Tam zamanlı alarmlar kapalı. Alarm geç çalabilir.</string>
+    <string name="problem_dnd">Rahatsız Etmeyin modu alarmınızı engelliyor.</string>
+    <string name="problem_background">Arka planda kullanım kısıtlı. Bu, alarmınızı durdurabilir.</string>
+    <string name="problem_storage">Depolama alanı neredeyse dolu. Telefon, alarmlarınızdaki değişiklikleri kaybedebilir.</string>
+    <string name="problem_next">Alarmınız planlanmadı.</string>
+    <string name="volume_banner">Alarm sesi sıfırda. Alarmı duymazsınız.</string>
+    <string name="travel_banner">Yeni saat dilimi. Alarmınız hâlâ kayıtlı konumunuzdaki gün doğumunu izliyor.</string>
+    <string name="travel_banner_place">Yeni saat dilimi. Alarmınız hâlâ şu konumdaki gün doğumunu izliyor: %1$s.</string>
+    <string name="check">Kontrol et</string>
+    <string name="fix">Düzelt</string>
+    <string name="update">Güncelle</string>
+
+    <string name="off">Kapalı</string>
+    <string name="day_spoken">%1$s, alarm %2$s, gün doğumu %3$s</string>
+    <string name="slide_sun">Saati değiştirmek için güneşi kaydırın</string>
+    <string name="preview">Önizleme</string>
+    <string name="preview_silent">Önizleme, sessiz</string>
+    <string name="earlier">5 dk daha erken</string>
+    <string name="later">5 dk daha geç</string>
+    <string name="earlier_word">Erken</string>
+    <string name="later_word">Geç</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">Alarmı düzenle</string>
+    <string name="back">Geri</string>
+    <string name="save">Kaydet</string>
+    <string name="save_question">Bu alarm kaydedilsin mi?</string>
+    <string name="do_not_save">Kaydetme</string>
+    <string name="rings_today">Bugün çalacak: %1$s</string>
+    <string name="rings_tomorrow">Yarın çalacak: %1$s</string>
+    <string name="rings_on">Çalacağı zaman: %1$s, %2$s</string>
+    <string name="alarm_deleted">Alarm silindi</string>
+    <string name="delete">Sil</string>
+    <string name="cancel">İptal</string>
+    <string name="ok">Tamam</string>
+    <string name="with_the_sun">Güneşle</string>
+    <string name="at_a_time">Sabit saat</string>
+    <string name="change_alarm_time">Saati değiştir</string>
+    <string name="tap_time">%1$s, değiştirmek için saate dokunun</string>
+    <string name="sunrise_is_at">Gün doğumu: %1$s</string>
+    <string name="rings_once">Tekrar günü yok. Bir kez çalar (%1$s), sonra kendiliğinden kapanır.</string>
+    <string name="label">Ad</string>
+    <string name="no_label">Yok</string>
+    <string name="edit_label">Adı düzenle</string>
+    <string name="label_why">Alarm çalarken gösterilir, kilit ekranında da.</string>
+    <string name="choose_a_day">En az bir gün seçin.</string>
+    <string name="not_before">En erken</string>
+    <string name="not_after">En geç</string>
+    <string name="limits">Sınırlar</string>
+    <string name="limits_none">Yok</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">“En erken” saati, “En geç” saatinden önce olmalıdır.</string>
+    <string name="change_time">Değiştir: %1$s</string>
+    <string name="sound">Ses</string>
+    <string name="bundled_sound">Gün doğumu çanları</string>
+    <string name="phone_sound">Bu telefondaki ses</string>
+    <string name="choose_sound">Telefondan seç</string>
+    <string name="use_bundled">Gün doğumu çanlarını kullan</string>
+    <string name="music">Rossini, Guillaume Tell</string>
+    <string name="use_music">Rossini, Guillaume Tell’i kullan</string>
+    <string name="credits">Müzik ve lisans</string>
+    <string name="music_changes">Besteci: Gioachino Rossini. Döngüye uygun olarak kısaltıldı, hafif notaların sesi yükseltildi.</string>
+    <string name="sound_unreadable">Bu ses açılamıyor. Başka bir ses seçin.</string>
+    <string name="fade_in">%1$d sn içinde yavaşça yükselir</string>
+    <string name="fade_off">Yavaş yükselme yok, hemen tam ses</string>
+    <string name="fade_short">%1$d sn içinde yükselir</string>
+    <string name="fade_off_short">hemen tam ses</string>
+    <string name="vibrate">Titreşim</string>
+    <string name="snooze">Erteleme</string>
+    <string name="ring_limit">10 dakika çalar. Tepki vermezseniz durur ve o gün bir daha çalmaz.</string>
+    <string name="wake_check">Uyanık mıyım diye sor</string>
+    <string name="wake_check_why">Alarmı kapattıktan 5 dk sonra sorar. Yanıt gelmezse 3 dk sonra bir kez daha çalar.</string>
+    <string name="skip_ring">Yalnızca %1$s atlansın</string>
+    <string name="skips">Atlanacak: %1$s</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">Atla veya duraklat</string>
+    <string name="next_days">Sonraki 5 gün</string>
+    <string name="sunrise_key">↑ Gün doğumu</string>
+    <string name="skip_title">Bir çalmayı atla</string>
+    <string name="skip_why">Yalnızca bu seferi atlar. Alarm diğer tüm günlerde açık kalır.</string>
+    <string name="pause_title">Tüm alarmları duraklat</string>
+    <string name="pause_why">Tatil için. Bu günlerde, tek bir gün için kurduğunuz alarm dışında hiçbir alarm çalmaz. Sonra alarmlar kendiliğinden yeniden çalar. Duraklatma en fazla %1$d gün sürebilir.</string>
+    <string name="pause_from">İlk sessiz gün</string>
+    <string name="pause_until">Son sessiz gün</string>
+    <string name="pause_first_ring">Duraklatmadan sonraki ilk alarm: %1$s</string>
+    <string name="pause_start">Duraklat, son gün: %1$s</string>
+    <string name="pause_end">Duraklatmayı bitir</string>
+    <string name="paused">Durakladı</string>
+    <string name="paused_until">Duraklatıldı, son gün: %1$s</string>
+    <string name="pause_planned">Planlanan duraklatma: %1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">Alarmdan önce bildirim</string>
+    <string name="early_notice_why">Bir saat önce sessiz bir bildirim. Zaten uyandıysanız düğmesi yalnızca bu seferi atlar. Bunun için telefonun kilidi açık olmalıdır.</string>
+    <string name="early_title">Uyandınız mı?</string>
+    <string name="early_text">Alarm saati: %1$s.</string>
+    <string name="early_skip">Bu seferi atla</string>
+    <string name="early_skipped">Saat %1$s alarmı atlanacak</string>
+    <string name="early_status">Uyandınız mı? Alarm: %1$s.</string>
+    <string name="skip">Atla</string>
+    <string name="undo">Geri al</string>
+    <string name="minutes_short">%1$d dk</string>
+    <string name="offset_slider">Gün doğumundan önceki veya sonraki dakika</string>
+
+    <!-- Place -->
+    <string name="location">Konum</string>
+    <string name="location_why">Sun Alarm’ın gün doğumunu hesaplamak için yaklaşık olarak nerede olduğunuzu bilmesi gerekir. Android yaklaşık bir konumu yalnızca bir kez verir. Konum yaklaşık 1 km’ye yuvarlanır, bu telefonda kalır ve asla arka planda okunmaz.</string>
+    <string name="use_location">Yaklaşık konumumu kullan</string>
+    <string name="update_location">Konumu şimdi güncelle</string>
+    <string name="locating">Konumunuz aranıyor…</string>
+    <string name="choose_city">Şehir seç</string>
+    <string name="search_city">İngilizce şehir veya ülke adı</string>
+    <string name="no_city_found">Şehir bulunamadı. Adı İngilizce yazın, örneğin Athens. Yakındaki daha büyük bir şehri de deneyebilir veya koordinat girebilirsiniz.</string>
+    <string name="enter_coordinates">Koordinat gir</string>
+    <string name="latitude">Enlem (−90 ile 90 arası)</string>
+    <string name="longitude">Boylam (−180 ile 180 arası)</string>
+    <string name="coordinates_invalid">−90 ile 90 arasında bir enlem ve −180 ile 180 arasında bir boylam girin.</string>
+    <string name="place_approximate">Yaklaşık konum (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">Koordinatlar %1$s, %2$s</string>
+    <string name="location_updated">Konum güncellendi</string>
+    <string name="location_denied">Konum izni yok. Bunun yerine bir şehir seçin.</string>
+    <string name="location_denied_kept">Konum izni yok. Kayıtlı konumunuz kullanılmaya devam ediyor.</string>
+    <string name="location_off">Konum kapalı. Bunun yerine bir şehir seçin.</string>
+    <string name="location_off_kept">Konum kapalı. Kayıtlı konumunuz kullanılmaya devam ediyor.</string>
+    <string name="location_timeout">Konum zamanında bulunamadı. Bunun yerine bir şehir seçin.</string>
+    <string name="location_timeout_kept">Konum zamanında bulunamadı. Kayıtlı konumunuz kullanılmaya devam ediyor.</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">Güneşle uyanın</string>
+    <string name="setup_step">Adım %1$d / %2$d</string>
+    <string name="setup_notifications">Alarmın görünmesine izin verin</string>
+    <string name="setup_notifications_why">Alarm çaldığında bildirimler, kilit ekranında da Ertele ve Kapat düğmelerini gösterir. Bildirimler olmadan alarmı durdurmak zor olabilir. Başlattığınız zamanlayıcı da bildirimleri kullanır. Sun Alarm, alarmınızla ilgili sorunlar dışında başka bildirim göndermez.</string>
+    <string name="allow_notifications">Bildirimlere izin ver</string>
+    <string name="setup_full_screen_why">Telefonunuzun, alarmı kilit ekranının üzerinde açmak için de izne ihtiyacı var.</string>
+    <string name="allow_full_screen">Tam ekran alarmlara izin ver</string>
+    <string name="not_now">Şimdi değil</string>
+    <string name="setup_first">İlk alarmınız</string>
+    <string name="setup_first_alarm">Her gün, gün doğumunda. Bunu istediğiniz zaman değiştirebilirsiniz.</string>
+    <string name="next">İleri</string>
+    <string name="keep_it">Böyle kalsın</string>
+    <string name="change">Değiştir</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">Gün doğumu olmayan günler için saat</string>
+    <string name="fallback_why">Uzak kuzeyde ve güneyde, ayrıca kayıtlı konum olmadığı sürece kullanılır.</string>
+    <string name="health_check">Alarm kontrolü</string>
+    <string name="health_why">Bu telefonda alarmınızı engelleyebilecek bir şey olup olmadığına bakın.</string>
+    <string name="dark_mode">Koyu tema</string>
+    <string name="dark_mode_why">Tüm uygulama, çalma ekranı ve widget için.</string>
+    <string name="look_system">Sistem</string>
+    <string name="look_light">Açık</string>
+    <string name="look_dark">Koyu</string>
+    <string name="extra_safety">Ek güvenlik</string>
+    <string name="evening_check">Akşam kontrolü</string>
+    <string name="evening_check_why">Alarmdan 9 saat önce bu telefonu kontrol eder. Yalnızca sıfır ses veya düşük pil gibi alarmı engelleyebilecek bir şey varsa bildirim alırsınız.</string>
+    <string name="loud">Düşük sesi yükselt</string>
+    <string name="loud_why" formatted="false">Alarm çalarken alarm sesini %70 düzeyine yükseltir, ardından eski düzeyine indirir.</string>
+    <string name="privacy">Gizlilik</string>
+    <string name="privacy_text">Sun Alarm’ın internet erişimi yoktur. Konumunuz ve alarmlarınız bu telefonda kalır ve yedeklere eklenmez. Android, sonraki alarmınızın saatini bu telefondaki diğer uygulamalara gösterir.</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
+    <string name="delete_data">Tüm verilerimi sil</string>
+    <string name="delete_data_question">Tüm alarmlar, konumunuz, zamanlayıcı, kronometre, şehirleriniz ve tüm ayarlar silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="save_failed">Kaydedilemedi. Telefonda boş alan olup olmadığını kontrol edin.</string>
+    <string name="too_many_alarms">En fazla 50 alarmınız olabilir.</string>
+    <string name="no_screen">Bu telefonda bu ayar ekranı yok. Sistem ayarlarına bakın.</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">Her şey yolunda</string>
+    <plurals name="health_to_fix">
+        <item quantity="one">Düzeltilecek %1$d şey</item>
+        <item quantity="other">Düzeltilecek %1$d şey</item>
+    </plurals>
+    <string name="status_ok">Tamam</string>
+    <string name="status_problem">Sorun</string>
+    <string name="health_notifications">Bildirimler</string>
+    <string name="health_notifications_ok">İzin verildi</string>
+    <string name="health_notifications_bad">Kapalı. Ertele ve Kapat düğmelerini görmezsiniz.</string>
+    <string name="health_full_screen">Tam ekran alarm</string>
+    <string name="health_full_screen_ok">İzin verildi</string>
+    <string name="health_full_screen_bad">Kapalı. Alarm yine çalar ancak yalnızca bir bildirim gösterir.</string>
+    <string name="health_exact">Tam alarm saati</string>
+    <string name="health_exact_ok">İzin verildi</string>
+    <string name="health_exact_bad">Kapalı. Alarm geç çalabilir.</string>
+    <string name="health_volume">Alarm sesi</string>
+    <string name="health_volume_ok">%%%1$d</string>
+    <string name="health_volume_bad">Sıfır. Telefon yalnızca titreşir.</string>
+    <string name="health_dnd">Rahatsız Etmeyin</string>
+    <string name="health_dnd_ok">Alarmları engellemiyor</string>
+    <string name="health_dnd_bad">Açık ve alarmları susturuyor.</string>
+    <string name="health_battery">Pil optimizasyonu</string>
+    <string name="health_battery_ok">Sun Alarm için kapalı</string>
+    <string name="health_battery_bad">Açık. Bazı telefonlar pil tasarrufu için alarmları durdurur. Sun Alarm’ı “Kısıtlanmamış” veya “Optimize etme” olarak ayarlayın.</string>
+    <string name="health_background">Arka planda kullanım</string>
+    <string name="health_background_ok">Kısıtlı değil</string>
+    <string name="health_background_bad">Kısıtlı. Bu, alarmı durdurabilir.</string>
+    <string name="health_storage">Boş alan</string>
+    <string name="health_storage_ok">Yeterli</string>
+    <string name="health_storage_bad">Neredeyse dolu. Telefon alarmlarınızdaki değişiklikleri kaybedebilir.</string>
+    <string name="health_place">Gün doğumu için konum</string>
+    <string name="health_place_ok">Kayıtlı</string>
+    <string name="health_place_bad">Eksik. Güneşi izleyen alarmlar, gün doğumu olmayan günler için seçtiğiniz saatte çalar.</string>
+    <string name="health_next">Planlanan sonraki alarm</string>
+    <string name="health_next_none">Açık alarm yok. Bir alarmı açın veya yeni alarm ekleyin.</string>
+    <string name="health_next_bad">Planlanmadı. Yeniden planlamak için Düzelt’e dokunun.</string>
+    <string name="test_alarm">10 saniye sonra deneme çal</string>
+    <string name="test_scheduled">Telefonunuzu şimdi kilitleyin. Deneme 10 saniye sonra çalar.</string>
+</resources>

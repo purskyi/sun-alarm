@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">المنبّه التالي والشروق</string>
+    <string name="widget_description">يعرض موعد رنين المنبّه التالي وموعد الشروق التالي.</string>
+    <string name="widget_alarm">المنبّه %1$s</string>
+    <string name="widget_sunrise">الشروق %1$s %2$s</string>
+    <string name="widget_no_sunrise">لا شروق</string>
+    <string name="widget_check">تحقّق من المنبّه</string>
+</resources>

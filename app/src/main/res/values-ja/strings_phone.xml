@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">%1$s のアラームは 10 分間鳴って止まりました。</string>
+    <string name="missed_silent">%1$s のアラームは鳴りませんでした。電源が切れていた可能性があります。</string>
+    <string name="missed_cut_off">%1$s のアラームは鳴り始めましたが、スマートフォンに中断されました。</string>
+    <string name="missed_too_late">%1$s のアラームは鳴りませんでした。スマートフォンからの通知が 3 時間以上遅れました。</string>
+    <string name="late_title">アラームが遅れて鳴りました</string>
+    <string name="late_text">%1$s のアラームが %2$d 分遅れました。お使いのスマートフォン向けの手順は、Sun Alarm の「設定」、「アラームの点検」で確認できます。</string>
+
+    <!-- Home -->
+    <string name="lost_banner">スマートフォンによってアラームが取り消されていました。設定し直しました。</string>
+    <string name="stopped_banner">Sun Alarm が強制停止され、アラームが取り消されました。設定し直しました。</string>
+    <string name="updated_banner">スマートフォンが更新されました。電池の設定をもう一度確認してください。</string>
+
+    <!-- Health check -->
+    <string name="health_last">最後に届いたアラーム</string>
+    <string name="health_last_ok">時刻どおり</string>
+    <string name="health_last_bad">%1$d 分遅れました。お使いのスマートフォン向けの設定を確認してください。</string>
+    <string name="health_last_bad_count">%1$d 分遅れました。最近のアラーム %2$d 件のうち %3$d 件が遅れました。お使いのスマートフォン向けの設定を確認してください。</string>
+    <string name="health_unused">使用していない場合はアプリのアクティビティを一時停止する</string>
+    <string name="health_unused_ok">Sun Alarm ではオフ</string>
+    <string name="health_unused_bad">オンです。数か月間 Sun Alarm を使わないと、Android が権限を取り消してアプリを止めることがあります。「修正」をタップし、このスイッチをオフにしてください。名称は少し異なることがあります。</string>
+    <string name="phone_steps_why">多くのスマートフォンには、Sun Alarm から見えない電池の設定があります。一度確認してください。</string>
+    <string name="phone_steps_open">お使いのスマートフォン向けの設定</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">スマートフォンの設定</string>
+    <string name="phone_steps_setup">アラームが消されないようにする</string>
+    <string name="phone_steps_intro">電池を節約するためにアプリを止めるスマートフォンがあります。Sun Alarm からはこれらの設定が見えないため、一度確認し、大きなシステム更新の後にもう一度確認してください。名称が異なる場合は、スマートフォンの設定で検索してください。</string>
+    <string name="phone_steps_later">今でも後でもかまいません。手順は、いつでも Sun Alarm の「設定」、「アラームの点検」にあります。</string>
+    <string name="phone_steps_last">次に「10 秒後にテストを鳴らす」をタップし、画面をロックしてください。このテストでは一晩たった後のことはわかりません。最初の数日は、別のアラームも用意してください。</string>
+    <string name="phone_other">ほかのスマートフォン</string>
+    <string name="open_never_sleeping">「スリープ状態にしないアプリ」を開く</string>
+    <string name="open_autostart">「自動起動」を開く</string>
+    <string name="open_other_permissions">「その他の権限」を開く</string>
+    <string name="open_app_info">アプリ情報を開く</string>
+    <string name="step_spoken">ステップ %1$d。%2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola、Google Pixel、その他のスマートフォン</string>
+
+    <string-array name="steps_samsung">
+        <item>「設定」、「バッテリー」、「バックグラウンドでの使用を制限」を開きます。「バッテリー」が「バッテリーとデバイスケア」または「デバイスケア」の中にある機種もあります。</item>
+        <item>「スリープ状態にしないアプリ」（または「自動的にスリープ状態にしないアプリ」）を開き、+ をタップして Sun Alarm を追加します。</item>
+        <item>Sun Alarm が「スリープ状態のアプリ」や「ディープスリープ状態のアプリ」に入っていないことを確認します。</item>
+        <item>「設定」、「アプリ」、Sun Alarm、「バッテリー」を開き、「制限なし」を選びます。</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>「設定」、「アプリ」、「アプリを管理」、Sun Alarm を開き、「自動起動」をオンにします。「設定」、「アプリ」、「権限」、「バックグラウンド自動起動」にある機種もあります。</item>
+        <item>Sun Alarm のページで「バッテリーセーバー」（「バッテリー」や「電源」の場合もあります）を開き、「制限なし」を選びます。</item>
+        <item>「その他の権限」を開きます。「ロック画面に表示」と「バックグラウンドで実行中に新しいウィンドウを開く」（または「バックグラウンドで実行中にポップアップウィンドウを表示」）があれば許可します。</item>
+        <item>「使用していない場合はアプリのアクティビティを一時停止する」をオフにします。</item>
+        <item>最近使ったアプリで Sun Alarm のカードを長押しし、鍵のアイコンをタップします。</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>「設定」、「アプリ」、「アプリ管理」、Sun Alarm、「バッテリー使用量」を開きます。見つからない場合は、設定で「アプリのバッテリー管理」を検索します。</item>
+        <item>「バックグラウンドアクティビティを許可」をオンにします。</item>
+        <item>「自動起動を許可」があればオンにします。</item>
+        <item>前の画面に戻り、「使用していない場合はアプリのアクティビティを一時停止する」をオフにします。</item>
+        <item>最近使ったアプリで Sun Alarm のカードのメニューを開き、「ロック」をタップします。</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>「設定」、「バッテリー」、「バックグラウンドでの消費電力管理」（または「バックグラウンドでの高消費電力」）を開き、Sun Alarm を許可します。</item>
+        <item>設定で「自動起動」を検索し、Sun Alarm でオンにします。</item>
+        <item>Sun Alarm のアイコンを長押しし、「アプリ情報」、「権限」を開きます。「ロック画面に表示」と「バックグラウンドポップアップ」があれば許可します。</item>
+        <item>最近使ったアプリで Sun Alarm をロックします。</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>設定で「アプリ起動」（または「起動」）を検索し、Sun Alarm を探します。</item>
+        <item>「自動的に管理」をオフにします。</item>
+        <item>開いた画面で「自動起動」、「他のアプリによる起動」、「バックグラウンドで実行」をオンにします。</item>
+        <item>最近使ったアプリで Sun Alarm を下にスワイプしてロックします。</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>「設定」、「アプリ管理」、「アプリ一覧」、Sun Alarm、「バッテリー」を開き、「制限なし」を選びます。</item>
+        <item>Phone Master、「ツールボックス」、「自動起動管理」を開き、Sun Alarm を許可します。</item>
+        <item>最近使ったアプリで Sun Alarm をロックします。</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>「設定」、「アプリ」、Sun Alarm、「アプリのバッテリー使用量」を開き、「制限なし」を選びます。</item>
+        <item>Sun Alarm のページで「使用していない場合はアプリのアクティビティを一時停止する」をオフにします。</item>
+    </string-array>
+</resources>

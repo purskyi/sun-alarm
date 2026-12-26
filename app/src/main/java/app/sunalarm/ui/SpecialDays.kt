@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
@@ -94,16 +95,26 @@ fun SpecialDayOverlay(day: SolsticeDay, place: Place, onEnd: () -> Unit) {
         }
     }
     BackHandler(onBack = onEnd)
-    val ink by remember(day) { derivedStateOf { DayMotion.at(day.kind, moment).colors.ink } }
+    val dark = Look.dark
+    val colors by remember(day, dark) { derivedStateOf { DayMotion.at(day.kind, moment, dark).colors } }
+    val ink = colors.ink
     // The screen below gets its own status bar icons back.
     val view = LocalView.current
     val window = LocalActivity.current?.window
     DisposableEffect(window) {
         val bars = window?.let { WindowCompat.getInsetsController(it, view) }
         val before = bars?.isAppearanceLightStatusBars
-        onDispose { if (before != null) bars.isAppearanceLightStatusBars = before }
+        val navigation = bars?.isAppearanceLightNavigationBars
+        // This picture can be dark to its lower edge. The button below it is not.
+        if (dark || day.kind != Solstice.LONGEST) bars?.isAppearanceLightNavigationBars = false
+        onDispose {
+            if (before != null) bars.isAppearanceLightStatusBars = before
+            if (navigation != null) bars.isAppearanceLightNavigationBars = navigation
+        }
     }
-    StatusIcons(white = ink == Look.Paper)
+    StatusIcons(white = colors.whiteInk)
+    // The sun passes behind the words, and white cannot be read on it. On a dark sky this shadow cannot be seen.
+    val shadow = if (colors.whiteInk) Shadow(Look.Black, blurRadius = 12f) else null
     BoxWithConstraints(
         Modifier.fillMaxSize().clickable(onClickLabel = stringResource(R.string.back), onClick = onEnd).testTag("special_day"),
     ) {
@@ -116,12 +127,12 @@ fun SpecialDayOverlay(day: SolsticeDay, place: Place, onEnd: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                stringResource(solsticeName(day.kind)), Modifier.weight(3f, fill = false), ink,
-                autoSize = TextAutoSize.StepBased(16.sp, 40.sp, 1.sp), style = MaterialTheme.typography.headlineMedium.copy(lineHeight = 1.05.em),
+                stringResource(solsticeName(day.kind)), Modifier.weight(3f, fill = false).fillMaxWidth(), ink,
+                autoSize = TextAutoSize.StepBased(16.sp, 40.sp, 1.sp), style = MaterialTheme.typography.headlineMedium.copy(lineHeight = 1.05.em, shadow = shadow),
             )
             Text(
-                solsticeDetails(LocalContext.current, day, place, today = true).joinToString(" "), Modifier.weight(2f, fill = false), ink,
-                autoSize = TextAutoSize.StepBased(12.sp, 18.sp, 1.sp), style = MaterialTheme.typography.titleMedium.copy(lineHeight = 1.25.em),
+                solsticeDetails(LocalContext.current, day, place, today = true).joinToString(" "), Modifier.weight(2f, fill = false).fillMaxWidth(), ink,
+                autoSize = TextAutoSize.StepBased(12.sp, 18.sp, 1.sp), style = MaterialTheme.typography.titleMedium.copy(lineHeight = 1.25.em, shadow = shadow),
             )
         }
     }
@@ -140,8 +151,9 @@ fun SpecialDaysScreen(place: Place, onBack: () -> Unit) {
     val day = days.firstOrNull { it.kind == chosen } ?: return
     val still = reducedMotion()
     val moment by dayMoment(plays, still)
-    val colors by remember(day) { derivedStateOf { DayMotion.at(day.kind, moment).colors } }
-    StatusIcons(white = colors.ink == Look.Paper)
+    val dark = Look.dark
+    val colors by remember(day, dark) { derivedStateOf { DayMotion.at(day.kind, moment, dark).colors } }
+    StatusIcons(white = colors.whiteInk)
     TwoParts(
         scene = { DayScene(day.kind, { moment }, it) },
         header = {

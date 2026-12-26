@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The two main screens -->
+    <string name="tab_alarm">Alarm</string>
+    <string name="clock">Jam</string>
+    <string name="timer">Timer</string>
+    <string name="stopwatch">Stopwatch</string>
+
+    <!-- Longest and shortest day -->
+    <string name="longest_day">Hari terpanjang dalam setahun</string>
+    <string name="shortest_day">Hari terpendek dalam setahun</string>
+    <!-- In March and September. -->
+    <string name="equal_day">Siang dan malam hampir sama panjang</string>
+    <!-- Always 2 or more. -->
+    <string name="in_days">%1$d hari lagi</string>
+    <!-- First: Today, Tomorrow or In 3 days. Second: a date. -->
+    <string name="solstice_when">%1$s, %2$s.</string>
+    <string name="daylight_length">Lama siang: %1$s.</string>
+    <string name="daylight_all_day">Matahari tidak terbenam.</string>
+    <string name="daylight_none">Matahari tidak terbit.</string>
+    <string name="days_get_shorter">Mulai besok siang makin pendek.</string>
+    <string name="days_get_longer">Mulai besok siang makin panjang.</string>
+    <string name="days_overtake_nights">Siang mulai lebih panjang daripada malam.</string>
+    <string name="nights_overtake_days">Malam mulai lebih panjang daripada siang.</string>
+    <!-- A button beside a special day. It plays a short animation. -->
+    <string name="watch">Tonton</string>
+    <string name="watch_again">Tonton lagi</string>
+
+    <!-- Clock -->
+    <string name="now_and_date">Sekarang, %1$s</string>
+    <string name="sunrise_and_sunset">Matahari terbit %1$s, terbenam %2$s</string>
+    <string name="longer_than_yesterday">%1$s lebih panjang daripada kemarin.</string>
+    <string name="shorter_than_yesterday">%1$s lebih pendek daripada kemarin.</string>
+    <string name="same_as_yesterday">Sama panjang dengan kemarin.</string>
+    <string name="hours_minutes">%1$d j %2$d mnt</string>
+    <string name="only_hours">%1$d j</string>
+    <string name="minutes_seconds">%1$d mnt %2$d dtk</string>
+    <string name="only_seconds">%1$d dtk</string>
+    <string name="add_city">Tambah kota</string>
+    <string name="remove">Hapus</string>
+    <string name="remove_city">Hapus %1$s?</string>
+    <string name="same_time">Waktu sama</string>
+    <string name="time_ahead">%1$s lebih cepat</string>
+    <string name="time_behind">%1$s lebih lambat</string>
+    <string name="yesterday">Kemarin</string>
+    <string name="too_many_cities">Anda dapat memiliki hingga 30 kota.</string>
+
+    <!-- Timer and stopwatch -->
+    <string name="channel_timer_ended">Timer selesai</string>
+    <string name="channel_timer_running">Timer berjalan</string>
+    <!-- On the Clock screen. The value is a time such as 10:00. -->
+    <string name="timer_start_with">%1$s, mulai</string>
+    <!-- For screen readers. First: Timer or Stopwatch. Second: Start, or a time. -->
+    <string name="tool_and_value">%1$s, %2$s</string>
+    <string name="timer_left">Timer, sisa %1$s</string>
+    <string name="open">Buka</string>
+    <string name="timer_set">Setel timer</string>
+    <string name="timer_ended">Waktu habis</string>
+    <string name="timer_until">Selesai pukul %1$s</string>
+    <string name="timer_paused">Dijeda, sisa %1$s</string>
+    <string name="timer_missed">Timer selesai pukul %1$s.</string>
+    <string name="delete_digit">Hapus angka terakhir</string>
+    <string name="plus_minute">+ 1 mnt</string>
+    <string name="start">Mulai</string>
+    <string name="stop">Berhenti</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="reset">Reset</string>
+    <string name="lap">Putaran</string>
+    <string name="lap_number">Putaran %1$d</string>
+
+    <!-- Below the time while an alarm rings, close to sunrise -->
+    <string name="sunrise_in">Matahari terbit %1$s lagi</string>
+    <string name="sunrise_ago">Matahari terbit %1$s yang lalu</string>
+    <string name="sunrise_now">Matahari sedang terbit</string>
+</resources>

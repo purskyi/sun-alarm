@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">鳴動中のアラーム</string>
+    <string name="channel_backup">予備のアラーム音</string>
+    <string name="channel_missed">逃したアラーム</string>
+    <string name="ringing_title">おはようございます</string>
+    <string name="ringing_title_plain">アラーム</string>
+    <string name="backup_text">アラームが鳴っています。タップして Sun Alarm を開きます。</string>
+    <string name="missed_title">逃したアラーム</string>
+    <string name="missed_overtaken">%1$s のアラームは鳴りませんでした。新しいタイムゾーンでは、すでにその時刻を過ぎていました。</string>
+    <string name="awake_question">起きていますか？</string>
+    <string name="awake_text">応答がない場合、%1$s にもう一度鳴ります。</string>
+    <string name="awake_yes">起きています</string>
+    <string name="evening_title">%1$s のアラームを確認してください</string>
+    <string name="evening_battery">電池残量は %1$d%% で、充電されていません。</string>
+    <string name="snooze_for">スヌーズ %1$d 分</string>
+    <string name="dismiss">停止</string>
+    <string name="slide_to_dismiss">スライドして停止</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">日の出 %1$s → アラーム %2$s</string>
+    <string name="sunrise_line_spoken">日の出 %1$s、アラーム %2$s、%3$s</string>
+    <string name="no_sunrise_line">%1$s → アラーム %2$s</string>
+    <string name="fallback_used">日の出がない日の時刻</string>
+    <string name="no_sunrise_line_spoken">%1$s、アラーム %2$s、%3$s</string>
+    <string name="polar_day">日の出なし（太陽が沈まない日）</string>
+    <string name="polar_night">日の出なし（太陽が昇らない日）</string>
+    <string name="no_place">位置が保存されていません</string>
+    <string name="min_before">%1$d 分前</string>
+    <string name="min_after">%1$d 分後</string>
+    <string name="at_sunrise">日の出の時刻</string>
+    <string name="min_before_sunrise">日の出の %1$d 分前</string>
+    <string name="min_after_sunrise">日の出の %1$d 分後</string>
+    <string name="limited_not_before">%1$s より前には鳴らさない</string>
+    <string name="limited_not_after">%1$s より後には鳴らさない</string>
+    <string name="today">今日</string>
+    <string name="tomorrow">明日</string>
+    <string name="day_and_time">%1$s %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">もう一度鳴ります</string>
+    <string name="again_snoozed">スヌーズ中</string>
+    <string name="again_no_answer">起きていると答えない場合</string>
+    <string name="kept_time">位置またはタイムゾーンが変わる前に設定</string>
+    <string name="next_alarm">次のアラーム: %1$s</string>
+    <string name="next_today">次のアラーム、今日</string>
+    <string name="next_tomorrow">次のアラーム、明日</string>
+    <string name="next_on">次のアラーム、%1$s</string>
+    <string name="sun_at">日の出 %1$s</string>
+    <string name="no_alarm_on">オンのアラームはありません</string>
+    <string name="add_alarm">アラームを追加</string>
+    <string name="settings">設定</string>
+    <string name="alarm_switch">%1$s のアラーム</string>
+    <string name="every_day">毎日</string>
+    <string name="weekdays">平日</string>
+    <string name="weekends">週末</string>
+    <string name="once">1 回のみ</string>
+    <string name="once_on">1 回のみ、%1$s</string>
+    <string name="fixed_line">固定時刻</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s、ほか %2$d 件</string>
+    <string name="problem_banner">アラームが鳴らない可能性があります。</string>
+    <string name="problem_notifications">通知がオフです。「スヌーズ」と「停止」が表示されません。</string>
+    <string name="problem_full_screen">アラームがロック画面の上に開かないことがあります。</string>
+    <string name="problem_exact">正確なアラームがオフです。アラームが遅れて鳴ることがあります。</string>
+    <string name="problem_dnd">サイレント モードがアラームを妨げています。</string>
+    <string name="problem_background">バックグラウンドでの使用が制限されています。アラームが止まることがあります。</string>
+    <string name="problem_storage">空き容量がほとんどありません。アラームの変更が失われることがあります。</string>
+    <string name="problem_next">アラームが予定されていません。</string>
+    <string name="volume_banner">アラームの音量がゼロです。音が聞こえません。</string>
+    <string name="travel_banner">タイムゾーンが変わりました。アラームは引き続き、保存した位置の日の出に合わせて鳴ります。</string>
+    <string name="travel_banner_place">タイムゾーンが変わりました。アラームは引き続き、%1$s の日の出に合わせて鳴ります。</string>
+    <string name="check">確認</string>
+    <string name="fix">修正</string>
+    <string name="update">更新</string>
+
+    <string name="off">オフ</string>
+    <string name="day_spoken">%1$s、アラーム %2$s、日の出 %3$s</string>
+    <string name="slide_sun">太陽をスライドして時刻を変更</string>
+    <string name="preview">プレビュー</string>
+    <string name="preview_silent">プレビュー、音なし</string>
+    <string name="earlier">5 分早く</string>
+    <string name="later">5 分遅く</string>
+    <string name="earlier_word">早く</string>
+    <string name="later_word">遅く</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">アラームを編集</string>
+    <string name="back">戻る</string>
+    <string name="save">保存</string>
+    <string name="save_question">このアラームを保存しますか？</string>
+    <string name="do_not_save">保存しない</string>
+    <string name="rings_today">今日 %1$s に鳴ります</string>
+    <string name="rings_tomorrow">明日 %1$s に鳴ります</string>
+    <string name="rings_on">%1$s %2$s に鳴ります</string>
+    <string name="alarm_deleted">アラームを削除しました</string>
+    <string name="delete">削除</string>
+    <string name="cancel">キャンセル</string>
+    <string name="ok">OK</string>
+    <string name="with_the_sun">太陽に合わせる</string>
+    <string name="at_a_time">固定時刻</string>
+    <string name="change_alarm_time">時刻を変更</string>
+    <string name="tap_time">%1$s、時刻をタップして変更</string>
+    <string name="sunrise_is_at">日の出は %1$s です</string>
+    <string name="rings_once">繰り返す曜日はありません。1 回だけ鳴り（%1$s）、その後自動でオフになります。</string>
+    <string name="label">ラベル</string>
+    <string name="no_label">なし</string>
+    <string name="edit_label">ラベルを編集</string>
+    <string name="label_why">アラームが鳴ると、ロック画面にも表示されます。</string>
+    <string name="choose_a_day">曜日を 1 つ以上選んでください。</string>
+    <string name="not_before">これより前には鳴らさない</string>
+    <string name="not_after">これより後には鳴らさない</string>
+    <string name="limits">制限</string>
+    <string name="limits_none">なし</string>
+    <string name="limits_between">%1$s～%2$s</string>
+    <string name="limits_conflict">「これより前には鳴らさない」は「これより後には鳴らさない」より早い時刻にしてください。</string>
+    <string name="change_time">変更: %1$s</string>
+    <string name="sound">音</string>
+    <string name="bundled_sound">日の出のチャイム</string>
+    <string name="phone_sound">このスマートフォンの音</string>
+    <string name="choose_sound">スマートフォンから選ぶ</string>
+    <string name="use_bundled">日の出のチャイムを使う</string>
+    <string name="music">ロッシーニ「ウィリアム・テル」</string>
+    <string name="use_music">ロッシーニ「ウィリアム・テル」を使う</string>
+    <string name="credits">音楽とライセンス</string>
+    <string name="music_changes">作曲: ジョアキーノ・ロッシーニ。繰り返し再生用に短くし、小さい音を大きくしています。</string>
+    <string name="sound_unreadable">この音は開けません。別の音を選んでください。</string>
+    <string name="fade_in">%1$d 秒かけて徐々に大きく</string>
+    <string name="fade_off">徐々に大きくせず、最初から最大音量</string>
+    <string name="fade_short">%1$d 秒で徐々に大きく</string>
+    <string name="fade_off_short">最初から最大音量</string>
+    <string name="vibrate">バイブレーション</string>
+    <string name="snooze">スヌーズ</string>
+    <string name="ring_limit">10 分間鳴ります。反応がなければ止まり、その日はもう鳴りません。</string>
+    <string name="wake_check">起きているか確認する</string>
+    <string name="wake_check_why">アラームを止めた 5 分後に確認します。応答がなければ、3 分後にもう一度だけ鳴ります。</string>
+    <string name="skip_ring">%1$s だけスキップ</string>
+    <string name="skips">%1$s をスキップします</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">スキップ・一時停止</string>
+    <string name="next_days">次の 5 日間</string>
+    <string name="sunrise_key">↑ 日の出</string>
+    <string name="skip_title">1 回だけスキップ</string>
+    <string name="skip_why">この回だけ鳴らしません。ほかの日はアラームがオンのままです。</string>
+    <string name="pause_title">すべてのアラームを一時停止</string>
+    <string name="pause_why">休暇のときに使います。この期間はアラームが鳴りません。ただし、1 日だけを指定したアラームは鳴ります。期間が終わると自動で再開します。最長 %1$d 日間まで一時停止できます。</string>
+    <string name="pause_from">最初の休止日</string>
+    <string name="pause_until">最後の休止日</string>
+    <string name="pause_first_ring">一時停止後の最初のアラーム: %1$s</string>
+    <string name="pause_start">%1$s まで一時停止</string>
+    <string name="pause_end">一時停止を終了</string>
+    <string name="paused">停止中</string>
+    <string name="paused_until">%1$s まで一時停止中</string>
+    <string name="pause_planned">一時停止の予定: %1$s～%2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">アラーム前の通知</string>
+    <string name="early_notice_why">1 時間前に音の出ない通知を出します。すでに起きている場合は、通知のボタンでその回だけスキップできます。操作にはスマートフォンのロック解除が必要です。</string>
+    <string name="early_title">もう起きましたか？</string>
+    <string name="early_text">%1$s にアラームが鳴ります。</string>
+    <string name="early_skip">この回をスキップ</string>
+    <string name="early_skipped">%1$s のアラームをスキップします</string>
+    <string name="early_status">もう起きましたか？アラームは %1$s です。</string>
+    <string name="skip">スキップ</string>
+    <string name="undo">元に戻す</string>
+    <string name="minutes_short">%1$d 分</string>
+    <string name="offset_slider">日の出の何分前または何分後か</string>
+
+    <!-- Place -->
+    <string name="location">位置</string>
+    <string name="location_why">Sun Alarm が日の出を計算するには、おおよその居場所が必要です。Android からおおよその位置を一度だけ受け取ります。位置は約 1 km 単位に丸められ、このスマートフォンの中にとどまり、バックグラウンドで読み取られることはありません。</string>
+    <string name="use_location">おおよその位置を使う</string>
+    <string name="update_location">今すぐ位置を更新</string>
+    <string name="locating">位置を探しています…</string>
+    <string name="choose_city">都市を選ぶ</string>
+    <string name="search_city">都市名か国名（英語）</string>
+    <string name="no_city_found">都市が見つかりません。Tokyo のように英語で入力してください。近くの大きな都市を試すか、座標を入力することもできます。</string>
+    <string name="enter_coordinates">座標を入力</string>
+    <string name="latitude">緯度（−90～90）</string>
+    <string name="longitude">経度（−180～180）</string>
+    <string name="coordinates_invalid">緯度は −90～90、経度は −180～180 の範囲で入力してください。</string>
+    <string name="place_approximate">おおよその位置（%1$s, %2$s）</string>
+    <string name="place_named">%1$s（%2$s, %3$s）</string>
+    <string name="place_manual">座標 %1$s, %2$s</string>
+    <string name="location_updated">位置を更新しました</string>
+    <string name="location_denied">位置情報が許可されていません。代わりに都市を選んでください。</string>
+    <string name="location_denied_kept">位置情報が許可されていません。保存済みの位置を引き続き使います。</string>
+    <string name="location_off">位置情報がオフです。代わりに都市を選んでください。</string>
+    <string name="location_off_kept">位置情報がオフです。保存済みの位置を引き続き使います。</string>
+    <string name="location_timeout">時間内に位置が見つかりませんでした。代わりに都市を選んでください。</string>
+    <string name="location_timeout_kept">時間内に位置が見つかりませんでした。保存済みの位置を引き続き使います。</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">太陽とともに目覚める</string>
+    <string name="setup_step">ステップ %1$d/%2$d</string>
+    <string name="setup_notifications">アラームの表示を許可</string>
+    <string name="setup_notifications_why">アラームが鳴ると、ロック画面にも通知が出て「スヌーズ」と「停止」のボタンが表示されます。通知がないと、アラームを止めにくくなることがあります。開始したタイマーも通知を使います。Sun Alarm がほかに通知するのは、アラームに問題があるときだけです。</string>
+    <string name="allow_notifications">通知を許可</string>
+    <string name="setup_full_screen_why">ロック画面の上にアラームを開くための許可も必要です。</string>
+    <string name="allow_full_screen">全画面アラームを許可</string>
+    <string name="not_now">後で</string>
+    <string name="setup_first">最初のアラーム</string>
+    <string name="setup_first_alarm">毎日、日の出の時刻に鳴ります。いつでも変更できます。</string>
+    <string name="next">次へ</string>
+    <string name="keep_it">このままにする</string>
+    <string name="change">変更</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">日の出がない日の時刻</string>
+    <string name="fallback_why">極北や極南のほか、位置が保存されていない間に使います。</string>
+    <string name="health_check">アラームの点検</string>
+    <string name="health_why">このスマートフォンにアラームを妨げるものがないか確認します。</string>
+    <string name="dark_mode">ダークモード</string>
+    <string name="dark_mode_why">アプリ全体、アラームが鳴る画面、ウィジェットに適用されます。</string>
+    <string name="look_system">システム</string>
+    <string name="look_light">ライト</string>
+    <string name="look_dark">ダーク</string>
+    <string name="extra_safety">さらに安心</string>
+    <string name="evening_check">夜の点検</string>
+    <string name="evening_check_why">アラームの 9 時間前にスマートフォンを点検します。音量ゼロや電池残量の低下など、アラームを妨げるものがあるときだけ通知します。</string>
+    <string name="loud">小さい音量を上げる</string>
+    <string name="loud_why" formatted="false">アラームが鳴っている間は音量を 70% まで上げ、その後元に戻します。</string>
+    <string name="privacy">プライバシー</string>
+    <string name="privacy_text">Sun Alarm はインターネットに接続できません。位置とアラームはこのスマートフォンの中にとどまり、バックアップにも含まれません。Android は次のアラームの時刻をこのスマートフォンのほかのアプリに表示します。</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="delete_data">自分のデータをすべて削除</string>
+    <string name="delete_data_question">すべてのアラーム、位置、タイマー、ストップウォッチ、都市、設定を削除しますか？この操作は元に戻せません。</string>
+    <string name="save_failed">保存できませんでした。スマートフォンに空き容量があるか確認してください。</string>
+    <string name="too_many_alarms">アラームは 50 件まで登録できます。</string>
+    <string name="no_screen">このスマートフォンにはその設定画面がありません。システムの設定で探してください。</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">問題ありません</string>
+    <plurals name="health_to_fix">
+        <item quantity="other">%1$d 件の修正が必要です</item>
+    </plurals>
+    <string name="status_ok">OK</string>
+    <string name="status_problem">問題あり</string>
+    <string name="health_notifications">通知</string>
+    <string name="health_notifications_ok">許可済み</string>
+    <string name="health_notifications_bad">オフです。「スヌーズ」と「停止」が表示されません。</string>
+    <string name="health_full_screen">全画面アラーム</string>
+    <string name="health_full_screen_ok">許可済み</string>
+    <string name="health_full_screen_bad">オフです。アラームは鳴りますが、通知しか表示されません。</string>
+    <string name="health_exact">正確なアラーム時刻</string>
+    <string name="health_exact_ok">許可済み</string>
+    <string name="health_exact_bad">オフです。アラームが遅れて鳴ることがあります。</string>
+    <string name="health_volume">アラームの音量</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">ゼロです。スマートフォンは振動するだけです。</string>
+    <string name="health_dnd">サイレント モード</string>
+    <string name="health_dnd_ok">アラームを妨げません</string>
+    <string name="health_dnd_bad">オンになっていて、アラームが消音されます。</string>
+    <string name="health_battery">電池の最適化</string>
+    <string name="health_battery_ok">Sun Alarm ではオフ</string>
+    <string name="health_battery_bad">オンです。電池を節約するためにアラームを止めるスマートフォンがあります。Sun Alarm を「制限なし」または「最適化しない」に設定してください。</string>
+    <string name="health_background">バックグラウンドでの使用</string>
+    <string name="health_background_ok">制限されていません</string>
+    <string name="health_background_bad">制限されています。アラームが止まることがあります。</string>
+    <string name="health_storage">空き容量</string>
+    <string name="health_storage_ok">十分です</string>
+    <string name="health_storage_bad">ほとんどありません。アラームの変更が失われることがあります。</string>
+    <string name="health_place">日の出の計算に使う位置</string>
+    <string name="health_place_ok">保存済み</string>
+    <string name="health_place_bad">ありません。太陽に合わせるアラームは、日の出がない日の時刻に鳴ります。</string>
+    <string name="health_next">次に予定されているアラーム</string>
+    <string name="health_next_none">オンのアラームはありません。アラームをオンにするか、追加してください。</string>
+    <string name="health_next_bad">予定されていません。「修正」をタップすると予定し直します。</string>
+    <string name="test_alarm">10 秒後にテストを鳴らす</string>
+    <string name="test_scheduled">今すぐ画面をロックしてください。10 秒後にテストが鳴ります。</string>
+</resources>

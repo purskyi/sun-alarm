@@ -12,6 +12,7 @@ import app.sunalarm.R
 import app.sunalarm.alarm.AlarmReceiver.Companion.carry
 import app.sunalarm.data.AppSettings
 import app.sunalarm.data.Loaded
+import app.sunalarm.data.LookStore
 import app.sunalarm.data.PhoneLogStore
 import app.sunalarm.data.PlanStore
 import app.sunalarm.data.SettingsStore
@@ -103,6 +104,7 @@ class AlarmScheduler(context: Context) {
         planStore.delete()
         settingsStore.delete()
         PhoneLogStore(context).delete()
+        LookStore(context).delete()
         SunWidget.refresh(context)
     }
 

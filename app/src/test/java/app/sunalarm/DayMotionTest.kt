@@ -11,7 +11,7 @@ import org.junit.Test
 class DayMotionTest {
     private val moments = (0..200).map { it / 200f }
 
-    private fun all(kind: Solstice) = moments.map { DayMotion.at(kind, it) }
+    private fun all(kind: Solstice, dark: Boolean = false) = moments.map { DayMotion.at(kind, it, dark) }
 
     @Test
     fun nothingJumps() {
@@ -23,7 +23,7 @@ class DayMotionTest {
 
     @Test
     fun onTheLongestDayTheSunEndsLargeAndHighAndTheGroundIsGone() {
-        val end = DayMotion.at(Solstice.LONGEST, 1f)
+        val end = DayMotion.at(Solstice.LONGEST, 1f, false)
         assertEquals(1f, end.fallen, 0f)
         assertEquals(0.5f, end.x, 0.01f)
         assertEquals(all(Solstice.LONGEST).maxOf { it.height }, end.height, 0.1f)
@@ -41,24 +41,27 @@ class DayMotionTest {
     @Test
     fun onEqualDaysTheSunStopsOnTheLineAndComesFromTheRightSide() {
         for (kind in listOf(Solstice.EQUAL_GETTING_LONGER, Solstice.EQUAL_GETTING_SHORTER)) {
-            assertEquals(0f, DayMotion.at(kind, 1f).height, 0f)
-            assertEquals(1f, DayMotion.at(kind, 1f).halves, 0f)
+            assertEquals(0f, DayMotion.at(kind, 1f, false).height, 0f)
+            assertEquals(1f, DayMotion.at(kind, 1f, false).halves, 0f)
         }
-        assertTrue(DayMotion.at(Solstice.EQUAL_GETTING_LONGER, 0.4f).height < 0)
-        assertTrue(DayMotion.at(Solstice.EQUAL_GETTING_SHORTER, 0.4f).height > 0)
+        assertTrue(DayMotion.at(Solstice.EQUAL_GETTING_LONGER, 0.4f, false).height < 0)
+        assertTrue(DayMotion.at(Solstice.EQUAL_GETTING_SHORTER, 0.4f, false).height > 0)
     }
 
     /** The words stand on the sky, and on the longest day also on the sun. */
     @Test
     fun theWordsCanAlwaysBeRead() {
-        for (kind in Solstice.entries) for (motion in all(kind)) {
-            assertTrue("$kind", SunColors.contrast(motion.colors.ink, motion.colors.sky) >= 4.5f)
+        for (dark in listOf(false, true)) {
+            for (kind in Solstice.entries) for (motion in all(kind, dark)) {
+                assertTrue("$kind $dark", SunColors.contrast(motion.colors.ink, motion.colors.sky) >= 4.5f)
+            }
+            // On equal days the text has the color of the beginning and stands in the light half.
+            val ink = DayMotion.at(Solstice.EQUAL_GETTING_LONGER, 0f, dark).colors.ink
+            assertTrue(SunColors.contrast(ink, DayMotion.day(dark).sky) >= 4.5f)
+            assertEquals(if (dark) Look.White else Look.Black, ink)
         }
-        val end = DayMotion.at(Solstice.LONGEST, 1f).colors
+        val end = DayMotion.at(Solstice.LONGEST, 1f, false).colors
         assertTrue(SunColors.contrast(end.ink, end.sun) >= 4.5f)
-        // On equal days the text has the color of the beginning and stands in the light half.
-        assertTrue(SunColors.contrast(DayMotion.at(Solstice.EQUAL_GETTING_LONGER, 0f).colors.ink, DayMotion.LIGHT.sky) >= 4.5f)
-        assertEquals(Look.Ink, DayMotion.at(Solstice.EQUAL_GETTING_LONGER, 0f).colors.ink)
     }
 
     @Test

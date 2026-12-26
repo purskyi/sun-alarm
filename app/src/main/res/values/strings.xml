@@ -212,6 +212,11 @@
     <string name="fallback_why">Used in the far north and south, and as long as no location is saved.</string>
     <string name="health_check">Alarm health check</string>
     <string name="health_why">See if anything on this phone could stop your alarm.</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="dark_mode_why">For the whole app, the ringing screen and the widget.</string>
+    <string name="look_system">System</string>
+    <string name="look_light">Light</string>
+    <string name="look_dark">Dark</string>
     <string name="extra_safety">Extra safety</string>
     <string name="evening_check">Evening check</string>
     <string name="evening_check_why">Looks at this phone 9 hours before the alarm. You get a notification only if something could stop it, such as zero volume or a low battery.</string>

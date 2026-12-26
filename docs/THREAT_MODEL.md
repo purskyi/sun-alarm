@@ -15,6 +15,7 @@ Short and practical. Sun Alarm is an offline alarm clock without accounts or a s
 | The running timer and the last time typed | Device-protected `timer.xml` | Needed to ring before the first unlock. Says nothing about the place |
 | Chosen cities, stopwatch and laps | Credential-protected `clock.xml` | The cities can hint at family, friends or work |
 | How late the last 7 alarms came, in seconds and without times, and the system version | Device-protected `phone_log.json` | Shows if the phone delays alarms. Ring times are left out, because they can hint at the location |
+| The choice between light and dark | Device-protected `look.txt` | The ringing screen needs it before the first unlock. Says nothing about the person |
 | Reserved space, no data | Device-protected `reserve` (64 KB) | Lets the app save an alarm when the storage is full |
 | The alarm itself | System alarm, `RingService` | A silent alarm is the worst failure of this app |
 

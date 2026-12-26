@@ -9,6 +9,8 @@ import app.sunalarm.alarm.Notifications
 import app.sunalarm.alarm.RingService
 import app.sunalarm.alarm.Upcoming
 import app.sunalarm.data.AppSettings
+import app.sunalarm.data.LookChoice
+import app.sunalarm.data.LookStore
 import app.sunalarm.data.SettingsStore
 import app.sunalarm.data.keepingSkip
 import app.sunalarm.data.valueOrNull
@@ -21,6 +23,7 @@ import app.sunalarm.health.PhoneNotice
 import app.sunalarm.health.PhoneWatch
 import app.sunalarm.location.LocationFinder
 import app.sunalarm.location.LocationResult
+import app.sunalarm.widget.SunWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,6 +47,7 @@ data class Message(val text: Int, val ringsAt: Instant? = null, val deleted: Ala
 data class UiState(
     val loaded: Boolean = false,
     val settings: AppSettings = AppSettings(),
+    val look: LookChoice = LookChoice.SYSTEM,
     val locating: Boolean = false,
     /** Shown once to the user. */
     val message: Message? = null,
@@ -60,9 +64,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val scheduler = AlarmScheduler(application)
     private val finder = LocationFinder(application)
     private val phone = PhoneWatch(application)
+    private val looks = LookStore(application)
     private val writes = Mutex()
     private var search: Job? = null
-    private val mutableState = MutableStateFlow(UiState())
+    private val mutableState = MutableStateFlow(UiState(look = looks.load()))
     val state: StateFlow<UiState> = mutableState.asStateFlow()
 
     /** The alarm on the edit screen. Kept here so that it survives rotation. */
@@ -187,6 +192,16 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun setLoud(on: Boolean) = change { it.copy(loud = on) }
 
     fun setEarlyNotice(on: Boolean) = change { it.copy(earlyNotice = on) }
+
+    fun setLook(choice: LookChoice) {
+        viewModelScope.launch {
+            writes.withLock {
+                val saved = withContext(Dispatchers.IO) { runCatching { looks.save(choice) }.isSuccess }
+                if (saved) mutableState.update { it.copy(look = choice) } else show(R.string.save_failed)
+            }
+            withContext(Dispatchers.IO) { SunWidget.refresh(getApplication()) }
+        }
+    }
 
     /** Null ends the pause at once. */
     fun setPause(pause: Pause?) = change { it.copy(pause = pause) }

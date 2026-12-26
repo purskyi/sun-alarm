@@ -1,0 +1,41 @@
+Política de privacidade do Sun Alarm
+
+Última atualização: 26 de dezembro de 2026
+
+Esta política de privacidade é do app Android Sun Alarm, feito por purskyi. O código-fonte está em https://github.com/purskyi/sun-alarm.
+
+Em resumo
+O Sun Alarm não coleta nem compartilha nada. Ele não tem acesso à internet, por isso não pode enviar seus dados a lugar nenhum. Não há conta, publicidade nem análise de uso.
+
+O que o app usa, apenas no seu celular
+
+Local. O Sun Alarm precisa saber mais ou menos onde você está para calcular a hora do nascer do sol. Se você permitir, o Android informa ao app uma posição aproximada. O app a lê quando você pede e de novo enquanto está aberto, se a posição salva tiver mais de 7 dias. Ele nunca lê seu local em segundo plano. A posição é arredondada para duas casas decimais, o que equivale a cerca de 1 km. Só a mais recente é mantida. Se o armazenamento do celular estiver cheio, uma cópia de segurança pode guardar a anterior até o próximo salvamento. Você também pode escolher uma cidade ou inserir coordenadas e nunca conceder a permissão de local.
+
+Alarmes e configurações. O app guarda os horários dos seus alarmes, o nome que você digita para um alarme, o som que você escolhe e suas configurações. O nome aparece quando o alarme toca, também na tela de bloqueio.
+
+Relógio, timer e cronômetro. O app guarda as cidades que você adiciona ao relógio, o timer, a duração do último timer, o cronômetro com suas voltas e o último dia em que mostrou a animação de um dia especial.
+
+Estado do celular. Para avisar sobre tudo que possa impedir um alarme, o app verifica itens como volume do alarme, Não perturbe, nível da bateria, restrições de bateria e espaço livre. Ele também lembra quantos segundos de atraso tiveram os últimos 7 alarmes, sem os horários deles, e a versão do sistema do celular, para perceber uma atualização. Quando você abre o app, ele pergunta ao Android se foi interrompido e quando toca o próximo alarme do celular, para perceber um alarme que se perdeu.
+
+Compartilhamento
+Não recebemos, coletamos, vendemos nem compartilhamos nenhum desses dados. O próprio Android pode mostrar o horário do seu próximo alarme a outros apps do celular, como faz com qualquer despertador. Se você adicionar o widget do Sun Alarm, o app da tela inicial mostra o horário do seu próximo alarme e do próximo nascer do sol. Ele não recebe seu local. Se você nos escrever no GitHub, sua mensagem será pública lá.
+
+Segurança
+Seu local, suas configurações, suas cidades e o cronômetro ficam no armazenamento privado do app, que o Android protege e criptografa. Eles não entram em backups nem em transferências para outro celular. Os próximos horários de alarme, os dias de uma pausa, as configurações de som e o timer ficam onde o app consegue lê-los antes do primeiro desbloqueio após uma reinicialização, para que o alarme e o timer ainda possam tocar. As anotações sobre alarmes atrasados, a versão do sistema, o último dia especial e sua escolha de modo claro ou escuro também ficam ali. Seu local não é guardado ali.
+
+Por quanto tempo os dados são mantidos e como excluí-los
+Os dados ficam no seu celular até que você os altere ou exclua. “Excluir todos os meus dados”, em Configurações, remove seus alarmes, local, configurações, cidades, timer, cronômetro e as anotações sobre alarmes atrasados e a versão do sistema. Desinstalar o app também os remove. Não temos nenhuma cópia, então não há nada para excluirmos.
+
+Permissões
+- Local aproximado: calcular o nascer do sol. Opcional.
+- Notificações e alarmes em tela cheia: mostrar Soneca e Desligar quando o alarme toca, mostrar um timer que você iniciou e avisar sobre problemas.
+- Alarmes exatos, execução na inicialização, serviço em primeiro plano, manter o celular ativo e vibração: tocar o alarme e o timer na hora, também após uma reinicialização, e continuar tocando com a tela desligada.
+
+Crianças
+O Sun Alarm não coleta dados de ninguém, inclusive de crianças.
+
+Alterações
+Se esta política mudar, a nova versão aparecerá aqui e no app com uma nova data.
+
+Contato
+Envie suas perguntas sobre privacidade em https://github.com/purskyi/sun-alarm/issues.

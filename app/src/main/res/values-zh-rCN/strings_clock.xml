@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The two main screens -->
+    <string name="tab_alarm">闹钟</string>
+    <string name="clock">时钟</string>
+    <string name="timer">计时器</string>
+    <string name="stopwatch">秒表</string>
+
+    <!-- Longest and shortest day -->
+    <string name="longest_day">一年中白天最长的一天</string>
+    <string name="shortest_day">一年中白天最短的一天</string>
+    <!-- In March and September. -->
+    <string name="equal_day">昼夜几乎等长</string>
+    <!-- Always 2 or more. -->
+    <string name="in_days">%1$d 天后</string>
+    <!-- First: Today, Tomorrow or In 3 days. Second: a date. -->
+    <string name="solstice_when">%1$s，%2$s。</string>
+    <string name="daylight_length">白昼时长：%1$s。</string>
+    <string name="daylight_all_day">太阳不会落下。</string>
+    <string name="daylight_none">太阳不会升起。</string>
+    <string name="days_get_shorter">从明天起，白天逐渐变短。</string>
+    <string name="days_get_longer">从明天起，白天逐渐变长。</string>
+    <string name="days_overtake_nights">白天开始比黑夜长。</string>
+    <string name="nights_overtake_days">黑夜开始比白天长。</string>
+    <!-- A button beside a special day. It plays a short animation. -->
+    <string name="watch">观看</string>
+    <string name="watch_again">再看一次</string>
+
+    <!-- Clock -->
+    <string name="now_and_date">现在，%1$s</string>
+    <string name="sunrise_and_sunset">日出 %1$s，日落 %2$s</string>
+    <string name="longer_than_yesterday">比昨天长 %1$s。</string>
+    <string name="shorter_than_yesterday">比昨天短 %1$s。</string>
+    <string name="same_as_yesterday">与昨天一样长。</string>
+    <string name="hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <string name="only_hours">%1$d 小时</string>
+    <string name="minutes_seconds">%1$d 分 %2$d 秒</string>
+    <string name="only_seconds">%1$d 秒</string>
+    <string name="add_city">添加城市</string>
+    <string name="remove">移除</string>
+    <string name="remove_city">要移除%1$s吗？</string>
+    <string name="same_time">时间相同</string>
+    <string name="time_ahead">早 %1$s</string>
+    <string name="time_behind">晚 %1$s</string>
+    <string name="yesterday">昨天</string>
+    <string name="too_many_cities">最多可以添加 30 个城市。</string>
+
+    <!-- Timer and stopwatch -->
+    <string name="channel_timer_ended">计时结束</string>
+    <string name="channel_timer_running">正在计时</string>
+    <!-- On the Clock screen. The value is a time such as 10:00. -->
+    <string name="timer_start_with">%1$s，开始</string>
+    <!-- For screen readers. First: Timer or Stopwatch. Second: Start, or a time. -->
+    <string name="tool_and_value">%1$s，%2$s</string>
+    <string name="timer_left">计时器，剩余 %1$s</string>
+    <string name="open">打开</string>
+    <string name="timer_set">设置计时器</string>
+    <string name="timer_ended">时间到</string>
+    <string name="timer_until">%1$s 结束</string>
+    <string name="timer_paused">已暂停，剩余 %1$s</string>
+    <string name="timer_missed">计时器已于 %1$s 结束。</string>
+    <string name="delete_digit">删除最后一位数字</string>
+    <string name="plus_minute">+ 1 分钟</string>
+    <string name="start">开始</string>
+    <string name="stop">停止</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="reset">重置</string>
+    <string name="lap">计次</string>
+    <string name="lap_number">计次 %1$d</string>
+
+    <!-- Below the time while an alarm rings, close to sunrise -->
+    <string name="sunrise_in">%1$s后日出</string>
+    <string name="sunrise_ago">%1$s前已日出</string>
+    <string name="sunrise_now">太阳正在升起</string>
+</resources>

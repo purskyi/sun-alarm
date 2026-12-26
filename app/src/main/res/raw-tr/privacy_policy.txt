@@ -1,0 +1,41 @@
+Sun Alarm gizlilik politikası
+
+Son güncelleme: 26 Aralık 2026
+
+Bu gizlilik politikası, purskyi tarafından yapılan Sun Alarm adlı Android uygulaması içindir. Kaynak kodu https://github.com/purskyi/sun-alarm adresindedir.
+
+Kısaca
+Sun Alarm hiçbir şey toplamaz ve hiçbir şey paylaşmaz. İnternet erişimi yoktur, bu yüzden verilerinizi hiçbir yere gönderemez. Hesap, reklam ve analiz yoktur.
+
+Uygulamanın yalnızca telefonunuzda kullandığı bilgiler
+
+Konum. Sun Alarm’ın gün doğumu saatini hesaplamak için yaklaşık olarak nerede olduğunuzu bilmesi gerekir. İzin verirseniz Android uygulamaya yaklaşık bir konum verir. Uygulama konumu siz istediğinizde, ayrıca kayıtlı konum 7 günden eskiyse uygulama açıkken yeniden okur. Konumunuzu asla arka planda okumaz. Konum iki ondalık basamağa, yani yaklaşık 1 km’ye yuvarlanır. Yalnızca en son konum saklanır. Telefonunuzun depolama alanı doluysa bir güvenlik kopyası, sonraki kayda kadar öncekini tutabilir. Bunun yerine bir şehir seçebilir veya koordinat girebilir ve konum iznini hiç vermeyebilirsiniz.
+
+Alarmlar ve ayarlar. Uygulama alarm saatlerinizi, bir alarm için yazdığınız adı, seçtiğiniz sesi ve ayarlarınızı saklar. Bu ad, alarmı çalarken gösterilir, kilit ekranında da.
+
+Saat, zamanlayıcı ve kronometre. Uygulama saate eklediğiniz şehirleri, zamanlayıcıyı, son zamanlayıcının süresini, turlarıyla birlikte kronometreyi ve özel bir günün animasyonunu gösterdiği son günü saklar.
+
+Telefon durumu. Alarmı durdurabilecek her şey hakkında sizi uyarmak için uygulama alarm sesi, Rahatsız Etmeyin, pil düzeyi, pil kısıtlamaları ve boş alan gibi ayarlara bakar. Ayrıca son 7 alarmın kaç saniye geç geldiğini, saatleri olmadan, ve bir güncellemeyi fark etmek için telefonun sistem sürümünü hatırlar. Uygulamayı açtığınızda, kaybolan bir alarmı fark etmek için Android’e uygulamanın durdurulup durdurulmadığını ve telefonun sonraki alarmının ne zaman çalacağını sorar.
+
+Paylaşım
+Bu verilerin hiçbirini almayız, toplamayız, satmayız veya paylaşmayız. Android, her çalar saatte olduğu gibi, sonraki alarmınızın saatini telefonunuzdaki diğer uygulamalara gösterebilir. Sun Alarm widget’ını eklerseniz ana ekran uygulamanız sonraki alarmınızın ve sonraki gün doğumunun saatini gösterir. Konumunuzu almaz. Bize GitHub üzerinden yazarsanız mesajınız orada herkese açık olur.
+
+Güvenlik
+Konumunuz, ayarlarınız, şehirleriniz ve kronometre, Android’in koruduğu ve şifrelediği uygulamaya özel depolama alanında tutulur. Yedeklere ve telefonlar arası aktarımlara dahil edilmezler. Sonraki çalma saatleri, duraklatma günleri, ses ayarları ve zamanlayıcı, yeniden başlatmadan sonra telefonun kilidini ilk kez açmanızdan önce uygulamanın okuyabileceği bir yerde tutulur, böylece alarm ve zamanlayıcı yine çalabilir. Geç gelen alarmlarla ilgili notlar, sistem sürümü, son özel gün ve açık ya da koyu tema seçiminiz de orada tutulur. Konumunuz orada saklanmaz.
+
+Veriler ne kadar süre tutulur ve nasıl silinir
+Veriler siz değiştirene veya silene kadar telefonunuzda kalır. Ayarlar’daki “Tüm verilerimi sil” düğmesi alarmlarınızı, konumunuzu, ayarlarınızı, şehirlerinizi, zamanlayıcıyı, kronometreyi, geç gelen alarmlarla ilgili notları ve sistem sürümünü kaldırır. Uygulamayı kaldırmak da bunları siler. Bizde kopya yoktur, bu yüzden sileceğimiz bir şey de yoktur.
+
+İzinler
+- Yaklaşık konum: gün doğumunu hesaplamak. İsteğe bağlı.
+- Bildirimler ve tam ekran alarmlar: alarm çaldığında Ertele ve Kapat düğmelerini göstermek, başlattığınız zamanlayıcıyı göstermek ve sizi sorunlar hakkında uyarmak.
+- Tam zamanlı alarmlar, başlangıçta çalışma, ön plan hizmeti, uyanık tutma ve titreşim: alarmı ve zamanlayıcıyı yeniden başlatmadan sonra da zamanında çalmak ve ekran kapalıyken çalmaya devam etmek.
+
+Çocuklar
+Sun Alarm, çocuklar dahil hiç kimseden veri toplamaz.
+
+Değişiklikler
+Bu politika değişirse yeni sürüm, yeni bir tarihle burada ve uygulamada yayımlanır.
+
+İletişim
+Gizlilikle ilgili sorularınızı https://github.com/purskyi/sun-alarm/issues adresinden sorabilirsiniz.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">Prossima sveglia e alba</string>
+    <string name="widget_description">Mostra quando suona la prossima sveglia e quando sorge il sole la prossima volta.</string>
+    <string name="widget_alarm">Sveglia %1$s</string>
+    <string name="widget_sunrise">Alba %1$s %2$s</string>
+    <string name="widget_no_sunrise">Nessuna alba</string>
+    <string name="widget_check">Controlla la sveglia</string>
+</resources>

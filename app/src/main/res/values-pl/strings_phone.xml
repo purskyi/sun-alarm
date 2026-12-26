@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">Budzik na %1$s dzwonił przez 10 minut, a potem przestał.</string>
+    <string name="missed_silent">Budzik na %1$s nie zadzwonił. Telefon mógł być wyłączony.</string>
+    <string name="missed_cut_off">Budzik na %1$s zaczął dzwonić, ale telefon go przerwał.</string>
+    <string name="missed_too_late">Budzik na %1$s nie zadzwonił. Telefon przekazał go z opóźnieniem ponad 3 godzin.</string>
+    <string name="late_title">Telefon zadzwonił za późno</string>
+    <string name="late_text">Budzik na %1$s spóźnił się o %2$d min. W Sun Alarm otwórz Ustawienia, Kontrola budzika, aby zobaczyć kroki dla swojego telefonu.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">Telefon usunął budzik. Jest już ustawiony ponownie.</string>
+    <string name="stopped_banner">Wymuszono zatrzymanie Sun Alarm, co usunęło budzik. Jest już ustawiony ponownie.</string>
+    <string name="updated_banner">Telefon został zaktualizowany. Sprawdź ponownie jego ustawienia baterii.</string>
+
+    <!-- Health check -->
+    <string name="health_last">Ostatni budzik, który dotarł</string>
+    <string name="health_last_ok">Na czas</string>
+    <string name="health_last_bad">%1$d min opóźnienia. Sprawdź ustawienia dla swojego telefonu.</string>
+    <string name="health_last_bad_count">%1$d min opóźnienia. Ostatnie budziki: %2$d, w tym spóźnione: %3$d. Sprawdź ustawienia dla swojego telefonu.</string>
+    <string name="health_unused">Wstrzymaj aktywność aplikacji, jeśli jest nieużywana</string>
+    <string name="health_unused_ok">Wyłączone dla Sun Alarm</string>
+    <string name="health_unused_bad">Włączone. Jeśli przez kilka miesięcy nikt nie używa Sun Alarm, Android może odebrać aplikacji uprawnienia i ją zatrzymać. Dotknij Napraw i wyłącz ten przełącznik. Jego nazwa może się trochę różnić.</string>
+    <string name="phone_steps_why">Wiele telefonów ma dodatkowe ustawienia baterii, których Sun Alarm nie widzi. Sprawdź je jeden raz.</string>
+    <string name="phone_steps_open">Ustawienia dla Twojego telefonu</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">Ustawienia dla Twojego telefonu</string>
+    <string name="phone_steps_setup">Niech telefon zachowa budzik</string>
+    <string name="phone_steps_intro">Niektóre telefony zatrzymują aplikacje, aby oszczędzać baterię. Sun Alarm nie widzi tych ustawień, dlatego sprawdź je jeden raz, a potem ponownie po dużej aktualizacji systemu. Jeśli nazwa na Twoim telefonie jest inna, poszukaj jej w ustawieniach telefonu.</string>
+    <string name="phone_steps_later">Możesz to zrobić teraz lub później. W Sun Alarm te kroki są zawsze w: Ustawienia, Kontrola budzika.</string>
+    <string name="phone_steps_last">Potem dotknij „Test budzika za 10 sekund” i zablokuj telefon. Ten test nie pokaże, co się dzieje po całej nocy, dlatego przez pierwsze dni miej drugi budzik.</string>
+    <string name="phone_other">Inny telefon</string>
+    <string name="open_never_sleeping">Otwórz „Aplikacje nigdy nieusypiane”</string>
+    <string name="open_autostart">Otwórz „Autostart”</string>
+    <string name="open_other_permissions">Otwórz „Inne uprawnienia”</string>
+    <string name="open_app_info">Otwórz informacje o aplikacji</string>
+    <string name="step_spoken">Krok %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel i inne telefony</string>
+
+    <string-array name="steps_samsung">
+        <item>Otwórz Ustawienia, Bateria, „Limity użycia w tle”. Na niektórych telefonach Bateria jest w „Konserwacja urządzenia i bateria” lub „Konserwacja urządzenia”.</item>
+        <item>Otwórz „Aplikacje nigdy nieusypiane” (lub „Aplikacje nigdy nieusypiane automatycznie”), dotknij + i dodaj Sun Alarm.</item>
+        <item>Sprawdź, czy Sun Alarm nie ma w „Aplikacje w trybie uśpienia” ani „Aplikacje w trybie głębokiego uśpienia”.</item>
+        <item>Otwórz Ustawienia, Aplikacje, Sun Alarm, Bateria i wybierz „Bez ograniczeń”.</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>Otwórz Ustawienia, Aplikacje, Zarządzaj aplikacjami, Sun Alarm. Włącz „Autostart”. Na niektórych telefonach jest w Ustawienia, Aplikacje, Uprawnienia, „Autostart w tle”.</item>
+        <item>Na stronie Sun Alarm otwórz „Oszczędzanie baterii” (może się nazywać „Bateria” lub „Zasilanie”) i wybierz „Brak ograniczeń”.</item>
+        <item>Otwórz „Inne uprawnienia”. Zezwól na „Wyświetlanie na ekranie blokady” i „Otwieranie nowych okien podczas działania w tle” (lub „Wyświetlanie wyskakujących okienek podczas działania w tle”), jeśli je widzisz.</item>
+        <item>Wyłącz „Wstrzymaj aktywność aplikacji, jeśli jest nieużywana”.</item>
+        <item>W ostatnich aplikacjach przytrzymaj kartę Sun Alarm i dotknij kłódki.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>Otwórz Ustawienia, Aplikacje, Zarządzanie aplikacjami, Sun Alarm, Zużycie baterii. Jeśli tego tam nie ma, wyszukaj w Ustawieniach „Zarządzanie baterią aplikacji”.</item>
+        <item>Włącz „Zezwalaj na aktywność w tle”.</item>
+        <item>Włącz „Zezwalaj na automatyczne uruchamianie”, jeśli to widzisz.</item>
+        <item>Wróć i wyłącz „Wstrzymaj aktywność aplikacji, jeśli jest nieużywana”.</item>
+        <item>W ostatnich aplikacjach otwórz menu na karcie Sun Alarm i dotknij „Zablokuj”.</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>Otwórz Ustawienia, Bateria, „Zarządzanie zużyciem energii w tle” (lub „Wysokie zużycie energii w tle”). Zezwól na to dla Sun Alarm.</item>
+        <item>Wyszukaj w Ustawieniach „Autostart” i włącz go dla Sun Alarm.</item>
+        <item>Przytrzymaj ikonę Sun Alarm, otwórz Informacje o aplikacji, Uprawnienia. Zezwól na „Wyświetlanie na ekranie blokady” i „Wyskakujące okienka w tle”, jeśli je widzisz.</item>
+        <item>W ostatnich aplikacjach zablokuj Sun Alarm kłódką.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>Wyszukaj w Ustawieniach „Uruchamianie aplikacji” (lub „Uruchamianie”) i znajdź Sun Alarm.</item>
+        <item>Wyłącz „Zarządzaj automatycznie”.</item>
+        <item>W oknie, które się otworzy, włącz „Automatyczne uruchamianie”, „Uruchamianie pośrednie” i „Działanie w tle”.</item>
+        <item>W ostatnich aplikacjach przesuń Sun Alarm w dół, aby zablokować kartę.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>Otwórz Ustawienia, Zarządzanie aplikacjami, Lista aplikacji, Sun Alarm, Bateria i wybierz „Bez ograniczeń”.</item>
+        <item>Otwórz Phone Master, Narzędzia, Zarządzanie autostartem i zezwól na Sun Alarm.</item>
+        <item>W ostatnich aplikacjach zablokuj Sun Alarm kłódką.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>Otwórz Ustawienia, Aplikacje, Sun Alarm, Zużycie baterii przez aplikację i wybierz „Bez ograniczeń”.</item>
+        <item>Na stronie Sun Alarm wyłącz „Wstrzymaj aktywność aplikacji, jeśli jest nieużywana”.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">下一个闹钟和日出</string>
+    <string name="widget_description">显示下一个闹钟的响铃时间和下一次日出的时间。</string>
+    <string name="widget_alarm">闹钟 %1$s</string>
+    <string name="widget_sunrise">日出 %1$s %2$s</string>
+    <string name="widget_no_sunrise">无日出</string>
+    <string name="widget_check">请检查闹钟</string>
+</resources>

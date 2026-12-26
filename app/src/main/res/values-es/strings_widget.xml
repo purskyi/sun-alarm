@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">Próxima alarma y amanecer</string>
+    <string name="widget_description">Muestra cuándo suena la próxima alarma y cuándo sale el sol la próxima vez.</string>
+    <string name="widget_alarm">Alarma %1$s</string>
+    <string name="widget_sunrise">Amanecer %1$s %2$s</string>
+    <string name="widget_no_sunrise">Sin amanecer</string>
+    <string name="widget_check">Revisa la alarma</string>
+</resources>

@@ -1,0 +1,41 @@
+Kebijakan privasi Sun Alarm
+
+Terakhir diperbarui: 26 Desember 2026
+
+Kebijakan privasi ini berlaku untuk aplikasi Android Sun Alarm, buatan purskyi. Kode sumbernya ada di https://github.com/purskyi/sun-alarm.
+
+Singkatnya
+Sun Alarm tidak mengumpulkan dan tidak membagikan apa pun. Aplikasi ini tidak memiliki akses internet, jadi tidak dapat mengirim data Anda ke mana pun. Tidak ada akun, iklan, maupun analitik.
+
+Yang dipakai aplikasi, hanya di ponsel Anda
+
+Lokasi. Sun Alarm perlu tahu kira-kira di mana Anda berada untuk menghitung waktu matahari terbit. Jika Anda mengizinkannya, Android memberikan perkiraan posisi kepada aplikasi. Aplikasi membacanya saat Anda meminta, dan sekali lagi saat aplikasi terbuka jika posisi tersimpan berusia lebih dari 7 hari. Aplikasi tidak pernah membaca lokasi Anda di latar belakang. Posisi dibulatkan ke dua angka desimal, yaitu sekitar 1 km. Hanya posisi terbaru yang disimpan. Jika penyimpanan ponsel penuh, salinan pengaman dapat menyimpan posisi sebelumnya hingga penyimpanan berikutnya. Anda juga dapat memilih kota atau memasukkan koordinat dan tidak pernah memberikan izin lokasi.
+
+Alarm dan setelan. Aplikasi menyimpan waktu alarm, label yang Anda ketik untuk alarm, suara yang Anda pilih, dan setelan Anda. Label ditampilkan saat alarmnya berbunyi, juga di layar kunci.
+
+Jam, timer, dan stopwatch. Aplikasi menyimpan kota yang Anda tambahkan ke jam, timer, durasi timer terakhir, stopwatch beserta putarannya, dan hari terakhir saat aplikasi memutar animasi hari istimewa.
+
+Status ponsel. Untuk memperingatkan Anda tentang apa pun yang dapat menghentikan alarm, aplikasi memeriksa setelan seperti volume alarm, Jangan Ganggu, tingkat baterai, pembatasan baterai, dan ruang kosong. Aplikasi juga mengingat berapa detik keterlambatan 7 alarm terakhir, tanpa waktunya, dan versi sistem ponsel, untuk mengetahui adanya pembaruan. Saat Anda membuka aplikasi, aplikasi bertanya kepada Android apakah aplikasi dihentikan dan kapan alarm ponsel berikutnya berbunyi, untuk mengetahui alarm yang hilang.
+
+Pembagian data
+Kami tidak menerima, mengumpulkan, menjual, atau membagikan data ini. Android sendiri dapat menampilkan waktu alarm berikutnya kepada aplikasi lain di ponsel Anda, seperti pada setiap jam alarm. Jika Anda menambahkan widget Sun Alarm, aplikasi layar utama menampilkan waktu alarm berikutnya dan matahari terbit berikutnya. Aplikasi itu tidak menerima lokasi Anda. Jika Anda menulis kepada kami di GitHub, pesan Anda bersifat publik di sana.
+
+Keamanan
+Lokasi, setelan, kota, dan stopwatch Anda disimpan di penyimpanan pribadi aplikasi, yang dilindungi dan dienkripsi oleh Android. Semuanya tidak disertakan dalam cadangan dan transfer ke ponsel lain. Waktu alarm berikutnya, hari-hari jeda, setelan suara, dan timer disimpan di tempat yang dapat dibaca aplikasi sebelum Anda pertama kali membuka kunci ponsel setelah dimulai ulang, sehingga alarm dan timer tetap dapat berbunyi. Catatan tentang alarm yang terlambat, versi sistem, hari istimewa terakhir, dan pilihan mode terang atau gelap Anda juga disimpan di sana. Lokasi Anda tidak disimpan di sana.
+
+Berapa lama data disimpan dan cara menghapusnya
+Data tetap di ponsel sampai Anda mengubah atau menghapusnya. “Hapus semua data saya” di Setelan menghapus alarm, lokasi, setelan, kota, timer, stopwatch, serta catatan tentang alarm yang terlambat dan versi sistem. Mencopot pemasangan aplikasi juga menghapusnya. Kami tidak memiliki salinan, jadi tidak ada yang perlu kami hapus.
+
+Izin
+- Perkiraan lokasi: menghitung waktu matahari terbit. Opsional.
+- Notifikasi dan alarm layar penuh: menampilkan Tunda dan Matikan saat alarm berbunyi, menampilkan timer yang Anda mulai, dan memperingatkan Anda tentang masalah.
+- Alarm yang tepat, berjalan saat ponsel dinyalakan, layanan latar depan, menjaga ponsel tetap aktif, dan getaran: membunyikan alarm dan timer tepat waktu, juga setelah dimulai ulang, dan terus berbunyi saat layar mati.
+
+Anak-anak
+Sun Alarm tidak mengumpulkan data dari siapa pun, termasuk anak-anak.
+
+Perubahan
+Jika kebijakan ini berubah, versi baru akan muncul di sini dan di aplikasi dengan tanggal baru.
+
+Kontak
+Ajukan pertanyaan tentang privasi di https://github.com/purskyi/sun-alarm/issues.

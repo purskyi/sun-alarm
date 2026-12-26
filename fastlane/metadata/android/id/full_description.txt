@@ -1,0 +1,15 @@
+Sun Alarm membangunkan Anda mengikuti matahari, bukan pada waktu yang tetap. Pilih berapa lama sebelum atau sesudah matahari terbit Anda ingin bangun, dan alarm akan bergeser bersama matahari setiap hari.
+
+<b>Cukup atur sekali</b>
+<ul><li>Geser matahari ke waktu mana pun dari 2 jam sebelum hingga 2 jam sesudah matahari terbit</li><li>Lihat waktu matahari terbit dan alarm Anda berdampingan</li><li>Tetapkan batas, misalnya paling awal 6:30</li><li>Tambahkan beberapa alarm, masing-masing dengan hari, suara, getaran, dan waktu tunda sendiri</li><li>Lewati satu pagi tanpa mengubah yang lain</li></ul>
+
+<b>Bangun dengan lembut</b>
+<ul><li>Suara naik perlahan, dan gambar matahari terbit di layar</li><li>Bangun dengan Rossini, lonceng, atau suara dari ponsel Anda</li><li>Minta pemeriksaan bahwa Anda benar-benar sudah bangun</li></ul>
+
+<b>Dibuat untuk berbunyi</b>
+<ul><li>Berbunyi tepat waktu saat ponsel dalam mode tidur, dan setelah dimulai ulang</li><li>Pemeriksaan alarm menunjukkan apa yang dapat menghentikan alarm dan cara memperbaikinya</li><li>Pemeriksaan malam memperingatkan Anda tentang masalah seperti volume nol atau baterai lemah</li></ul>
+
+<b>Privat</b>
+<ul><li>Bekerja sepenuhnya offline dan tidak memiliki izin internet</li><li>Tanpa akun, tanpa iklan, tanpa analitik, tanpa Layanan Google Play</li><li>Hanya memakai perkiraan lokasi Anda, atau kota yang Anda pilih</li></ul>
+
+Memerlukan Android 13 atau yang lebih baru. Beberapa ponsel membatasi aplikasi untuk menghemat baterai, jadi jalankan tes di pemeriksaan alarm sebelum Anda mengandalkan Sun Alarm.

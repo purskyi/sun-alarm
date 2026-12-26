@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">다음 알람과 일출</string>
+    <string name="widget_description">다음 알람이 울리는 시간과 다음 일출 시간을 보여 줍니다.</string>
+    <string name="widget_alarm">알람 %1$s</string>
+    <string name="widget_sunrise">일출 %1$s %2$s</string>
+    <string name="widget_no_sunrise">일출 없음</string>
+    <string name="widget_check">알람을 확인하세요</string>
+</resources>

@@ -75,7 +75,8 @@ fun SetupScreen(
     var step by rememberSaveable { mutableIntStateOf(1) }
     val steps = if (maker.stopsApps) 4 else 3
     BackHandler(step > 1) { step-- }
-    val colors = SunColors.at((step - 1) * 30f)
+    val colors = SunColors.at((step - 1) * 30f, Look.dark)
+    NavigationIcons(white = Look.dark)
     val scroll = rememberScrollState()
     LaunchedEffect(step) { scroll.scrollTo(0) }
 
@@ -97,7 +98,7 @@ fun SetupScreen(
                                 else -> R.string.phone_steps_setup
                             },
                         ),
-                        Modifier.padding(top = 8.dp).semantics { heading() }, colors.ink,
+                        Modifier.fillMaxWidth().padding(top = 8.dp).semantics { heading() }, colors.ink,
                         style = MaterialTheme.typography.headlineMedium,
                     )
                 }
@@ -135,7 +136,7 @@ private fun FirstAlarm(place: Place?, fallbackTime: LocalTime) {
     val now by currentTime()
     val alarm = Alarm(id = 1)
     val ring = remember(place, now, zone) { AlarmCalculator.upcoming(alarm, now, place, zone, fallbackTime, 1, pause = null).first() }
-    Text(formatDayAndTime(context, ring.trigger, zone), Modifier.testTag("first_alarm"), style = MaterialTheme.typography.headlineMedium)
+    Text(formatDayAndTime(context, ring.trigger, zone), Modifier.fillMaxWidth().testTag("first_alarm"), style = MaterialTheme.typography.headlineMedium)
     if (ring.sunrise == null) Text(spokenLine(context, alarm, ring, zone)) else Text(stringResource(R.string.setup_first_alarm))
 }
 

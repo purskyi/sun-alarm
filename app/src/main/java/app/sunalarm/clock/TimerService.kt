@@ -147,7 +147,8 @@ class TimerService : Service() {
         main.removeCallbacksAndMessages(null)
         wakeLock?.takeIf { it.isHeld }?.release()
         wakeLock = null
-        closeScreen()
+        // An alarm closes the screen itself, see showAlarmInstead.
+        if (!alarmFollows) closeScreen()
         stopForeground(STOP_FOREGROUND_REMOVE)
         if (!alarmFollows) runCatching { Notifications.timerEnded(this) }
     }
@@ -173,6 +174,9 @@ class TimerService : Service() {
 
         /** Sent only inside this app, so that the screen of the timer closes. */
         const val ACTION_ENDED = "app.sunalarm.timer.ENDED"
+
+        /** What the screen of the alarm needs to know, when an alarm is the reason. */
+        const val EXTRA_ALARM = "alarm"
         private val ENDING = setOf(ACTION_STOP, ACTION_PLUS, ACTION_SILENCE)
         private const val FADE_MS = 3_000L
         private val VIBRATION = longArrayOf(0, 300, 200, 300, 1_200)
@@ -207,6 +211,13 @@ class TimerService : Service() {
             service.finish(alarmFollows = true)
             service.stopSelf(service.lastStart)
         }
+
+        /**
+         * The screen of the timer has turned the phone on, and then Android shows an alarm only as a small notification.
+         * So that screen opens the one of the alarm in its place. Nothing happens when it is not open.
+         */
+        fun showAlarmInstead(context: Context, alarm: Intent) =
+            context.sendBroadcast(Intent(ACTION_ENDED).setPackage(context.packageName).putExtra(EXTRA_ALARM, alarm.extras))
 
         /** Does nothing when it is not ringing. */
         fun silence(context: Context) {

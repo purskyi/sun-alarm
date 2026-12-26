@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">울리는 알람</string>
+    <string name="channel_backup">예비 알람 소리</string>
+    <string name="channel_missed">놓친 알람</string>
+    <string name="ringing_title">좋은 아침이에요</string>
+    <string name="ringing_title_plain">알람</string>
+    <string name="backup_text">알람이 울리고 있습니다. 탭하여 Sun Alarm을 여세요.</string>
+    <string name="missed_title">놓친 알람</string>
+    <string name="missed_overtaken">%1$s 알람이 울리지 않았습니다. 새 시간대에서는 이미 지난 시간이었습니다.</string>
+    <string name="awake_question">일어나셨나요?</string>
+    <string name="awake_text">응답하지 않으면 %1$s에 다시 울립니다.</string>
+    <string name="awake_yes">일어났어요</string>
+    <string name="evening_title">%1$s 알람을 확인하세요</string>
+    <string name="evening_battery">배터리가 %1$d%%이고 충전 중이 아닙니다.</string>
+    <string name="snooze_for">%1$d분 뒤 다시 알림</string>
+    <string name="dismiss">끄기</string>
+    <string name="slide_to_dismiss">밀어서 끄기</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">일출 %1$s → 알람 %2$s</string>
+    <string name="sunrise_line_spoken">일출 %1$s, 알람 %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → 알람 %2$s</string>
+    <string name="fallback_used">해가 뜨지 않는 날의 시간</string>
+    <string name="no_sunrise_line_spoken">%1$s, 알람 %2$s, %3$s</string>
+    <string name="polar_day">일출 없음, 해가 지지 않음</string>
+    <string name="polar_night">일출 없음, 해가 뜨지 않음</string>
+    <string name="no_place">저장된 위치 없음</string>
+    <string name="min_before">%1$d분 전</string>
+    <string name="min_after">%1$d분 후</string>
+    <string name="at_sunrise">일출 시</string>
+    <string name="min_before_sunrise">일출 %1$d분 전</string>
+    <string name="min_after_sunrise">일출 %1$d분 후</string>
+    <string name="limited_not_before">%1$s 이전에는 울리지 않음</string>
+    <string name="limited_not_after">%1$s 이후에는 울리지 않음</string>
+    <string name="today">오늘</string>
+    <string name="tomorrow">내일</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">다시 울림</string>
+    <string name="again_snoozed">다시 알림 대기 중</string>
+    <string name="again_no_answer">일어났다고 답하지 않으면</string>
+    <string name="kept_time">위치나 시간대가 바뀌기 전에 예약됨</string>
+    <string name="next_alarm">다음 알람: %1$s</string>
+    <string name="next_today">다음 알람, 오늘</string>
+    <string name="next_tomorrow">다음 알람, 내일</string>
+    <string name="next_on">다음 알람, %1$s</string>
+    <string name="sun_at">일출 %1$s</string>
+    <string name="no_alarm_on">켜진 알람 없음</string>
+    <string name="add_alarm">알람 추가</string>
+    <string name="settings">설정</string>
+    <string name="alarm_switch">%1$s 알람</string>
+    <string name="every_day">매일</string>
+    <string name="weekdays">평일</string>
+    <string name="weekends">주말</string>
+    <string name="once">한 번</string>
+    <string name="once_on">한 번, %1$s</string>
+    <string name="fixed_line">고정 시간</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s 외 %2$d개</string>
+    <string name="problem_banner">알람을 막을 수 있는 문제가 있습니다.</string>
+    <string name="problem_notifications">알림이 꺼져 있습니다. ‘다시 알림’과 ‘끄기’가 보이지 않습니다.</string>
+    <string name="problem_full_screen">알람이 잠금 화면 위에 열리지 않을 수 있습니다.</string>
+    <string name="problem_exact">정확한 알람이 꺼져 있습니다. 알람이 늦게 울릴 수 있습니다.</string>
+    <string name="problem_dnd">방해 금지 모드가 알람을 차단합니다.</string>
+    <string name="problem_background">백그라운드 사용이 제한되어 있습니다. 알람이 중지될 수 있습니다.</string>
+    <string name="problem_storage">저장 공간이 거의 찼습니다. 알람 변경 내용이 사라질 수 있습니다.</string>
+    <string name="problem_next">알람이 예약되지 않았습니다.</string>
+    <string name="volume_banner">알람 음량이 0입니다. 알람 소리가 들리지 않습니다.</string>
+    <string name="travel_banner">시간대가 바뀌었습니다. 알람은 계속 저장된 위치의 일출을 따릅니다.</string>
+    <string name="travel_banner_place">시간대가 바뀌었습니다. 알람은 계속 다음 위치의 일출을 따릅니다: %1$s.</string>
+    <string name="check">확인</string>
+    <string name="fix">해결</string>
+    <string name="update">업데이트</string>
+
+    <string name="off">꺼짐</string>
+    <string name="day_spoken">%1$s, 알람 %2$s, 일출 %3$s</string>
+    <string name="slide_sun">해를 밀어 시간을 바꾸세요</string>
+    <string name="preview">미리보기</string>
+    <string name="preview_silent">미리보기, 소리 없음</string>
+    <string name="earlier">5분 일찍</string>
+    <string name="later">5분 늦게</string>
+    <string name="earlier_word">더 일찍</string>
+    <string name="later_word">더 늦게</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">알람 수정</string>
+    <string name="back">뒤로</string>
+    <string name="save">저장</string>
+    <string name="save_question">이 알람을 저장할까요?</string>
+    <string name="do_not_save">저장 안 함</string>
+    <string name="rings_today">오늘 %1$s에 울림</string>
+    <string name="rings_tomorrow">내일 %1$s에 울림</string>
+    <string name="rings_on">%1$s %2$s에 울림</string>
+    <string name="alarm_deleted">알람 삭제됨</string>
+    <string name="delete">삭제</string>
+    <string name="cancel">취소</string>
+    <string name="ok">확인</string>
+    <string name="with_the_sun">해를 따라</string>
+    <string name="at_a_time">고정 시간</string>
+    <string name="change_alarm_time">시간 변경</string>
+    <string name="tap_time">%1$s, 변경하려면 시간을 탭하세요</string>
+    <string name="sunrise_is_at">일출은 %1$s입니다</string>
+    <string name="rings_once">반복 요일이 없습니다. 한 번 울린 뒤(%1$s) 저절로 꺼집니다.</string>
+    <string name="label">이름</string>
+    <string name="no_label">없음</string>
+    <string name="edit_label">이름 편집</string>
+    <string name="label_why">알람이 울릴 때 잠금 화면에도 표시됩니다.</string>
+    <string name="choose_a_day">요일을 하나 이상 선택하세요.</string>
+    <string name="not_before">이 시간 이전에는 울리지 않음</string>
+    <string name="not_after">이 시간 이후에는 울리지 않음</string>
+    <string name="limits">제한</string>
+    <string name="limits_none">없음</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">‘이전에는 울리지 않음’ 시간은 ‘이후에는 울리지 않음’ 시간보다 빨라야 합니다.</string>
+    <string name="change_time">변경: %1$s</string>
+    <string name="sound">소리</string>
+    <string name="bundled_sound">일출 종소리</string>
+    <string name="phone_sound">이 휴대전화의 소리</string>
+    <string name="choose_sound">휴대전화에서 선택</string>
+    <string name="use_bundled">일출 종소리 사용</string>
+    <string name="music">로시니, ‘윌리엄 텔’</string>
+    <string name="use_music">로시니, ‘윌리엄 텔’ 사용</string>
+    <string name="credits">음악 및 라이선스</string>
+    <string name="music_changes">작곡: 조아키노 로시니. 반복 재생할 수 있도록 줄이고 작은 음을 키웠습니다.</string>
+    <string name="sound_unreadable">이 소리를 열 수 없습니다. 다른 소리를 선택하세요.</string>
+    <string name="fade_in">%1$d초 동안 점점 커짐</string>
+    <string name="fade_off">점점 커지지 않고 바로 최대 음량</string>
+    <string name="fade_short">%1$d초 동안 커짐</string>
+    <string name="fade_off_short">바로 최대 음량</string>
+    <string name="vibrate">진동</string>
+    <string name="snooze">다시 알림</string>
+    <string name="ring_limit">10분 동안 울립니다. 반응이 없으면 멈추고 그날은 다시 울리지 않습니다.</string>
+    <string name="wake_check">일어났는지 묻기</string>
+    <string name="wake_check_why">알람을 끄고 5분 뒤에 물어봅니다. 응답이 없으면 3분 뒤에 한 번 더 울립니다.</string>
+    <string name="skip_ring">%1$s만 건너뛰기</string>
+    <string name="skips">%1$s 건너뜀</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">건너뛰기 또는 일시중지</string>
+    <string name="next_days">다음 5일</string>
+    <string name="sunrise_key">↑ 일출</string>
+    <string name="skip_title">한 번 건너뛰기</string>
+    <string name="skip_why">이번 알람만 건너뜁니다. 다른 날에는 알람이 계속 켜져 있습니다.</string>
+    <string name="pause_title">모든 알람 일시중지</string>
+    <string name="pause_why">휴가 때 사용하세요. 이 기간에는 하루만 지정한 알람을 빼고 알람이 울리지 않습니다. 그 뒤에는 저절로 다시 울립니다. 최대 %1$d일까지 일시중지할 수 있습니다.</string>
+    <string name="pause_from">조용한 첫날</string>
+    <string name="pause_until">조용한 마지막 날</string>
+    <string name="pause_first_ring">일시중지 후 첫 알람: %1$s</string>
+    <string name="pause_start">%1$s까지 일시중지</string>
+    <string name="pause_end">일시중지 끝내기</string>
+    <string name="paused">중지됨</string>
+    <string name="paused_until">%1$s까지 일시중지됨</string>
+    <string name="pause_planned">예정된 일시중지: %1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">알람 전 알림</string>
+    <string name="early_notice_why">한 시간 전에 소리 없는 알림을 보냅니다. 이미 일어났다면 알림의 버튼으로 그 알람만 건너뛸 수 있습니다. 이때 휴대전화 잠금이 풀려 있어야 합니다.</string>
+    <string name="early_title">벌써 일어나셨나요?</string>
+    <string name="early_text">알람이 %1$s에 울립니다.</string>
+    <string name="early_skip">이번 알람 건너뛰기</string>
+    <string name="early_skipped">%1$s 알람을 건너뜁니다</string>
+    <string name="early_status">벌써 일어나셨나요? 알람 시간은 %1$s입니다.</string>
+    <string name="skip">건너뛰기</string>
+    <string name="undo">실행 취소</string>
+    <string name="minutes_short">%1$d분</string>
+    <string name="offset_slider">일출 전 또는 후의 분</string>
+
+    <!-- Place -->
+    <string name="location">위치</string>
+    <string name="location_why">Sun Alarm이 일출 시간을 계산하려면 대략적인 위치를 알아야 합니다. Android가 대략적인 위치를 한 번만 제공합니다. 위치는 약 1km 단위로 반올림되어 이 휴대전화에만 남으며 백그라운드에서는 절대 읽지 않습니다.</string>
+    <string name="use_location">내 대략적인 위치 사용</string>
+    <string name="update_location">지금 위치 업데이트</string>
+    <string name="locating">위치를 찾는 중…</string>
+    <string name="choose_city">도시 선택</string>
+    <string name="search_city">도시나 국가를 영어로 검색</string>
+    <string name="no_city_found">도시를 찾을 수 없습니다. Seoul처럼 영어로 입력하세요. 가까운 큰 도시를 찾아보거나 좌표를 입력할 수도 있습니다.</string>
+    <string name="enter_coordinates">좌표 입력</string>
+    <string name="latitude">위도 (−90~90)</string>
+    <string name="longitude">경도 (−180~180)</string>
+    <string name="coordinates_invalid">위도는 −90~90, 경도는 −180~180 사이로 입력하세요.</string>
+    <string name="place_approximate">대략적인 위치 (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">좌표 %1$s, %2$s</string>
+    <string name="location_updated">위치가 업데이트됨</string>
+    <string name="location_denied">위치 권한이 없습니다. 대신 도시를 선택하세요.</string>
+    <string name="location_denied_kept">위치 권한이 없습니다. 저장된 위치를 계속 사용합니다.</string>
+    <string name="location_off">위치 서비스가 꺼져 있습니다. 대신 도시를 선택하세요.</string>
+    <string name="location_off_kept">위치 서비스가 꺼져 있습니다. 저장된 위치를 계속 사용합니다.</string>
+    <string name="location_timeout">제시간에 위치를 찾지 못했습니다. 대신 도시를 선택하세요.</string>
+    <string name="location_timeout_kept">제시간에 위치를 찾지 못했습니다. 저장된 위치를 계속 사용합니다.</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">해와 함께 일어나세요</string>
+    <string name="setup_step">%2$d단계 중 %1$d단계</string>
+    <string name="setup_notifications">알람이 표시되도록 허용</string>
+    <string name="setup_notifications_why">알람이 울리면 잠금 화면에서도 알림에 ‘다시 알림’과 ‘끄기’ 버튼이 표시됩니다. 알림이 없으면 알람을 끄기 어려울 수 있습니다. 시작한 타이머도 알림을 사용합니다. Sun Alarm은 알람에 문제가 있을 때를 빼고 그 밖의 알림을 보내지 않습니다.</string>
+    <string name="allow_notifications">알림 허용</string>
+    <string name="setup_full_screen_why">잠금 화면 위에 알람을 열려면 휴대전화에 권한도 필요합니다.</string>
+    <string name="allow_full_screen">전체 화면 알람 허용</string>
+    <string name="not_now">나중에</string>
+    <string name="setup_first">첫 알람</string>
+    <string name="setup_first_alarm">매일 일출 시에 울립니다. 언제든지 바꿀 수 있습니다.</string>
+    <string name="next">다음</string>
+    <string name="keep_it">그대로 두기</string>
+    <string name="change">변경</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">해가 뜨지 않는 날의 시간</string>
+    <string name="fallback_why">극북과 극남 지역에서, 그리고 저장된 위치가 없는 동안 사용합니다.</string>
+    <string name="health_check">알람 점검</string>
+    <string name="health_why">이 휴대전화에 알람을 막을 수 있는 문제가 있는지 확인하세요.</string>
+    <string name="dark_mode">다크 모드</string>
+    <string name="dark_mode_why">앱 전체, 알람이 울리는 화면, 위젯에 적용됩니다.</string>
+    <string name="look_system">시스템</string>
+    <string name="look_light">라이트</string>
+    <string name="look_dark">다크</string>
+    <string name="extra_safety">추가 안전장치</string>
+    <string name="evening_check">저녁 점검</string>
+    <string name="evening_check_why">알람 9시간 전에 휴대전화를 점검합니다. 음량이 0이거나 배터리가 부족한 경우처럼 알람을 막을 수 있는 문제가 있을 때만 알림을 받습니다.</string>
+    <string name="loud">낮은 음량 높이기</string>
+    <string name="loud_why" formatted="false">알람이 울리는 동안 알람 음량을 70%까지 높였다가 다시 낮춥니다.</string>
+    <string name="privacy">개인정보 보호</string>
+    <string name="privacy_text">Sun Alarm은 인터넷에 접속할 수 없습니다. 위치와 알람은 이 휴대전화에만 남으며 백업에 포함되지 않습니다. Android는 이 휴대전화의 다른 앱에 다음 알람 시간을 표시합니다.</string>
+    <string name="privacy_policy">개인정보 처리방침</string>
+    <string name="delete_data">내 데이터 모두 삭제</string>
+    <string name="delete_data_question">모든 알람, 위치, 타이머, 스톱워치, 도시, 설정을 삭제할까요? 이 작업은 취소할 수 없습니다.</string>
+    <string name="save_failed">저장할 수 없습니다. 휴대전화에 여유 공간이 있는지 확인하세요.</string>
+    <string name="too_many_alarms">알람은 최대 50개까지 만들 수 있습니다.</string>
+    <string name="no_screen">이 휴대전화에는 해당 설정 화면이 없습니다. 시스템 설정에서 찾아보세요.</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">모두 정상입니다</string>
+    <plurals name="health_to_fix">
+        <item quantity="other">해결할 문제 %1$d개</item>
+    </plurals>
+    <string name="status_ok">정상</string>
+    <string name="status_problem">문제 있음</string>
+    <string name="health_notifications">알림</string>
+    <string name="health_notifications_ok">허용됨</string>
+    <string name="health_notifications_bad">꺼져 있습니다. ‘다시 알림’과 ‘끄기’가 보이지 않습니다.</string>
+    <string name="health_full_screen">전체 화면 알람</string>
+    <string name="health_full_screen_ok">허용됨</string>
+    <string name="health_full_screen_bad">꺼져 있습니다. 알람은 울리지만 알림만 표시됩니다.</string>
+    <string name="health_exact">정확한 알람 시간</string>
+    <string name="health_exact_ok">허용됨</string>
+    <string name="health_exact_bad">꺼져 있습니다. 알람이 늦게 울릴 수 있습니다.</string>
+    <string name="health_volume">알람 음량</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">0입니다. 휴대전화가 진동만 합니다.</string>
+    <string name="health_dnd">방해 금지 모드</string>
+    <string name="health_dnd_ok">알람을 차단하지 않음</string>
+    <string name="health_dnd_bad">켜져 있으며 알람을 무음으로 만듭니다.</string>
+    <string name="health_battery">배터리 최적화</string>
+    <string name="health_battery_ok">Sun Alarm에 대해 꺼짐</string>
+    <string name="health_battery_bad">켜져 있습니다. 일부 휴대전화는 배터리를 아끼려고 알람을 중지합니다. Sun Alarm을 ‘제한 없음’ 또는 ‘최적화하지 않음’으로 설정하세요.</string>
+    <string name="health_background">백그라운드 사용</string>
+    <string name="health_background_ok">제한되지 않음</string>
+    <string name="health_background_bad">제한됨. 알람이 중지될 수 있습니다.</string>
+    <string name="health_storage">여유 저장공간</string>
+    <string name="health_storage_ok">충분함</string>
+    <string name="health_storage_bad">거의 가득 찼습니다. 알람 변경 내용이 사라질 수 있습니다.</string>
+    <string name="health_place">일출 계산용 위치</string>
+    <string name="health_place_ok">저장됨</string>
+    <string name="health_place_bad">없습니다. 해를 따르는 알람은 해가 뜨지 않는 날의 시간에 울립니다.</string>
+    <string name="health_next">다음 예약된 알람</string>
+    <string name="health_next_none">켜진 알람이 없습니다. 알람을 켜거나 추가하세요.</string>
+    <string name="health_next_bad">예약되지 않았습니다. 다시 예약하려면 ‘해결’을 탭하세요.</string>
+    <string name="test_alarm">10초 뒤 테스트 울리기</string>
+    <string name="test_scheduled">지금 휴대전화를 잠그세요. 10초 뒤에 테스트가 울립니다.</string>
+</resources>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">Der Wecker um %1$s hat 10 Minuten geklingelt und dann aufgehört.</string>
+    <string name="missed_silent">Der Wecker um %1$s hat nicht geklingelt. Vielleicht war das Telefon aus.</string>
+    <string name="missed_cut_off">Der Wecker um %1$s hat angefangen zu klingeln, aber das Telefon hat ihn unterbrochen.</string>
+    <string name="missed_too_late">Der Wecker um %1$s hat nicht geklingelt. Das Telefon hat ihn mehr als 3 Stunden zu spät zugestellt.</string>
+    <string name="late_title">Dein Telefon hat zu spät geklingelt</string>
+    <string name="late_text">Der Wecker um %1$s kam %2$d Min. zu spät. Öffne in Sun Alarm „Einstellungen“, „Wecker-Check“, um die Schritte für dein Telefon zu sehen.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">Dein Telefon hatte deinen Wecker entfernt. Er ist wieder gestellt.</string>
+    <string name="stopped_banner">Das Beenden von Sun Alarm wurde erzwungen. Dadurch ging dein Wecker verloren. Er ist wieder gestellt.</string>
+    <string name="updated_banner">Dein Telefon wurde aktualisiert. Prüfe seine Akku-Einstellungen noch einmal.</string>
+
+    <!-- Health check -->
+    <string name="health_last">Letzter Wecker, der ankam</string>
+    <string name="health_last_ok">Pünktlich</string>
+    <string name="health_last_bad">%1$d Min. zu spät. Prüfe die Einstellungen für dein Telefon.</string>
+    <string name="health_last_bad_count">%1$d Min. zu spät. Letzte Wecker: %2$d, davon verspätet: %3$d. Prüfe die Einstellungen für dein Telefon.</string>
+    <string name="health_unused">App-Aktivität bei Nichtnutzung pausieren</string>
+    <string name="health_unused_ok">Aus für Sun Alarm</string>
+    <string name="health_unused_bad">An. Wenn Sun Alarm einige Monate nicht genutzt wird, kann Android der App die Berechtigungen entziehen und sie stoppen. Tippe auf „Beheben“ und schalte diesen Schalter aus. Er kann etwas anders heißen.</string>
+    <string name="phone_steps_why">Viele Telefone haben zusätzliche Akku-Einstellungen, die Sun Alarm nicht sehen kann. Bitte prüfe sie einmal.</string>
+    <string name="phone_steps_open">Einstellungen für dein Telefon</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">Einstellungen für dein Telefon</string>
+    <string name="phone_steps_setup">Damit das Telefon deinen Wecker behält</string>
+    <string name="phone_steps_intro">Manche Telefone stoppen Apps, um Akku zu sparen. Sun Alarm kann diese Einstellungen nicht sehen. Bitte prüfe sie deshalb einmal, und nach einem großen Systemupdate noch einmal. Wenn ein Name auf deinem Telefon anders ist, suche in den Einstellungen des Telefons danach.</string>
+    <string name="phone_steps_later">Das geht jetzt oder später. In Sun Alarm findest du die Schritte immer unter „Einstellungen“, „Wecker-Check“.</string>
+    <string name="phone_steps_last">Tippe dann auf „Test in 10 Sekunden klingeln lassen“ und sperre das Telefon. Dieser Test kann nicht zeigen, was nach einer ganzen Nacht passiert. Stelle also in den ersten Tagen noch einen zweiten Wecker.</string>
+    <string name="phone_other">Anderes Telefon</string>
+    <string name="open_never_sleeping">„Apps, die nie im Standby sind“ öffnen</string>
+    <string name="open_autostart">„Autostart“ öffnen</string>
+    <string name="open_other_permissions">„Andere Berechtigungen“ öffnen</string>
+    <string name="open_app_info">App-Info öffnen</string>
+    <string name="step_spoken">Schritt %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel und andere Telefone</string>
+
+    <string-array name="steps_samsung">
+        <item>Öffne Einstellungen, Akku, „Grenzen der Hintergrundnutzung“. Auf manchen Telefonen findest du Akku unter „Akku und Gerätewartung“ oder „Gerätewartung“.</item>
+        <item>Öffne „Apps, die nie im Standby sind“ (oder „Apps, die nie automatisch in den Standby gehen“), tippe auf + und füge Sun Alarm hinzu.</item>
+        <item>Prüfe, dass Sun Alarm nicht unter „Apps im Standby“ oder „Apps im Tiefschlaf“ steht.</item>
+        <item>Öffne Einstellungen, Apps, Sun Alarm, Akku und wähle „Uneingeschränkt“.</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>Öffne Einstellungen, Apps, Apps verwalten, Sun Alarm. Schalte „Autostart“ ein. Auf manchen Telefonen findest du ihn unter Einstellungen, Apps, Berechtigungen, „Autostart im Hintergrund“.</item>
+        <item>Öffne auf der Seite von Sun Alarm „Energiesparmodus“ (der Punkt kann auch „Akku“ oder „Energie“ heißen) und wähle „Keine Beschränkungen“.</item>
+        <item>Öffne „Andere Berechtigungen“. Erlaube „Auf Sperrbildschirm anzeigen“ und „Neue Fenster öffnen, während die App im Hintergrund ausgeführt wird“ (oder „Pop-up-Fenster anzeigen, während die App im Hintergrund ausgeführt wird“), falls du sie siehst.</item>
+        <item>Schalte „App-Aktivität bei Nichtnutzung pausieren“ aus.</item>
+        <item>Halte in den zuletzt verwendeten Apps die Karte von Sun Alarm gedrückt und tippe auf das Schloss.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>Öffne Einstellungen, Apps, App-Verwaltung, Sun Alarm, Akkunutzung. Wenn es dort nicht ist, suche in den Einstellungen nach „App-Akkuverwaltung“.</item>
+        <item>Schalte „Hintergrundaktivität zulassen“ ein.</item>
+        <item>Schalte „Autostart zulassen“ ein, falls du es siehst.</item>
+        <item>Geh zurück und schalte „App-Aktivität bei Nichtnutzung pausieren“ aus.</item>
+        <item>Öffne in den zuletzt verwendeten Apps das Menü auf der Karte von Sun Alarm und tippe auf „Sperren“.</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>Öffne Einstellungen, Akku, „Verwaltung des Stromverbrauchs im Hintergrund“ (oder „Hoher Stromverbrauch im Hintergrund“). Erlaube ihn für Sun Alarm.</item>
+        <item>Suche in den Einstellungen nach „Autostart“ und schalte ihn für Sun Alarm ein.</item>
+        <item>Halte das Symbol von Sun Alarm gedrückt und öffne App-Info, Berechtigungen. Erlaube „Auf Sperrbildschirm anzeigen“ und „Pop-ups im Hintergrund“, falls du sie siehst.</item>
+        <item>Sperre Sun Alarm in den zuletzt verwendeten Apps.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>Suche in den Einstellungen nach „App-Start“ (oder „Starten“) und finde Sun Alarm.</item>
+        <item>Schalte „Automatisch verwalten“ aus.</item>
+        <item>Schalte im Fenster, das sich öffnet, „Autostart“, „Sekundärer Start“ und „Im Hintergrund ausführen“ ein.</item>
+        <item>Wische in den zuletzt verwendeten Apps auf Sun Alarm nach unten, um die App zu sperren.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>Öffne Einstellungen, App-Verwaltung, App-Liste, Sun Alarm, Akku und wähle „Uneingeschränkt“.</item>
+        <item>Öffne Phone Master, Toolbox, Autostart-Verwaltung und erlaube Sun Alarm.</item>
+        <item>Sperre Sun Alarm in den zuletzt verwendeten Apps.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>Öffne Einstellungen, Apps, Sun Alarm, Akkunutzung der App und wähle „Uneingeschränkt“.</item>
+        <item>Schalte auf der Seite von Sun Alarm „App-Aktivität bei Nichtnutzung pausieren“ aus.</item>
+    </string-array>
+</resources>

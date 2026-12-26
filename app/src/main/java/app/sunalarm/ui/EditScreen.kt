@@ -94,7 +94,7 @@ fun EditScreen(
         AlarmCalculator.upcoming(forTime, now, settings.place, zone, settings.fallbackTime, 1, pause = settings.pause).first()
     }
     // The sun and the sky show the hour at which the alarm would ring.
-    val colors = SunColors.at(editSky(alarm, settings, now, zone))
+    val colors = SunColors.at(editSky(alarm, settings, now, zone), Look.dark)
     var askingTime by rememberSaveable { mutableStateOf(false) }
     var askingSave by rememberSaveable { mutableStateOf(false) }
     // One group of settings at a time, so the form stays short.
@@ -136,7 +136,7 @@ fun EditScreen(
                 // Screen readers already know the sun as a slider.
                 Text(
                     stringResource(R.string.slide_sun), Modifier.align(Alignment.BottomCenter).padding(12.dp).clearAndSetSemantics { }, colors.ink,
-                    style = MaterialTheme.typography.titleSmall,
+                    textAlign = TextAlign.Center, style = MaterialTheme.typography.titleSmall,
                 )
             }
         },
@@ -181,12 +181,26 @@ fun EditScreen(
         },
     ) {
         Column(Modifier.padding(horizontal = Look.Margin).padding(top = 10.dp, bottom = 24.dp)) {
-            Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Pill(stringResource(R.string.with_the_sun), alarm.fixedTime == null, { onChange(alarm.copy(fixedTime = null)) }, Modifier.weight(1f))
+            val withSun: @Composable (Modifier) -> Unit = {
+                Pill(stringResource(R.string.with_the_sun), alarm.fixedTime == null, { onChange(alarm.copy(fixedTime = null)) }, it)
+            }
+            val atTime: @Composable (Modifier) -> Unit = {
                 Pill(
                     stringResource(R.string.at_a_time), alarm.fixedTime != null,
-                    { if (alarm.fixedTime == null) onChange(alarm.copy(fixedTime = LocalTime.of(7, 0))) }, Modifier.weight(1f).testTag("at_a_time"),
+                    { if (alarm.fixedTime == null) onChange(alarm.copy(fixedTime = LocalTime.of(7, 0))) }, it.testTag("at_a_time"),
                 )
+            }
+            // Large text gets the full width, one below the other.
+            if (LocalDensity.current.fontScale > 1.3f) {
+                Column(Modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    withSun(Modifier.fillMaxWidth())
+                    atTime(Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    withSun(Modifier.weight(1f))
+                    atTime(Modifier.weight(1f))
+                }
             }
             if (alarm.fixedTime == null) {
                 OffsetButtons(alarm) { setOffset(it.toFloat()) }

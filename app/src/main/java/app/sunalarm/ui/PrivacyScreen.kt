@@ -33,14 +33,14 @@ fun PrivacyScreen(onBack: () -> Unit) {
     }
 }
 
-/** The policy file is plain text: the title first, then short headings without a full stop, and paragraphs. */
+/** The policy file is plain text: the title first, then short headings without a full stop of any language, and paragraphs. */
 class PolicyText(val title: String, val lines: List<Line>) {
     data class Line(val text: String, val heading: Boolean)
 
     companion object {
         fun parse(text: String): PolicyText {
             val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
-            return PolicyText(lines.first(), lines.drop(1).map { Line(it, heading = it.none { c -> c in ".:" }) })
+            return PolicyText(lines.first(), lines.drop(1).map { Line(it, heading = it.none { c -> c in ".:。：।" }) })
         }
     }
 }

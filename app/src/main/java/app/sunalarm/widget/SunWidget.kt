@@ -1,5 +1,6 @@
 package app.sunalarm.widget
 
+import androidx.compose.ui.graphics.Color
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -8,6 +9,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.os.Bundle
 import android.util.SizeF
 import android.view.View
@@ -16,15 +18,17 @@ import androidx.compose.ui.graphics.toArgb
 import app.sunalarm.MainActivity
 import app.sunalarm.R
 import app.sunalarm.alarm.AlarmScheduler
+import app.sunalarm.data.LookChoice
+import app.sunalarm.data.LookStore
 import app.sunalarm.data.SettingsStore
 import app.sunalarm.ui.SunColors
+import app.sunalarm.ui.dateFormat
 import app.sunalarm.ui.formatTime
 import app.sunalarm.ui.locale
 import app.sunalarm.ui.shortDate
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 
 /**
@@ -126,8 +130,15 @@ class SunWidget : AppWidgetProvider() {
     }
 }
 
-/** Turns the facts into words and pictures for the launcher. */
-internal class WidgetViews(private val context: Context, private val facts: WidgetFacts) {
+/**
+ * Turns the facts into words and pictures for the launcher. When the [look] follows the phone, both the light and the dark
+ * version go along and the launcher shows the right one. The app is not told when the phone changes between them.
+ */
+internal class WidgetViews(
+    private val context: Context,
+    private val facts: WidgetFacts,
+    private val look: LookChoice = LookStore(context).load(),
+) {
     private val zone = ZoneId.systemDefault()
     private val words = words()
 
@@ -174,7 +185,7 @@ internal class WidgetViews(private val context: Context, private val facts: Widg
 
     private fun longDate(date: LocalDate): String {
         val locale = locale(context)
-        return DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale).format(date)
+        return dateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale).format(date)
     }
 
     fun pictures(sizes: List<SizeF>): RemoteViews {
@@ -183,27 +194,38 @@ internal class WidgetViews(private val context: Context, private val facts: Widg
         val layouts = sizes.associateWith { painter.layout(it, words, facts.fromSunrise) }
         val screen = metrics.widthPixels.toLong() * metrics.heightPixels
         val scale = metrics.density *
-            WidgetLayout.pictureScale(layouts.values.map { it.width to it.height }, metrics.density, screen)
+            WidgetLayout.pictureScale(layouts.values.map { it.width to it.height }, metrics.density, screen, if (look == LookChoice.SYSTEM) 2 else 1)
         val views = layouts.mapValues { (_, layout) ->
-            views().apply { setImageViewBitmap(R.id.widget_picture, painter.paint(layout, facts.fromSunrise, scale)) }
+            views().apply {
+                if (look == LookChoice.SYSTEM) {
+                    val (light, dark) = listOf(false, true).map { Icon.createWithBitmap(painter.paint(layout, facts.fromSunrise, scale, it)) }
+                    setIcon(R.id.widget_picture, "setImageIcon", light, dark)
+                } else {
+                    setImageViewBitmap(R.id.widget_picture, painter.paint(layout, facts.fromSunrise, scale, look == LookChoice.DARK))
+                }
+            }
         }
         return views.values.singleOrNull() ?: RemoteViews(views)
     }
 
     /** Plain text in the font of the phone, if the picture cannot be made. */
     fun wordsOnly(): RemoteViews = views().apply {
-        val ink = SunColors.at(facts.fromSunrise).ink.toArgb()
         setViewVisibility(R.id.widget_picture, View.GONE)
         setViewVisibility(R.id.widget_words, View.VISIBLE)
         mapOf(R.id.widget_label to words.label, R.id.widget_big to words.big, R.id.widget_sunrise to words.sunrise).forEach { (id, text) ->
             setTextViewText(id, text)
-            setTextColor(id, ink)
+            color(id, "setTextColor") { it.ink }
             setViewVisibility(id, if (text.isEmpty()) View.GONE else View.VISIBLE)
         }
     }
 
+    private fun RemoteViews.color(id: Int, method: String, part: (SunColors) -> Color) {
+        val (light, dark) = listOf(false, true).map { part(SunColors.at(facts.fromSunrise, look.isDark(phoneIsDark = it))).toArgb() }
+        setColorInt(id, method, light, dark)
+    }
+
     private fun views() = RemoteViews(context.packageName, R.layout.sun_widget).apply {
-        setInt(android.R.id.background, "setBackgroundColor", SunColors.at(facts.fromSunrise).sky.toArgb())
+        color(android.R.id.background, "setBackgroundColor") { it.sky }
         setContentDescription(android.R.id.background, spoken())
         val open = Intent(context, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

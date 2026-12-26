@@ -1,0 +1,15 @@
+Sun Alarm ti sveglia con il sole, non a un’ora fissa. Scegli quanto prima o dopo l’alba vuoi alzarti e la sveglia si sposta con il sole ogni giorno.
+
+<b>Impostala una volta sola</b>
+<ul><li>Sposta il sole su qualsiasi momento da 2 ore prima a 2 ore dopo l’alba</li><li>Vedi l’alba e l’ora della sveglia una accanto all’altra</li><li>Imposta un limite, per esempio mai prima delle 6:30</li><li>Aggiungi più sveglie, ognuna con i suoi giorni, suono, vibrazione e tempo per posticipare</li><li>Salta una mattina senza cambiare le altre</li></ul>
+
+<b>Svegliati con dolcezza</b>
+<ul><li>Il suono aumenta gradualmente e un sole disegnato sorge sullo schermo</li><li>Svegliati con Rossini, con le campanelle o con un suono del tuo telefono</li><li>Chiedi un controllo per sapere se sei davvero in piedi</li></ul>
+
+<b>Fatta per suonare</b>
+<ul><li>Suona in orario mentre il telefono è in standby e dopo un riavvio</li><li>Il controllo della sveglia mostra che cosa potrebbe bloccarla e come rimediare</li><li>Un controllo serale ti avvisa di problemi come il volume a zero o la batteria scarica</li></ul>
+
+<b>Privata</b>
+<ul><li>Funziona completamente offline e non ha l’autorizzazione a usare Internet</li><li>Nessun account, nessuna pubblicità, nessuna analisi, nessun Google Play Services</li><li>Usa solo la tua posizione approssimativa o una città che scegli tu</li></ul>
+
+Richiede Android 13 o versioni successive. Alcuni telefoni limitano le app per risparmiare batteria, quindi fai la prova nel controllo della sveglia prima di affidarti a Sun Alarm.

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The two main screens -->
+    <string name="tab_alarm">알람</string>
+    <string name="clock">시계</string>
+    <string name="timer">타이머</string>
+    <string name="stopwatch">스톱워치</string>
+
+    <!-- Longest and shortest day -->
+    <string name="longest_day">일 년 중 낮이 가장 긴 날</string>
+    <string name="shortest_day">일 년 중 낮이 가장 짧은 날</string>
+    <!-- In March and September. -->
+    <string name="equal_day">낮과 밤의 길이가 거의 같습니다</string>
+    <!-- Always 2 or more. -->
+    <string name="in_days">%1$d일 후</string>
+    <!-- First: Today, Tomorrow or In 3 days. Second: a date. -->
+    <string name="solstice_when">%1$s, %2$s.</string>
+    <string name="daylight_length">낮 길이: %1$s.</string>
+    <string name="daylight_all_day">해가 지지 않습니다.</string>
+    <string name="daylight_none">해가 뜨지 않습니다.</string>
+    <string name="days_get_shorter">내일부터 낮이 짧아집니다.</string>
+    <string name="days_get_longer">내일부터 낮이 길어집니다.</string>
+    <string name="days_overtake_nights">낮이 밤보다 길어지고 있습니다.</string>
+    <string name="nights_overtake_days">밤이 낮보다 길어지고 있습니다.</string>
+    <!-- A button beside a special day. It plays a short animation. -->
+    <string name="watch">보기</string>
+    <string name="watch_again">다시 보기</string>
+
+    <!-- Clock -->
+    <string name="now_and_date">지금, %1$s</string>
+    <string name="sunrise_and_sunset">일출 %1$s, 일몰 %2$s</string>
+    <string name="longer_than_yesterday">어제보다 %1$s 깁니다.</string>
+    <string name="shorter_than_yesterday">어제보다 %1$s 짧습니다.</string>
+    <string name="same_as_yesterday">어제와 같습니다.</string>
+    <string name="hours_minutes">%1$d시간 %2$d분</string>
+    <string name="only_hours">%1$d시간</string>
+    <string name="minutes_seconds">%1$d분 %2$d초</string>
+    <string name="only_seconds">%1$d초</string>
+    <string name="add_city">도시 추가</string>
+    <string name="remove">삭제</string>
+    <string name="remove_city">%1$s 도시를 삭제할까요?</string>
+    <string name="same_time">같은 시간</string>
+    <string name="time_ahead">%1$s 빠름</string>
+    <string name="time_behind">%1$s 느림</string>
+    <string name="yesterday">어제</string>
+    <string name="too_many_cities">도시는 최대 30개까지 추가할 수 있습니다.</string>
+
+    <!-- Timer and stopwatch -->
+    <string name="channel_timer_ended">타이머 종료</string>
+    <string name="channel_timer_running">실행 중인 타이머</string>
+    <!-- On the Clock screen. The value is a time such as 10:00. -->
+    <string name="timer_start_with">%1$s, 시작</string>
+    <!-- For screen readers. First: Timer or Stopwatch. Second: Start, or a time. -->
+    <string name="tool_and_value">%1$s, %2$s</string>
+    <string name="timer_left">타이머, %1$s 남음</string>
+    <string name="open">열기</string>
+    <string name="timer_set">타이머 설정</string>
+    <string name="timer_ended">시간이 다 됐습니다</string>
+    <string name="timer_until">%1$s에 종료</string>
+    <string name="timer_paused">일시중지됨, %1$s 남음</string>
+    <string name="timer_missed">타이머가 %1$s에 끝났습니다.</string>
+    <string name="delete_digit">마지막 숫자 삭제</string>
+    <string name="plus_minute">+ 1분</string>
+    <string name="start">시작</string>
+    <string name="stop">중지</string>
+    <string name="pause">일시중지</string>
+    <string name="resume">계속</string>
+    <string name="reset">초기화</string>
+    <string name="lap">랩</string>
+    <string name="lap_number">랩 %1$d</string>
+
+    <!-- Below the time while an alarm rings, close to sunrise -->
+    <string name="sunrise_in">일출까지 %1$s</string>
+    <string name="sunrise_ago">일출 후 %1$s</string>
+    <string name="sunrise_now">지금 해가 뜨고 있습니다</string>
+</resources>

@@ -78,9 +78,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import app.sunalarm.R
+import app.sunalarm.data.LookStore
 import app.sunalarm.data.PlanStore
 import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.Solstice
@@ -148,8 +150,10 @@ class RingingActivity : ComponentActivity() {
         val snooze = intent.getIntExtra(EXTRA_SNOOZE, 10).takeIf { it in Alarm.SNOOZE_CHOICES } ?: 10
         val fade = intent.getIntExtra(EXTRA_FADE, 60).coerceIn(0, Alarm.MAX_FADE)
         val title = mutableStateOf(intent.getStringExtra(EXTRA_TITLE))
+        // Read once, so that the picture does not change under a finger when the phone turns light at sunrise.
+        val dark = LookStore(this).load().isDark(resources.configuration)
         setContent {
-            SunAlarmTheme {
+            SunAlarmTheme(dark) {
                 CloseWhenSilent { title.value = it }
                 var play by rememberSaveable { mutableStateOf(false) }
                 val solstice by produceState<Solstice?>(null) {
@@ -217,6 +221,10 @@ class RingingActivity : ComponentActivity() {
                 .putExtra(EXTRA_SNOOZE, snoozeMinutes)
                 .putExtra(EXTRA_FADE, fadeSeconds)
                 .putExtra(EXTRA_TITLE, title)
+
+        /** [extras] are those of another intent for this screen. */
+        fun intent(context: Context, extras: Bundle): Intent = Intent(context, RingingActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION).putExtras(extras)
     }
 }
 
@@ -258,11 +266,14 @@ fun RingingScreen(
     // The special day lies between the usual picture and the buttons, and goes as soon as the person slides to turn off.
     val moment by dayMoment(solstice?.takeIf { playDay || still }, still)
     val dayAlpha = { if (solstice == null || slid > 0) 0f else if (still) 1f else DayMotion.alpha(moment) }
-    val ink by remember(solstice, still) {
-        derivedStateOf { (if (solstice != null && dayAlpha() > 0.5f) DayMotion.at(solstice, moment).colors else SunColors.at(minutes())).ink }
+    val dark = Look.dark
+    val ink by remember(solstice, still, dark) {
+        derivedStateOf {
+            (if (solstice != null && dayAlpha() > 0.5f) DayMotion.at(solstice, moment, dark).colors else SunColors.at(minutes(), dark)).ink
+        }
     }
 
-    StatusIcons(white = ink == Look.Paper, navigationToo = true)
+    StatusIcons(white = ink == Look.White, navigationToo = true)
     val clock: @Composable (Modifier, TextUnit, Boolean) -> Unit = { modifier, largest, room ->
         Column(modifier.padding(vertical = 16.dp)) {
             Text(
@@ -290,13 +301,13 @@ fun RingingScreen(
             if (screenReader) {
                 RoundButton(stringResource(R.string.dismiss), onDismiss, Modifier.testTag("dismiss"))
             } else {
-                SlideToDismiss({ SunColors.at(minutes()).sun }, { slid = it }, onDismiss, Modifier.testTag("dismiss"))
+                SlideToDismiss({ SunColors.at(minutes(), dark).sun }, { slid = it }, onDismiss, Modifier.testTag("dismiss"))
             }
         }
     }
 
     Box(Modifier.fillMaxSize()) {
-        SunScene(SunPath.MORNING, { (minutes() + 120) / 240 }, { SunColors.at(minutes()) }, Modifier.fillMaxSize(), raised = true, solstice = solstice)
+        SunScene(SunPath.MORNING, { (minutes() + 120) / 240 }, { SunColors.at(minutes(), dark) }, Modifier.fillMaxSize(), raised = true, solstice = solstice)
         if (solstice != null) {
             BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = dayAlpha() }) {
                 DayScene(solstice, { moment }, Modifier.fillMaxSize(), raised = true, beside = maxHeight < 480.dp && maxWidth > maxHeight)
@@ -326,10 +337,10 @@ fun RingingScreen(
 
 @Composable
 fun RoundButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
-    modifier.fillMaxWidth().background(Look.Paper, CircleShape).clip(CircleShape)
+    modifier.fillMaxWidth().background(Look.White, CircleShape).clip(CircleShape)
         .clickable(role = Role.Button, onClick = onClick).heightIn(min = 72.dp).padding(horizontal = 24.dp, vertical = 12.dp),
     contentAlignment = Alignment.Center,
-) { Text(text, color = Look.Ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
+) { Text(text, color = Look.Black, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
 
 private val PRESS_KEYS = setOf(Key.Enter, Key.NumPadEnter, Key.Spacebar, Key.DirectionCenter)
 
@@ -340,9 +351,11 @@ private fun SlideToDismiss(sun: () -> Color, onSlide: (Float) -> Unit, onDismiss
     var moved by remember { mutableFloatStateOf(0f) }
     var done by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
+    // The black track would disappear on a dark sky, so there it always has an outline.
+    val edge = if (focused || Look.dark) Look.White else Color.Transparent
     BoxWithConstraints(
-        modifier.fillMaxWidth().height(72.dp).background(Look.Ink, CircleShape)
-            .border(4.dp, if (focused) Look.Paper else Color.Transparent, CircleShape)
+        modifier.fillMaxWidth().height(72.dp).background(Look.Black, CircleShape)
+            .border(if (focused) 4.dp else 2.dp, edge, CircleShape)
             .onFocusChanged { focused = it.isFocused }
             .onKeyEvent {
                 if (it.key !in PRESS_KEYS) return@onKeyEvent false
@@ -363,7 +376,8 @@ private fun SlideToDismiss(sun: () -> Color, onSlide: (Float) -> Unit, onDismiss
         val limit = with(LocalDensity.current) { (maxWidth - 72.dp).toPx() }
         Text(
             stringResource(R.string.slide_to_dismiss), Modifier.fillMaxWidth().padding(start = 80.dp, end = 24.dp),
-            color = Look.Paper, style = MaterialTheme.typography.titleLarge, maxLines = 1,
+            // The lines follow the size of the letters, so that two of them fit into the track with large text.
+            color = Look.White, style = MaterialTheme.typography.titleLarge.copy(lineHeight = 1.15.em), maxLines = 2,
             autoSize = TextAutoSize.StepBased(10.sp, 20.sp, 1.sp),
         )
         Box(

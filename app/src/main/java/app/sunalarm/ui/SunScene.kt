@@ -74,6 +74,7 @@ fun SunScene(
     onDrag: ((Float?) -> Unit)? = null,
 ) {
     val drag by rememberUpdatedState(onDrag)
+    val dark = Look.dark
     val touch = if (onDrag == null) {
         Modifier
     } else {
@@ -90,7 +91,7 @@ fun SunScene(
         try {
             draw(path, part(), colors(), raised, solstice)
         } catch (_: RuntimeException) {
-            drawRect(SunColors.at(0f).sky)
+            drawRect(SunColors.at(0f, dark).sky)
         }
     }
 }

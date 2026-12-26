@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">%1$s 的闹钟响了 10 分钟后停止。</string>
+    <string name="missed_silent">%1$s 的闹钟没有响。手机可能处于关机状态。</string>
+    <string name="missed_cut_off">%1$s 的闹钟开始响铃，但被手机中断了。</string>
+    <string name="missed_too_late">%1$s 的闹钟没有响。手机晚了 3 个多小时才送达。</string>
+    <string name="late_title">手机响铃晚了</string>
+    <string name="late_text">%1$s 的闹钟晚了 %2$d 分钟。请在 Sun Alarm 中依次打开“设置”、“闹钟检查”，查看适用于你手机的步骤。</string>
+
+    <!-- Home -->
+    <string name="lost_banner">手机曾移除你的闹钟。现已重新设定。</string>
+    <string name="stopped_banner">Sun Alarm 被强行停止，闹钟因此被移除。现已重新设定。</string>
+    <string name="updated_banner">手机系统已更新。请再次检查电池设置。</string>
+
+    <!-- Health check -->
+    <string name="health_last">上次收到的闹钟</string>
+    <string name="health_last_ok">准时</string>
+    <string name="health_last_bad">晚了 %1$d 分钟。请检查适用于你手机的设置。</string>
+    <string name="health_last_bad_count">晚了 %1$d 分钟。最近 %2$d 个闹钟中有 %3$d 个延迟。请检查适用于你手机的设置。</string>
+    <string name="health_unused">未使用时暂停应用活动</string>
+    <string name="health_unused_ok">已对 Sun Alarm 关闭</string>
+    <string name="health_unused_bad">已开启。如果几个月没有人使用 Sun Alarm，Android 可能会收回其权限并将其停止。请点按“修复”并关闭此开关。名称可能略有不同。</string>
+    <string name="phone_steps_why">许多手机有 Sun Alarm 无法看到的额外电池设置。请检查一次。</string>
+    <string name="phone_steps_open">适用于你手机的设置</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">适用于你手机的设置</string>
+    <string name="phone_steps_setup">让手机保留你的闹钟</string>
+    <string name="phone_steps_intro">有些手机会为了省电而停止应用。Sun Alarm 无法看到这些设置，因此请检查一次，并在系统大更新后再次检查。如果你手机上的名称不同，请在手机的设置中搜索。</string>
+    <string name="phone_steps_later">你可以现在或稍后完成。在 Sun Alarm 中，这些步骤始终位于“设置”、“闹钟检查”。</string>
+    <string name="phone_steps_last">然后点按“10 秒后测试响铃”并锁定手机。这项测试无法反映整晚之后的情况，因此前几天请另设一个备用闹钟。</string>
+    <string name="phone_other">其他手机</string>
+    <string name="open_never_sleeping">打开“从不自动休眠应用”</string>
+    <string name="open_autostart">打开“自启动”</string>
+    <string name="open_other_permissions">打开“其他权限”</string>
+    <string name="open_app_info">打开应用信息</string>
+    <string name="step_spoken">第 %1$d 步。%2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola、Google Pixel 和其他手机</string>
+
+    <string-array name="steps_samsung">
+        <item>依次打开“设置”、“电池”、“后台使用限制”。在部分手机上，“电池”位于“电池与设备维护”或“设备维护”中。</item>
+        <item>打开“从不自动休眠应用”（或“从不休眠的应用”），点按 +，然后添加 Sun Alarm。</item>
+        <item>确认 Sun Alarm 不在“休眠应用”或“深度休眠应用”中。</item>
+        <item>依次打开“设置”、“应用”、Sun Alarm、“电池”，然后选择“无限制”。</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>依次打开“设置”、“应用”、“应用管理”、Sun Alarm，开启“自启动”。在部分手机上，它位于“设置”、“应用”、“权限”、“后台自动启动”。</item>
+        <item>在 Sun Alarm 页面打开“省电策略”（可能叫“电池”或“耗电”），然后选择“无限制”。</item>
+        <item>打开“其他权限”。如果有“锁屏显示”和“后台弹出界面”（或“后台运行时打开新窗口”），请允许。</item>
+        <item>关闭“未使用时暂停应用活动”。</item>
+        <item>在最近任务中，长按 Sun Alarm 卡片，然后点按锁形图标。</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>依次打开“设置”、“应用”、“应用管理”、Sun Alarm、“耗电管理”。如果没有，请在设置中搜索“应用耗电管理”。</item>
+        <item>开启“允许后台活动”。</item>
+        <item>如果有“允许自动启动”，请开启。</item>
+        <item>返回并关闭“未使用时暂停应用活动”。</item>
+        <item>在最近任务中，打开 Sun Alarm 卡片上的菜单，然后点按“锁定”。</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>依次打开“设置”、“电池”、“后台耗电管理”（或“后台高耗电”）。允许 Sun Alarm 使用。</item>
+        <item>在设置中搜索“自启动”，然后为 Sun Alarm 开启。</item>
+        <item>长按 Sun Alarm 图标，依次打开“应用信息”、“权限”。如果有“锁屏显示”和“后台弹出界面”，请允许。</item>
+        <item>在最近任务中，锁定 Sun Alarm。</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>在设置中搜索“应用启动管理”（或“启动管理”），然后找到 Sun Alarm。</item>
+        <item>关闭“自动管理”。</item>
+        <item>在打开的窗口中，开启“允许自启动”、“允许关联启动”和“允许后台活动”。</item>
+        <item>在最近任务中，向下滑动 Sun Alarm 即可锁定。</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>依次打开“设置”、“应用管理”、“应用列表”、Sun Alarm、“电池”，然后选择“无限制”。</item>
+        <item>依次打开 Phone Master、“工具箱”、“自启动管理”，然后允许 Sun Alarm。</item>
+        <item>在最近任务中，锁定 Sun Alarm。</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>依次打开“设置”、“应用”、Sun Alarm、“应用电池用量”，然后选择“无限制”。</item>
+        <item>在 Sun Alarm 页面关闭“未使用时暂停应用活动”。</item>
+    </string-array>
+</resources>

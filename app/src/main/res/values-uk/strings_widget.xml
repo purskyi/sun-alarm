@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">Наступний будильник і схід сонця</string>
+    <string name="widget_description">Показує, коли дзвонить наступний будильник і коли знову зійде сонце.</string>
+    <string name="widget_alarm">Будильник %1$s</string>
+    <string name="widget_sunrise">Схід %1$s %2$s</string>
+    <string name="widget_no_sunrise">Сходу немає</string>
+    <string name="widget_check">Перевірте будильник</string>
+</resources>

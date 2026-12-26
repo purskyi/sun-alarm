@@ -1,0 +1,15 @@
+Sun Alarm vous réveille avec le soleil, pas à une heure fixe. Choisissez combien de temps avant ou après le lever du soleil vous voulez vous lever, et l’alarme suit le soleil chaque jour.
+
+<b>Réglez-la une seule fois</b>
+<ul><li>Faites glisser le soleil sur n’importe quel moment, de 2 heures avant à 2 heures après son lever</li><li>Voyez le lever du soleil et l’heure de votre alarme côte à côte</li><li>Fixez une limite, par exemple jamais avant 6:30</li><li>Ajoutez plusieurs alarmes, chacune avec ses jours, son, vibreur et répétition</li><li>Sautez un matin sans changer les autres</li></ul>
+
+<b>Réveillez-vous en douceur</b>
+<ul><li>Le son monte progressivement et un soleil dessiné se lève à l’écran</li><li>Réveillez-vous avec Rossini, avec le carillon ou avec un son de votre téléphone</li><li>Demandez à vérifier que vous êtes vraiment debout</li></ul>
+
+<b>Faite pour sonner</b>
+<ul><li>Sonne à l’heure quand le téléphone est en veille, et après un redémarrage</li><li>Le contrôle de l’alarme montre ce qui pourrait la bloquer et comment y remédier</li><li>Un contrôle du soir vous avertit de problèmes comme un volume à zéro ou une batterie faible</li></ul>
+
+<b>Privée</b>
+<ul><li>Fonctionne entièrement hors ligne, sans autorisation d’accès à Internet</li><li>Pas de compte, pas de publicité, pas de statistiques, pas de services Google Play</li><li>Utilise seulement votre position approximative, ou une ville de votre choix</li></ul>
+
+Nécessite Android 13 ou version ultérieure. Certains téléphones limitent les applications pour économiser la batterie. Lancez donc l’alarme de test dans le contrôle de l’alarme avant de compter sur Sun Alarm.

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">O alarme das %1$s tocou por 10 minutos e depois parou.</string>
+    <string name="missed_silent">O alarme das %1$s não tocou. O celular podia estar desligado.</string>
+    <string name="missed_cut_off">O alarme das %1$s começou a tocar, mas o celular o interrompeu.</string>
+    <string name="missed_too_late">O alarme das %1$s não tocou. O celular o entregou com mais de 3 horas de atraso.</string>
+    <string name="late_title">Seu celular tocou atrasado</string>
+    <string name="late_text">O alarme das %1$s chegou com %2$d min de atraso. No Sun Alarm, abra Configurações, Verificação do alarme para ver os passos para o seu celular.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">Seu celular tinha removido o alarme. Ele foi programado de novo.</string>
+    <string name="stopped_banner">A parada do Sun Alarm foi forçada, o que removeu seu alarme. Ele foi programado de novo.</string>
+    <string name="updated_banner">Seu celular foi atualizado. Verifique de novo as configurações de bateria.</string>
+
+    <!-- Health check -->
+    <string name="health_last">Último alarme recebido</string>
+    <string name="health_last_ok">No horário</string>
+    <string name="health_last_bad">%1$d min de atraso. Verifique as configurações para o seu celular.</string>
+    <string name="health_last_bad_count">%1$d min de atraso. Últimos alarmes: %2$d; atrasados: %3$d. Verifique as configurações para o seu celular.</string>
+    <string name="health_unused">Pausar atividade no app se não for usado</string>
+    <string name="health_unused_ok">Desativado para o Sun Alarm</string>
+    <string name="health_unused_bad">Ativado. Se ninguém usar o Sun Alarm por alguns meses, o Android pode retirar as permissões e parar o app. Toque em Corrigir e desative essa opção. O nome pode ser um pouco diferente.</string>
+    <string name="phone_steps_why">Muitos celulares têm configurações extras de bateria que o Sun Alarm não consegue ver. Verifique-as uma vez.</string>
+    <string name="phone_steps_open">Configurações para o seu celular</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">Configurações para o seu celular</string>
+    <string name="phone_steps_setup">Deixe o celular manter seu alarme</string>
+    <string name="phone_steps_intro">Alguns celulares param apps para economizar bateria. O Sun Alarm não consegue ver essas configurações. Por isso, verifique-as uma vez e de novo depois de uma grande atualização do sistema. Se um nome for diferente no seu celular, procure por ele nas configurações do celular.</string>
+    <string name="phone_steps_later">Você pode fazer isso agora ou depois. No Sun Alarm, os passos ficam sempre em Configurações, Verificação do alarme.</string>
+    <string name="phone_steps_last">Depois toque em “Tocar um teste em 10 segundos” e bloqueie o celular. Esse teste não mostra o que acontece depois de uma noite inteira, então mantenha um segundo alarme nos primeiros dias.</string>
+    <string name="phone_other">Outro celular</string>
+    <string name="open_never_sleeping">Abrir “Apps que nunca são suspensos”</string>
+    <string name="open_autostart">Abrir “Início automático”</string>
+    <string name="open_other_permissions">Abrir “Outras permissões”</string>
+    <string name="open_app_info">Abrir informações do app</string>
+    <string name="step_spoken">Passo %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel e outros celulares</string>
+
+    <string-array name="steps_samsung">
+        <item>Abra Configurações, Bateria, “Limites de uso em segundo plano”. Em alguns celulares, Bateria fica dentro de “Bateria e assistência do aparelho” ou “Assistência do aparelho”.</item>
+        <item>Abra “Apps que nunca são suspensos” (ou “Apps que nunca são suspensos automaticamente”), toque em + e adicione o Sun Alarm.</item>
+        <item>Confira se o Sun Alarm não está em “Apps em suspensão” nem em “Apps em suspensão profunda”.</item>
+        <item>Abra Configurações, Aplicativos, Sun Alarm, Bateria e escolha “Sem restrições”.</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>Abra Configurações, Apps, Gerenciar apps, Sun Alarm. Ative “Início automático”. Em alguns celulares, a opção fica em Configurações, Apps, Permissões, “Início automático em segundo plano”.</item>
+        <item>Na página do Sun Alarm, abra “Economia de bateria” (pode se chamar “Bateria” ou “Energia”) e escolha “Sem restrições”.</item>
+        <item>Abra “Outras permissões”. Permita “Mostrar na tela de bloqueio” e “Abrir novas janelas enquanto executa em segundo plano” (ou “Exibir janelas pop-up enquanto executa em segundo plano”), se aparecerem.</item>
+        <item>Desative “Pausar atividade no app se não for usado”.</item>
+        <item>Nos apps recentes, segure o cartão do Sun Alarm e toque no cadeado.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>Abra Configurações, Apps, Gerenciamento de apps, Sun Alarm, Uso da bateria. Se não estiver lá, procure “Gerenciamento de bateria do app” nas configurações.</item>
+        <item>Ative “Permitir atividade em segundo plano”.</item>
+        <item>Ative “Permitir inicialização automática”, se aparecer.</item>
+        <item>Volte e desative “Pausar atividade no app se não for usado”.</item>
+        <item>Nos apps recentes, abra o menu do cartão do Sun Alarm e toque em “Bloquear”.</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>Abra Configurações, Bateria, “Gerenciamento do consumo de energia em segundo plano” (ou “Alto consumo de energia em segundo plano”). Permita para o Sun Alarm.</item>
+        <item>Procure “Início automático” nas configurações e ative para o Sun Alarm.</item>
+        <item>Segure o ícone do Sun Alarm e abra Informações do app, Permissões. Permita “Mostrar na tela de bloqueio” e “Pop-ups em segundo plano”, se aparecerem.</item>
+        <item>Nos apps recentes, bloqueie o Sun Alarm com o cadeado.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>Procure “Inicialização de apps” (ou “Inicialização”) nas configurações e encontre o Sun Alarm.</item>
+        <item>Desative “Gerenciar automaticamente”.</item>
+        <item>Na janela que se abre, ative “Início automático”, “Início secundário” e “Executar em segundo plano”.</item>
+        <item>Nos apps recentes, deslize o Sun Alarm para baixo para bloqueá-lo.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>Abra Configurações, Gerenciamento de apps, Lista de apps, Sun Alarm, Bateria e escolha “Sem restrições”.</item>
+        <item>Abra o Phone Master, Ferramentas, Gerenciamento de início automático e permita o Sun Alarm.</item>
+        <item>Nos apps recentes, bloqueie o Sun Alarm com o cadeado.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>Abra Configurações, Apps, Sun Alarm, Uso da bateria pelo app e escolha “Sem restrições”.</item>
+        <item>Na página do Sun Alarm, desative “Pausar atividade no app se não for usado”.</item>
+    </string-array>
+</resources>

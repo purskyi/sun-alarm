@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">Sveglia in corso</string>
+    <string name="channel_backup">Suono di riserva della sveglia</string>
+    <string name="channel_missed">Sveglie perse</string>
+    <string name="ringing_title">Buongiorno</string>
+    <string name="ringing_title_plain">Sveglia</string>
+    <string name="backup_text">La sveglia sta suonando. Tocca per aprire Sun Alarm.</string>
+    <string name="missed_title">Sveglia persa</string>
+    <string name="missed_overtaken">La sveglia delle %1$s non ha suonato. Nel nuovo fuso orario quell’ora era già passata.</string>
+    <string name="awake_question">Non dormi più?</string>
+    <string name="awake_text">Se non rispondi, la sveglia suona di nuovo alle %1$s.</string>
+    <string name="awake_yes">Non dormo più</string>
+    <string name="evening_title">Controlla la sveglia delle %1$s</string>
+    <string name="evening_battery">La batteria è al %1$d%% e il telefono non è in carica.</string>
+    <string name="snooze_for">Posticipa di %1$d min</string>
+    <string name="dismiss">Disattiva</string>
+    <string name="slide_to_dismiss">Scorri per disattivare</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">Alba %1$s → Sveglia %2$s</string>
+    <string name="sunrise_line_spoken">Alba %1$s, sveglia %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → Sveglia %2$s</string>
+    <string name="fallback_used">ora per i giorni senza alba</string>
+    <string name="no_sunrise_line_spoken">%1$s, sveglia %2$s, %3$s</string>
+    <string name="polar_day">Niente alba, il sole non tramonta</string>
+    <string name="polar_night">Niente alba, il sole non sorge</string>
+    <string name="no_place">Nessuna posizione salvata</string>
+    <string name="min_before">%1$d min prima</string>
+    <string name="min_after">%1$d min dopo</string>
+    <string name="at_sunrise">All’alba</string>
+    <string name="min_before_sunrise">%1$d min prima dell’alba</string>
+    <string name="min_after_sunrise">%1$d min dopo l’alba</string>
+    <string name="limited_not_before">mai prima delle %1$s</string>
+    <string name="limited_not_after">mai dopo le %1$s</string>
+    <string name="today">Oggi</string>
+    <string name="tomorrow">Domani</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">Suona di nuovo</string>
+    <string name="again_snoozed">Posticipata</string>
+    <string name="again_no_answer">Se non confermi che non dormi più</string>
+    <string name="kept_time">programmata prima del cambio di posizione o di fuso orario</string>
+    <string name="next_alarm">Prossima sveglia: %1$s</string>
+    <string name="next_today">Prossima sveglia, oggi</string>
+    <string name="next_tomorrow">Prossima sveglia, domani</string>
+    <string name="next_on">Prossima sveglia, %1$s</string>
+    <string name="sun_at">Sole alle %1$s</string>
+    <string name="no_alarm_on">Nessuna sveglia attiva</string>
+    <string name="add_alarm">Aggiungi sveglia</string>
+    <string name="settings">Impostazioni</string>
+    <string name="alarm_switch">Sveglia delle %1$s</string>
+    <string name="every_day">Ogni giorno</string>
+    <string name="weekdays">Dal lunedì al venerdì</string>
+    <string name="weekends">Fine settimana</string>
+    <string name="once">Una volta</string>
+    <string name="once_on">Una volta, %1$s</string>
+    <string name="fixed_line">Ora fissa</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s e altre %2$d</string>
+    <string name="problem_banner">Qualcosa potrebbe bloccare la sveglia.</string>
+    <string name="problem_notifications">Le notifiche sono disattivate. Non vedresti Posticipa e Disattiva.</string>
+    <string name="problem_full_screen">La sveglia potrebbe non aprirsi sopra la schermata di blocco.</string>
+    <string name="problem_exact">Le sveglie esatte sono disattivate. La sveglia potrebbe suonare in ritardo.</string>
+    <string name="problem_dnd">Non disturbare blocca la sveglia.</string>
+    <string name="problem_background">L’uso in background è limitato. Questo può bloccare la sveglia.</string>
+    <string name="problem_storage">La memoria è quasi piena. Il telefono potrebbe perdere le modifiche alle sveglie.</string>
+    <string name="problem_next">La sveglia non è programmata.</string>
+    <string name="volume_banner">Il volume della sveglia è a zero. Non la sentiresti.</string>
+    <string name="travel_banner">Nuovo fuso orario. La sveglia segue ancora l’alba della posizione salvata.</string>
+    <string name="travel_banner_place">Nuovo fuso orario. La sveglia segue ancora l’alba di %1$s.</string>
+    <string name="check">Controlla</string>
+    <string name="fix">Correggi</string>
+    <string name="update">Aggiorna</string>
+
+    <string name="off">No</string>
+    <string name="day_spoken">%1$s, sveglia %2$s, alba %3$s</string>
+    <string name="slide_sun">Sposta il sole per cambiare l’ora</string>
+    <string name="preview">Anteprima</string>
+    <string name="preview_silent">Anteprima, senza suono</string>
+    <string name="earlier">5 min prima</string>
+    <string name="later">5 min dopo</string>
+    <string name="earlier_word">Prima</string>
+    <string name="later_word">Dopo</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">Modifica sveglia</string>
+    <string name="back">Indietro</string>
+    <string name="save">Salva</string>
+    <string name="save_question">Salvare questa sveglia?</string>
+    <string name="do_not_save">Non salvare</string>
+    <string name="rings_today">Suona oggi alle %1$s</string>
+    <string name="rings_tomorrow">Suona domani alle %1$s</string>
+    <string name="rings_on">Suona: %1$s, %2$s</string>
+    <string name="alarm_deleted">Sveglia eliminata</string>
+    <string name="delete">Elimina</string>
+    <string name="cancel">Annulla</string>
+    <string name="ok">OK</string>
+    <string name="with_the_sun">Con il sole</string>
+    <string name="at_a_time">Ora fissa</string>
+    <string name="change_alarm_time">Cambia l’ora</string>
+    <string name="tap_time">%1$s, tocca l’ora per cambiarla</string>
+    <string name="sunrise_is_at">L’alba è alle %1$s</string>
+    <string name="rings_once">Nessun giorno di ripetizione. Suona una volta (%1$s) e poi si disattiva da sola.</string>
+    <string name="label">Etichetta</string>
+    <string name="no_label">Nessuna</string>
+    <string name="edit_label">Modifica etichetta</string>
+    <string name="label_why">Appare quando la sveglia suona, anche nella schermata di blocco.</string>
+    <string name="choose_a_day">Scegli almeno un giorno.</string>
+    <string name="not_before">Mai prima delle</string>
+    <string name="not_after">Mai dopo le</string>
+    <string name="limits">Limiti</string>
+    <string name="limits_none">Nessuno</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">L’ora di «Mai prima delle» deve precedere quella di «Mai dopo le».</string>
+    <string name="change_time">Cambia: %1$s</string>
+    <string name="sound">Suono</string>
+    <string name="bundled_sound">Campanelle dell’alba</string>
+    <string name="phone_sound">Suono di questo telefono</string>
+    <string name="choose_sound">Scegli dal telefono</string>
+    <string name="use_bundled">Usa le campanelle dell’alba</string>
+    <string name="music">Rossini, Guglielmo Tell</string>
+    <string name="use_music">Usa Rossini, Guglielmo Tell</string>
+    <string name="credits">Musica e licenza</string>
+    <string name="music_changes">Composta da Gioachino Rossini. Accorciata per ripetersi di continuo, con le note più deboli rinforzate.</string>
+    <string name="sound_unreadable">Impossibile aprire questo suono. Scegline un altro.</string>
+    <string name="fade_in">Aumenta gradualmente in %1$d s</string>
+    <string name="fade_off">Nessun aumento graduale, subito a tutto volume</string>
+    <string name="fade_short">aumenta in %1$d s</string>
+    <string name="fade_off_short">subito a tutto volume</string>
+    <string name="vibrate">Vibrazione</string>
+    <string name="snooze">Posticipa</string>
+    <string name="ring_limit">Suona per 10 minuti. Se non reagisci, si ferma e quel giorno non suona più.</string>
+    <string name="wake_check">Chiedi se non dormo più</string>
+    <string name="wake_check_why">Lo chiede 5 min dopo che hai disattivato la sveglia. Senza risposta suona ancora una volta, 3 min dopo.</string>
+    <string name="skip_ring">Salta solo %1$s</string>
+    <string name="skips">Salta %1$s</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">Salta o metti in pausa</string>
+    <string name="next_days">Prossimi 5 giorni</string>
+    <string name="sunrise_key">↑ Alba</string>
+    <string name="skip_title">Salta una sveglia</string>
+    <string name="skip_why">Salta solo questa volta. La sveglia resta attiva tutti gli altri giorni.</string>
+    <string name="pause_title">Metti in pausa tutte le sveglie</string>
+    <string name="pause_why">Per le vacanze. In questi giorni non suona nessuna sveglia, tranne quella che imposti per un solo giorno. Poi tornano a suonare da sole. Una pausa può durare fino a %1$d giorni.</string>
+    <string name="pause_from">Primo giorno senza sveglie</string>
+    <string name="pause_until">Ultimo giorno senza sveglie</string>
+    <string name="pause_first_ring">Prima sveglia dopo la pausa: %1$s</string>
+    <string name="pause_start">Pausa fino a: %1$s</string>
+    <string name="pause_end">Termina pausa</string>
+    <string name="paused">In pausa</string>
+    <string name="paused_until">In pausa fino a: %1$s</string>
+    <string name="pause_planned">Pausa prevista: %1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">Avviso prima della sveglia</string>
+    <string name="early_notice_why">Una notifica silenziosa un’ora prima. Se non dormi già più, il suo pulsante salta solo quella sveglia. Per usarlo, il telefono deve essere sbloccato.</string>
+    <string name="early_title">Già in piedi?</string>
+    <string name="early_text">La sveglia suona alle %1$s.</string>
+    <string name="early_skip">Salta questa volta</string>
+    <string name="early_skipped">La sveglia delle %1$s viene saltata</string>
+    <string name="early_status">Già in piedi? Sveglia alle %1$s.</string>
+    <string name="skip">Salta</string>
+    <string name="undo">Annulla</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="offset_slider">Minuti prima o dopo l’alba</string>
+
+    <!-- Place -->
+    <string name="location">Posizione</string>
+    <string name="location_why">Sun Alarm deve sapere all’incirca dove sei per calcolare l’alba. Android fornisce una posizione approssimativa, una sola volta. Viene arrotondata a circa 1 km, resta su questo telefono e non viene mai letta in background.</string>
+    <string name="use_location">Usa la mia posizione approssimativa</string>
+    <string name="update_location">Aggiorna ora la posizione</string>
+    <string name="locating">Ricerca della posizione…</string>
+    <string name="choose_city">Scegli una città</string>
+    <string name="search_city">Città o Paese, in inglese</string>
+    <string name="no_city_found">Nessuna città trovata. Scrivi il nome in inglese, per esempio Rome. Puoi anche provare una città più grande nelle vicinanze o inserire le coordinate.</string>
+    <string name="enter_coordinates">Inserisci coordinate</string>
+    <string name="latitude">Latitudine (da −90 a 90)</string>
+    <string name="longitude">Longitudine (da −180 a 180)</string>
+    <string name="coordinates_invalid">Inserisci una latitudine da −90 a 90 e una longitudine da −180 a 180.</string>
+    <string name="place_approximate">Posizione approssimativa (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">Coordinate %1$s, %2$s</string>
+    <string name="location_updated">Posizione aggiornata</string>
+    <string name="location_denied">L’accesso alla posizione non è consentito. Scegli invece una città.</string>
+    <string name="location_denied_kept">L’accesso alla posizione non è consentito. Resta in uso la posizione salvata.</string>
+    <string name="location_off">La geolocalizzazione è disattivata. Scegli invece una città.</string>
+    <string name="location_off_kept">La geolocalizzazione è disattivata. Resta in uso la posizione salvata.</string>
+    <string name="location_timeout">Posizione non trovata in tempo. Scegli invece una città.</string>
+    <string name="location_timeout_kept">Posizione non trovata in tempo. Resta in uso la posizione salvata.</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">Svegliati con il sole</string>
+    <string name="setup_step">Passaggio %1$d di %2$d</string>
+    <string name="setup_notifications">Lascia che la sveglia si mostri</string>
+    <string name="setup_notifications_why">Le notifiche mostrano i pulsanti Posticipa e Disattiva quando la sveglia suona, anche nella schermata di blocco. Senza, potrebbe essere difficile fermare la sveglia. Servono anche al timer che avvii. Sun Alarm non ti avvisa di nient’altro, tranne che di problemi con la sveglia.</string>
+    <string name="allow_notifications">Consenti notifiche</string>
+    <string name="setup_full_screen_why">Il telefono richiede anche l’autorizzazione ad aprire la sveglia sopra la schermata di blocco.</string>
+    <string name="allow_full_screen">Consenti sveglie a schermo intero</string>
+    <string name="not_now">Non ora</string>
+    <string name="setup_first">La tua prima sveglia</string>
+    <string name="setup_first_alarm">All’alba, ogni giorno. Puoi cambiarla in qualsiasi momento.</string>
+    <string name="next">Avanti</string>
+    <string name="keep_it">Lascia così</string>
+    <string name="change">Cambia</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">Ora per i giorni senza alba</string>
+    <string name="fallback_why">Usata nell’estremo nord e nell’estremo sud, e finché non c’è una posizione salvata.</string>
+    <string name="health_check">Controllo della sveglia</string>
+    <string name="health_why">Scopri se qualcosa su questo telefono potrebbe bloccare la sveglia.</string>
+    <string name="dark_mode">Tema scuro</string>
+    <string name="dark_mode_why">Per tutta l’app, la schermata della sveglia e il widget.</string>
+    <string name="look_system">Sistema</string>
+    <string name="look_light">Chiaro</string>
+    <string name="look_dark">Scuro</string>
+    <string name="extra_safety">Sicurezza in più</string>
+    <string name="evening_check">Controllo serale</string>
+    <string name="evening_check_why">Controlla il telefono 9 ore prima della sveglia. Ricevi una notifica solo se qualcosa potrebbe bloccarla, come il volume a zero o la batteria scarica.</string>
+    <string name="loud">Alza il volume se è basso</string>
+    <string name="loud_why" formatted="false">Porta il volume della sveglia al 70% mentre suona, poi lo riporta al livello di prima.</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">Sun Alarm non ha accesso a Internet. La tua posizione e le tue sveglie restano su questo telefono e sono escluse dai backup. Android mostra l’ora della prossima sveglia alle altre app di questo telefono.</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="delete_data">Elimina tutti i miei dati</string>
+    <string name="delete_data_question">Eliminare tutte le sveglie, la posizione, il timer, il cronometro, le tue città e tutte le impostazioni? L’operazione non può essere annullata.</string>
+    <string name="save_failed">Impossibile salvare. Controlla che il telefono abbia spazio libero.</string>
+    <string name="too_many_alarms">Puoi avere fino a 50 sveglie.</string>
+    <string name="no_screen">Questo telefono non ha quella schermata di impostazioni. Cerca nelle impostazioni di sistema.</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">Tutto a posto</string>
+    <plurals name="health_to_fix">
+        <item quantity="one">%1$d cosa da correggere</item>
+        <item quantity="many">%1$d cose da correggere</item>
+        <item quantity="other">%1$d cose da correggere</item>
+    </plurals>
+    <string name="status_ok">OK</string>
+    <string name="status_problem">Problema</string>
+    <string name="health_notifications">Notifiche</string>
+    <string name="health_notifications_ok">Consentite</string>
+    <string name="health_notifications_bad">Disattivate. Non vedresti Posticipa e Disattiva.</string>
+    <string name="health_full_screen">Sveglia a schermo intero</string>
+    <string name="health_full_screen_ok">Consentita</string>
+    <string name="health_full_screen_bad">Disattivata. La sveglia suona comunque, ma mostra solo una notifica.</string>
+    <string name="health_exact">Ora esatta della sveglia</string>
+    <string name="health_exact_ok">Consentita</string>
+    <string name="health_exact_bad">Disattivata. La sveglia potrebbe suonare in ritardo.</string>
+    <string name="health_volume">Volume della sveglia</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">Zero. Il telefono vibrerebbe soltanto.</string>
+    <string name="health_dnd">Non disturbare</string>
+    <string name="health_dnd_ok">Non blocca le sveglie</string>
+    <string name="health_dnd_bad">Attivo, e silenzia le sveglie.</string>
+    <string name="health_battery">Ottimizzazione batteria</string>
+    <string name="health_battery_ok">Disattivata per Sun Alarm</string>
+    <string name="health_battery_bad">Attiva. Alcuni telefoni bloccano le sveglie per risparmiare batteria. Imposta Sun Alarm su «Senza restrizioni» o «Non ottimizzare».</string>
+    <string name="health_background">Uso in background</string>
+    <string name="health_background_ok">Senza limiti</string>
+    <string name="health_background_bad">Limitato. Questo può bloccare la sveglia.</string>
+    <string name="health_storage">Spazio libero</string>
+    <string name="health_storage_ok">Sufficiente</string>
+    <string name="health_storage_bad">Quasi esaurito. Il telefono potrebbe perdere le modifiche alle sveglie.</string>
+    <string name="health_place">Posizione per l’alba</string>
+    <string name="health_place_ok">Salvata</string>
+    <string name="health_place_bad">Assente. Le sveglie che seguono il sole suonano alla tua ora per i giorni senza alba.</string>
+    <string name="health_next">Prossima sveglia programmata</string>
+    <string name="health_next_none">Nessuna sveglia attiva. Attivane una o aggiungila.</string>
+    <string name="health_next_bad">Non programmata. Tocca Correggi per programmarla di nuovo.</string>
+    <string name="test_alarm">Prova la sveglia tra 10 secondi</string>
+    <string name="test_scheduled">Blocca ora il telefono. La prova suona tra 10 secondi.</string>
+</resources>

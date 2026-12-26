@@ -1,0 +1,15 @@
+Sun Alarm te despierta con el sol, no a una hora fija. Elige cuánto antes o después del amanecer quieres levantarte y la alarma se moverá con el sol cada día.
+
+<b>Configúrala una sola vez</b>
+<ul><li>Desliza el sol a cualquier momento entre 2 horas antes y 2 horas después del amanecer</li><li>Mira la hora del amanecer y la de tu alarma una junto a otra</li><li>Pon un límite, por ejemplo nunca antes de las 6:30</li><li>Añade varias alarmas, cada una con sus días, sonido, vibración y tiempo para posponer</li><li>Omite una mañana sin cambiar las demás</li></ul>
+
+<b>Despierta con suavidad</b>
+<ul><li>El sonido sube poco a poco y un sol dibujado sale en la pantalla</li><li>Despierta con Rossini, con campanillas o con un sonido de tu teléfono</li><li>Pide que se compruebe que de verdad ya no duermes</li></ul>
+
+<b>Hecha para sonar</b>
+<ul><li>Suena a la hora con el teléfono en reposo y después de un reinicio</li><li>La revisión de la alarma muestra qué podría detenerla y cómo solucionarlo</li><li>Una revisión nocturna te avisa de problemas como el volumen a cero o la batería baja</li></ul>
+
+<b>Privada</b>
+<ul><li>Funciona totalmente sin conexión y no tiene permiso de internet</li><li>Sin cuenta, sin anuncios, sin analíticas, sin Google Play Services</li><li>Usa solo tu ubicación aproximada o una ciudad que elijas</li></ul>
+
+Necesita Android 13 o posterior. Algunos teléfonos limitan las aplicaciones para ahorrar batería, así que haz la prueba de la revisión de la alarma antes de confiar en Sun Alarm.

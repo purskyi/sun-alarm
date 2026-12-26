@@ -51,6 +51,7 @@
         <!-- Own process: a crash while drawing cannot stop the service that plays the sound. -->
         <activity
             android:name=".alarm.RingingActivity"
+            android:configChanges="uiMode"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -88,6 +89,7 @@
         <!-- The timer has its own parts, so that it can never get in the way of an alarm. -->
         <activity
             android:name=".clock.TimerActivity"
+            android:configChanges="uiMode"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"

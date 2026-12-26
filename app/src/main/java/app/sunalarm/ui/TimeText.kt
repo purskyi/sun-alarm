@@ -13,6 +13,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -20,8 +21,11 @@ import java.util.Locale
 fun locale(context: Context): Locale = context.resources.configuration.locales[0]
 
 /** Follows the 12 or 24 hour setting of the phone. */
-fun formatTime(context: Context, time: LocalTime): String = DateTimeFormatter
-    .ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a", locale(context)).format(time)
+/** With the digits of the language, as in all other texts. Java alone always uses 0 to 9. */
+fun dateFormat(pattern: String, locale: Locale): DateTimeFormatter = DateTimeFormatter.ofPattern(pattern, locale).withDecimalStyle(DecimalStyle.of(locale))
+
+fun formatTime(context: Context, time: LocalTime): String =
+    dateFormat(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a", locale(context)).format(time)
 
 fun formatTime(context: Context, at: Instant, zone: ZoneId): String = formatTime(context, at.atZone(zone).toLocalTime())
 
@@ -42,8 +46,8 @@ fun dayText(context: Context, at: Instant, zone: ZoneId): String {
 }
 
 /** A weekday with its date, such as "Fri, Dec 25", in the order that the language uses. */
-fun shortDate(context: Context, date: LocalDate): String = DateTimeFormatter
-    .ofPattern(DateFormat.getBestDateTimePattern(locale(context), "EEEdMMM"), locale(context)).format(date)
+fun shortDate(context: Context, date: LocalDate): String =
+    dateFormat(DateFormat.getBestDateTimePattern(locale(context), "EEEdMMM"), locale(context)).format(date)
 
 /** "Next alarm, tomorrow". The words belong together, because other languages change them. */
 fun nextText(context: Context, at: Instant, zone: ZoneId): String = byDay(

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">%1$s 알람이 10분 동안 울린 뒤 멈췄습니다.</string>
+    <string name="missed_silent">%1$s 알람이 울리지 않았습니다. 휴대전화가 꺼져 있었을 수 있습니다.</string>
+    <string name="missed_cut_off">%1$s 알람이 울리기 시작했지만 휴대전화가 중단했습니다.</string>
+    <string name="missed_too_late">%1$s 알람이 울리지 않았습니다. 휴대전화가 3시간 넘게 늦게 전달했습니다.</string>
+    <string name="late_title">휴대전화가 늦게 울렸습니다</string>
+    <string name="late_text">%1$s 알람이 %2$d분 늦게 울렸습니다. 휴대전화에 맞는 단계를 보려면 Sun Alarm에서 ‘설정’, ‘알람 점검’을 차례로 여세요.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">휴대전화가 알람을 없앴습니다. 다시 설정했습니다.</string>
+    <string name="stopped_banner">Sun Alarm이 강제 중지되어 알람이 없어졌습니다. 다시 설정했습니다.</string>
+    <string name="updated_banner">휴대전화가 업데이트되었습니다. 배터리 설정을 다시 확인하세요.</string>
+
+    <!-- Health check -->
+    <string name="health_last">마지막으로 도착한 알람</string>
+    <string name="health_last_ok">정시</string>
+    <string name="health_last_bad">%1$d분 늦음. 휴대전화에 맞는 설정을 확인하세요.</string>
+    <string name="health_last_bad_count">%1$d분 늦음. 최근 알람 %2$d개 중 %3$d개가 늦었습니다. 휴대전화에 맞는 설정을 확인하세요.</string>
+    <string name="health_unused">사용하지 않는 경우 앱 활동 일시중지</string>
+    <string name="health_unused_ok">Sun Alarm에 대해 꺼짐</string>
+    <string name="health_unused_bad">켜져 있습니다. 몇 달 동안 Sun Alarm을 사용하지 않으면 Android가 권한을 회수하고 앱을 중지할 수 있습니다. ‘해결’을 탭하고 이 스위치를 끄세요. 이름은 조금 다를 수 있습니다.</string>
+    <string name="phone_steps_why">많은 휴대전화에는 Sun Alarm이 볼 수 없는 추가 배터리 설정이 있습니다. 한 번 확인하세요.</string>
+    <string name="phone_steps_open">휴대전화에 맞는 설정</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">휴대전화에 맞는 설정</string>
+    <string name="phone_steps_setup">휴대전화가 알람을 지우지 않게 하기</string>
+    <string name="phone_steps_intro">일부 휴대전화는 배터리를 아끼려고 앱을 중지합니다. Sun Alarm은 이 설정을 볼 수 없으므로 한 번 확인하고, 큰 시스템 업데이트 뒤에 다시 확인하세요. 이름이 다르면 휴대전화 설정에서 검색하세요.</string>
+    <string name="phone_steps_later">지금 하거나 나중에 할 수 있습니다. Sun Alarm에서 이 단계는 항상 ‘설정’, ‘알람 점검’에 있습니다.</string>
+    <string name="phone_steps_last">그런 다음 ‘10초 뒤 테스트 울리기’를 탭하고 휴대전화를 잠그세요. 이 테스트로는 밤새 지난 뒤의 상황을 알 수 없으므로 처음 며칠은 두 번째 알람도 준비하세요.</string>
+    <string name="phone_other">다른 휴대전화</string>
+    <string name="open_never_sleeping">‘절전 예외 앱’ 열기</string>
+    <string name="open_autostart">‘자동 실행’ 열기</string>
+    <string name="open_other_permissions">‘기타 권한’ 열기</string>
+    <string name="open_app_info">앱 정보 열기</string>
+    <string name="step_spoken">%1$d단계. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel 및 기타 휴대전화</string>
+
+    <string-array name="steps_samsung">
+        <item>설정, 배터리, ‘백그라운드 앱 사용 제한’을 여세요. 일부 휴대전화에서는 배터리가 ‘배터리 및 디바이스 케어’ 또는 ‘디바이스 케어’ 안에 있습니다.</item>
+        <item>‘절전 예외 앱’(또는 ‘자동 절전 예외 앱’)을 열고 +를 탭한 다음 Sun Alarm을 추가하세요.</item>
+        <item>Sun Alarm이 ‘절전 상태 앱’이나 ‘초절전 상태 앱’에 없는지 확인하세요.</item>
+        <item>설정, 애플리케이션, Sun Alarm, 배터리를 열고 ‘제한 없음’을 선택하세요.</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>설정, 앱, 앱 관리, Sun Alarm을 여세요. ‘자동 실행’을 켜세요. 일부 휴대전화에서는 설정, 앱, 권한, ‘백그라운드 자동 실행’에 있습니다.</item>
+        <item>Sun Alarm 페이지에서 ‘배터리 세이버’(‘배터리’ 또는 ‘전원’일 수도 있음)를 열고 ‘제한 없음’을 선택하세요.</item>
+        <item>‘기타 권한’을 여세요. ‘잠금 화면에 표시’와 ‘백그라운드에서 실행 중 새 창 열기’(또는 ‘백그라운드에서 실행 중 팝업 창 표시’)가 보이면 허용하세요.</item>
+        <item>‘사용하지 않는 경우 앱 활동 일시중지’를 끄세요.</item>
+        <item>최근 앱에서 Sun Alarm 카드를 길게 누른 다음 자물쇠를 탭하세요.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>설정, 앱, 앱 관리, Sun Alarm, 배터리 사용량을 여세요. 거기에 없으면 설정에서 ‘앱 배터리 관리’를 검색하세요.</item>
+        <item>‘백그라운드 활동 허용’을 켜세요.</item>
+        <item>‘자동 실행 허용’이 보이면 켜세요.</item>
+        <item>뒤로 돌아가 ‘사용하지 않는 경우 앱 활동 일시중지’를 끄세요.</item>
+        <item>최근 앱에서 Sun Alarm 카드의 메뉴를 열고 ‘잠금’을 탭하세요.</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>설정, 배터리, ‘백그라운드 전력 소비 관리’(또는 ‘높은 백그라운드 전력 소비’)를 여세요. Sun Alarm에 대해 허용하세요.</item>
+        <item>설정에서 ‘자동 실행’을 검색하고 Sun Alarm에 대해 켜세요.</item>
+        <item>Sun Alarm 아이콘을 길게 누르고 앱 정보, 권한을 여세요. ‘잠금 화면에 표시’와 ‘백그라운드 팝업’이 보이면 허용하세요.</item>
+        <item>최근 앱에서 Sun Alarm을 잠그세요.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>설정에서 ‘앱 실행’(또는 ‘실행’)을 검색하고 Sun Alarm을 찾으세요.</item>
+        <item>‘자동으로 관리’를 끄세요.</item>
+        <item>열리는 창에서 ‘자동 실행’, ‘보조 실행’, ‘백그라운드에서 실행’을 켜세요.</item>
+        <item>최근 앱에서 Sun Alarm을 아래로 밀어 잠그세요.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>설정, 앱 관리, 앱 목록, Sun Alarm, 배터리를 열고 ‘제한 없음’을 선택하세요.</item>
+        <item>Phone Master, 도구 상자, 자동 시작 관리를 열고 Sun Alarm을 허용하세요.</item>
+        <item>최근 앱에서 Sun Alarm을 잠그세요.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>설정, 앱, Sun Alarm, 앱 배터리 사용량을 열고 ‘제한 없음’을 선택하세요.</item>
+        <item>Sun Alarm 페이지에서 ‘사용하지 않는 경우 앱 활동 일시중지’를 끄세요.</item>
+    </string-array>
+</resources>

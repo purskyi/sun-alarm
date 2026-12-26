@@ -105,8 +105,8 @@ fun HomeScreen(
     val scope = rememberCoroutineScope()
     val part = if (sliding) slide.value else present
     val shownTime = if (sliding) day.timeAt(fromPath(part)) else now
-    val colors = SunColors.at(day.minutesFromHorizon(shownTime))
-    StatusIcons(white = colors.ink == Look.Paper)
+    val colors = SunColors.at(day.minutesFromHorizon(shownTime), Look.dark)
+    StatusIcons(white = colors.whiteInk)
 
     // Only the most urgent message. The others follow when it is dealt with.
     val status = statuses(settings, banners, next, now, zone, countdown).firstOrNull()
@@ -143,7 +143,7 @@ fun HomeScreen(
                     else -> next?.let { (alarm, ring) -> listOfNotNull(nextText(context, ring.trigger, zone), alarm.label).joinToString(", ") }.orEmpty()
                 },
                 Modifier.padding(horizontal = Look.Margin), colors.ink, style = MaterialTheme.typography.labelLarge,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             if (again != null) {
                 val label = stringResource(R.string.next_alarm, formatDayAndTime(context, again, zone))
@@ -157,7 +157,7 @@ fun HomeScreen(
                 )
             } else if (next == null) {
                 Text(
-                    stringResource(R.string.no_alarm_on), Modifier.padding(horizontal = Look.Margin, vertical = 16.dp),
+                    stringResource(R.string.no_alarm_on), Modifier.fillMaxWidth().padding(horizontal = Look.Margin, vertical = 16.dp),
                     colors.ink, style = MaterialTheme.typography.headlineMedium,
                 )
             } else {
@@ -214,24 +214,23 @@ fun SunriseLine(alarm: Alarm, ring: Occurrence, zone: ZoneId, color: Color, modi
 
 @Composable
 fun BannerRow(banner: Banner, text: String, onClick: () -> Unit) = MessageRow(
-    text, stringResource(banner.action),
-    if (banner == Banner.AWAKE || banner == Banner.UPDATED) Look.Ink else Look.Bad, onClick,
+    text, stringResource(banner.action), warning = banner != Banner.AWAKE && banner != Banner.UPDATED, onClick = onClick,
 )
 
 @Composable
 internal fun TimerStatus(countdown: Countdown, onClick: () -> Unit) {
     val now by currentMoment(countdown.end != null, stepMs = 200)
     val left = formatLeft(locale(LocalContext.current), countdown.leftMs(now))
-    MessageRow(stringResource(R.string.timer_left, left), stringResource(R.string.open), Look.Ink, onClick)
+    MessageRow(stringResource(R.string.timer_left, left), stringResource(R.string.open), onClick = onClick)
 }
 
 /** A message on a dark row with one button. */
 @Composable
-fun MessageRow(text: String, action: String, color: Color, onClick: () -> Unit) = Row(
-    Modifier.fillMaxWidth().background(color).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
+fun MessageRow(text: String, action: String, warning: Boolean = false, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().background(if (warning) Look.Warning else Look.Notice).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
 ) {
-    Text(text, Modifier.weight(1f).padding(start = Look.Margin), Look.Paper, style = MaterialTheme.typography.titleSmall)
-    WordButton(action, onClick, Look.Paper)
+    Text(text, Modifier.weight(1f).padding(start = Look.Margin), Look.White, style = MaterialTheme.typography.titleSmall)
+    WordButton(action, onClick, Look.White)
 }
 
 /** The next five mornings in five equal columns: day, first alarm, sunrise. */
@@ -239,7 +238,9 @@ fun MessageRow(text: String, action: String, color: Color, onClick: () -> Unit) 
 private fun FiveDays(settings: AppSettings, now: Instant, zone: ZoneId) {
     val context = LocalContext.current
     val today = now.atZone(zone).toLocalDate()
-    Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 18.dp)) {
+    // Large text gets the full width, one day below the other.
+    val large = LocalDensity.current.fontScale > 1.3f
+    FiveParts(large) { part ->
         repeat(5) { index ->
             val date = today.plusDays(index + 1L)
             val sunrise = remember(settings.place, date, zone) {
@@ -255,17 +256,29 @@ private fun FiveDays(settings: AppSettings, now: Instant, zone: ZoneId) {
             val spoken = stringResource(
                 R.string.day_spoken, date.dayOfWeek.getDisplayName(TextStyle.FULL, locale(context)), alarmSpoken, rise,
             )
-            Column(Modifier.weight(1f).padding(end = 6.dp).clearAndSetSemantics { contentDescription = spoken }) {
+            val day = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale(context))
+            if (large) {
+                Column(part.padding(vertical = 6.dp).clearAndSetSemantics { contentDescription = spoken }) {
+                    Text(day, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Text(alarm)
+                    Text("↑ $rise", color = Look.SoftInk, style = MaterialTheme.typography.bodySmall)
+                }
+                return@repeat
+            }
+            Column(part.padding(end = 6.dp).clearAndSetSemantics { contentDescription = spoken }) {
                 val size = TextAutoSize.StepBased(6.sp, 16.sp, 0.5.sp)
-                Text(
-                    date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale(context)), fontWeight = FontWeight.Bold,
-                    maxLines = 1, autoSize = size,
-                )
+                Text(day, fontWeight = FontWeight.Bold, maxLines = 1, autoSize = size)
                 Text(alarm, maxLines = 1, autoSize = size)
                 Text("↑ $rise", color = Look.SoftInk, maxLines = 1, autoSize = TextAutoSize.StepBased(7.sp, 13.sp, 0.5.sp))
             }
         }
     }
+}
+
+@Composable
+private fun FiveParts(large: Boolean, content: @Composable (Modifier) -> Unit) {
+    val modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 18.dp)
+    if (large) Column(modifier) { content(Modifier.fillMaxWidth()) } else Row(modifier) { content(Modifier.weight(1f)) }
 }
 
 private fun ringsOn(settings: AppSettings, date: LocalDate, zone: ZoneId): List<Occurrence> = settings.alarms

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">Następny budzik i wschód słońca</string>
+    <string name="widget_description">Pokazuje, kiedy zadzwoni następny budzik i kiedy znowu wzejdzie słońce.</string>
+    <string name="widget_alarm">Budzik %1$s</string>
+    <string name="widget_sunrise">Wschód słońca %1$s %2$s</string>
+    <string name="widget_no_sunrise">Bez wschodu słońca</string>
+    <string name="widget_check">Sprawdź budzik</string>
+</resources>

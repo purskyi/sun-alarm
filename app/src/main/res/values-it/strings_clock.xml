@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The two main screens -->
+    <string name="tab_alarm">Sveglia</string>
+    <string name="clock">Ora</string>
+    <string name="timer">Timer</string>
+    <string name="stopwatch">Cronometro</string>
+
+    <!-- Longest and shortest day -->
+    <string name="longest_day">Il giorno più lungo dell’anno</string>
+    <string name="shortest_day">Il giorno più corto dell’anno</string>
+    <!-- In March and September. -->
+    <string name="equal_day">Giorno e notte durano quasi uguale</string>
+    <!-- Always 2 or more. -->
+    <string name="in_days">Tra %1$d giorni</string>
+    <!-- First: Today, Tomorrow or In 3 days. Second: a date. -->
+    <string name="solstice_when">%1$s, %2$s.</string>
+    <string name="daylight_length">%1$s di luce.</string>
+    <string name="daylight_all_day">Il sole non tramonta.</string>
+    <string name="daylight_none">Il sole non sorge.</string>
+    <string name="days_get_shorter">Da domani i giorni si accorciano.</string>
+    <string name="days_get_longer">Da domani i giorni si allungano.</string>
+    <string name="days_overtake_nights">I giorni stanno diventando più lunghi delle notti.</string>
+    <string name="nights_overtake_days">Le notti stanno diventando più lunghe dei giorni.</string>
+    <!-- A button beside a special day. It plays a short animation. -->
+    <string name="watch">Guarda</string>
+    <string name="watch_again">Guarda di nuovo</string>
+
+    <!-- Clock -->
+    <string name="now_and_date">Adesso, %1$s</string>
+    <string name="sunrise_and_sunset">Alba %1$s, tramonto %2$s</string>
+    <string name="longer_than_yesterday">%1$s in più di ieri.</string>
+    <string name="shorter_than_yesterday">%1$s in meno di ieri.</string>
+    <string name="same_as_yesterday">Come ieri.</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="only_hours">%1$d h</string>
+    <string name="minutes_seconds">%1$d min %2$d s</string>
+    <string name="only_seconds">%1$d s</string>
+    <string name="add_city">Aggiungi città</string>
+    <string name="remove">Rimuovi</string>
+    <string name="remove_city">Rimuovere %1$s?</string>
+    <string name="same_time">Stessa ora</string>
+    <string name="time_ahead">%1$s avanti</string>
+    <string name="time_behind">%1$s indietro</string>
+    <string name="yesterday">Ieri</string>
+    <string name="too_many_cities">Puoi avere fino a 30 città.</string>
+
+    <!-- Timer and stopwatch -->
+    <string name="channel_timer_ended">Timer terminato</string>
+    <string name="channel_timer_running">Timer in corso</string>
+    <!-- On the Clock screen. The value is a time such as 10:00. -->
+    <string name="timer_start_with">%1$s, avvia</string>
+    <!-- For screen readers. First: Timer or Stopwatch. Second: Start, or a time. -->
+    <string name="tool_and_value">%1$s, %2$s</string>
+    <string name="timer_left">Timer, mancano %1$s</string>
+    <string name="open">Apri</string>
+    <string name="timer_set">Imposta il timer</string>
+    <string name="timer_ended">Tempo scaduto</string>
+    <string name="timer_until">Termina alle %1$s</string>
+    <string name="timer_paused">In pausa, mancano %1$s</string>
+    <string name="timer_missed">Il timer è terminato alle %1$s.</string>
+    <string name="delete_digit">Elimina l’ultima cifra</string>
+    <string name="plus_minute">+ 1 min</string>
+    <string name="start">Avvia</string>
+    <string name="stop">Ferma</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Riprendi</string>
+    <string name="reset">Azzera</string>
+    <string name="lap">Giro</string>
+    <string name="lap_number">Giro %1$d</string>
+
+    <!-- Below the time while an alarm rings, close to sunrise -->
+    <string name="sunrise_in">Alba tra %1$s</string>
+    <string name="sunrise_ago">Il sole è sorto %1$s fa</string>
+    <string name="sunrise_now">Il sole sta sorgendo ora</string>
+</resources>

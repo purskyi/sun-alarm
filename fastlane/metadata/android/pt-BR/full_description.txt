@@ -1,0 +1,15 @@
+O Sun Alarm acorda você com o sol, e não em um horário fixo. Escolha quanto tempo antes ou depois do nascer do sol você quer se levantar, e o alarme acompanha o sol todos os dias.
+
+<b>Configure uma única vez</b>
+<ul><li>Deslize o sol para qualquer momento entre 2 horas antes e 2 horas depois do nascer do sol</li><li>Veja o nascer do sol e o horário do alarme lado a lado</li><li>Defina um limite, por exemplo nunca antes das 6:30</li><li>Adicione vários alarmes, cada um com seus dias, som, vibração e soneca</li><li>Pule uma manhã sem mudar as outras</li></ul>
+
+<b>Acorde com calma</b>
+<ul><li>O som aumenta aos poucos e um sol desenhado nasce na tela</li><li>Acorde com Rossini, com sinos ou com um som do seu celular</li><li>Peça uma verificação de que você acordou de verdade</li></ul>
+
+<b>Feito para tocar</b>
+<ul><li>Toca na hora com o celular em repouso e depois de uma reinicialização</li><li>A verificação do alarme mostra o que pode impedi-lo e como corrigir</li><li>Uma verificação noturna avisa sobre problemas como volume zero ou bateria fraca</li></ul>
+
+<b>Privado</b>
+<ul><li>Funciona totalmente offline e não tem permissão de internet</li><li>Sem conta, sem anúncios, sem análise de uso, sem Google Play Services</li><li>Usa apenas seu local aproximado ou uma cidade que você escolher</li></ul>
+
+Requer Android 13 ou mais recente. Alguns celulares limitam os apps para economizar bateria, então faça o teste na verificação do alarme antes de confiar no Sun Alarm.

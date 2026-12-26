@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">Sonraki alarm ve gün doğumu</string>
+    <string name="widget_description">Sonraki alarmınızın ne zaman çalacağını ve güneşin bir dahaki sefere ne zaman doğacağını gösterir.</string>
+    <string name="widget_alarm">Alarm %1$s</string>
+    <string name="widget_sunrise">Gün doğumu %1$s %2$s</string>
+    <string name="widget_no_sunrise">Gün doğumu yok</string>
+    <string name="widget_check">Alarmınızı kontrol edin</string>
+</resources>

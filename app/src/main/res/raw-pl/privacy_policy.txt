@@ -1,0 +1,41 @@
+Polityka prywatności Sun Alarm
+
+Ostatnia aktualizacja: 26 grudnia 2026
+
+Ta polityka prywatności dotyczy aplikacji Sun Alarm na Androida, której autorem jest purskyi. Kod źródłowy znajduje się na https://github.com/purskyi/sun-alarm.
+
+W skrócie
+Sun Alarm niczego nie zbiera i niczego nie udostępnia. Nie ma dostępu do internetu, więc nie może nigdzie wysłać Twoich danych. Nie ma konta, reklam ani analityki.
+
+Z czego korzysta aplikacja, tylko na Twoim telefonie
+
+Lokalizacja. Sun Alarm musi wiedzieć, gdzie mniej więcej jesteś, aby obliczyć godzinę wschodu słońca. Jeśli na to pozwolisz, Android poda aplikacji przybliżoną pozycję. Aplikacja odczytuje ją na Twoją prośbę oraz ponownie, gdy jest otwarta, jeśli zapisana pozycja ma ponad 7 dni. Nigdy nie odczytuje lokalizacji w tle. Pozycja jest zaokrąglana do dwóch miejsc po przecinku, czyli do około 1 km. Przechowywana jest tylko najnowsza. Jeśli pamięć telefonu jest pełna, kopia bezpieczeństwa może zawierać poprzednią do czasu następnego zapisu. Możesz zamiast tego wybrać miasto lub wpisać współrzędne i nigdy nie udzielać zgody na lokalizację.
+
+Budziki i ustawienia. Aplikacja przechowuje godziny budzików, nazwę wpisaną dla budzika, wybrany dźwięk i ustawienia. Nazwa jest widoczna, gdy dzwoni jej budzik, także na ekranie blokady.
+
+Zegar, minutnik i stoper. Aplikacja przechowuje miasta dodane do zegara, minutnik, długość ostatniego odliczania, stoper z okrążeniami oraz ostatni dzień, w którym pokazała animację wyjątkowego dnia.
+
+Stan telefonu. Aby ostrzec Cię przed wszystkim, co może zatrzymać budzik, aplikacja sprawdza między innymi głośność budzika, tryb Nie przeszkadzać, poziom baterii, ograniczenia baterii i wolne miejsce. Pamięta też, o ile sekund spóźniło się ostatnich 7 budzików, bez ich godzin, oraz wersję systemu telefonu, aby zauważyć aktualizację. Gdy otwierasz aplikację, pyta ona Androida, czy została zatrzymana i kiedy dzwoni następny budzik telefonu, aby zauważyć utracony budzik.
+
+Udostępnianie
+Nie otrzymujemy, nie zbieramy, nie sprzedajemy ani nie udostępniamy żadnych z tych danych. Sam Android może pokazywać godzinę następnego budzika innym aplikacjom na telefonie, tak jak w przypadku każdego budzika. Jeśli dodasz widżet Sun Alarm, aplikacja ekranu głównego pokazuje godzinę następnego budzika i następnego wschodu słońca. Nie otrzymuje Twojej lokalizacji. Jeśli napiszesz do nas na GitHubie, Twoja wiadomość będzie tam publiczna.
+
+Bezpieczeństwo
+Lokalizacja, ustawienia, miasta i stoper są przechowywane w prywatnej pamięci aplikacji, którą Android chroni i szyfruje. Nie trafiają do kopii zapasowych ani nie są przenoszone na inny telefon. Najbliższe godziny budzenia, dni przerwy, ustawienia dźwięku i minutnik są przechowywane tam, gdzie aplikacja może je odczytać przed pierwszym odblokowaniem telefonu po ponownym uruchomieniu, aby budzik i minutnik mimo to zadzwoniły. Są tam też notatki o spóźnionych budzikach, wersja systemu, ostatni wyjątkowy dzień oraz wybór jasnego lub ciemnego trybu. Lokalizacja nie jest tam zapisywana.
+
+Jak długo przechowywane są dane i jak je usunąć
+Dane pozostają na telefonie, dopóki ich nie zmienisz lub nie usuniesz. „Usuń wszystkie moje dane” w Ustawieniach usuwa budziki, lokalizację, ustawienia, miasta, minutnik, stoper oraz notatki o spóźnionych budzikach i wersji systemu. Odinstalowanie aplikacji również je usuwa. Nie mamy żadnej kopii, więc nie mamy czego usuwać.
+
+Uprawnienia
+- Przybliżona lokalizacja: obliczanie wschodu słońca. Opcjonalnie.
+- Powiadomienia i budziki na pełnym ekranie: pokazywanie przycisków Drzemka i Wyłącz, gdy budzik dzwoni, pokazywanie uruchomionego minutnika oraz ostrzeganie o problemach.
+- Dokładne budziki, uruchamianie przy starcie, usługa na pierwszym planie, blokada uśpienia i wibracje: dzwonienie budzika i minutnika na czas, także po ponownym uruchomieniu, i dalsze dzwonienie przy wyłączonym ekranie.
+
+Dzieci
+Sun Alarm nie zbiera danych od nikogo, także od dzieci.
+
+Zmiany
+Jeśli ta polityka się zmieni, nowa wersja z nową datą pojawi się tutaj i w aplikacji.
+
+Kontakt
+Zadaj pytanie o prywatność na https://github.com/purskyi/sun-alarm/issues.

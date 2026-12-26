@@ -1,5 +1,8 @@
 package app.sunalarm.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -17,11 +20,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.sunalarm.R
 import app.sunalarm.data.AppSettings
+import app.sunalarm.data.LookChoice
 import app.sunalarm.domain.Place
 import java.time.LocalTime
 
@@ -41,6 +46,8 @@ fun SettingsScreen(
     onBack: () -> Unit,
     /** Opens at the location, ready to change it. */
     openPlace: Boolean = false,
+    look: LookChoice = LookChoice.SYSTEM,
+    onLook: (LookChoice) -> Unit = { },
 ) {
     var askingTime by rememberSaveable { mutableStateOf(false) }
     var changingPlace by rememberSaveable { mutableStateOf(openPlace) }
@@ -61,6 +68,10 @@ fun SettingsScreen(
             )
             SwitchRow(stringResource(R.string.loud), stringResource(R.string.loud_why), settings.loud, onLoud)
             SwitchRow(stringResource(R.string.early_notice), stringResource(R.string.early_notice_why), settings.earlyNotice, onEarlyNotice)
+        }
+        Section(stringResource(R.string.dark_mode)) {
+            Text(stringResource(R.string.dark_mode_why), Modifier.padding(bottom = 12.dp), Look.SoftInk)
+            LookPills(look, onLook)
         }
         Section(stringResource(R.string.location), Modifier.bringIntoViewRequester(placeInView)) {
             val place = settings.place
@@ -105,5 +116,23 @@ fun SettingsScreen(
             },
             dismissButton = { TextButton({ askingDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
+    }
+}
+
+@Composable
+private fun LookPills(look: LookChoice, onLook: (LookChoice) -> Unit) {
+    val pill: @Composable (LookChoice, Modifier) -> Unit = { choice, modifier ->
+        val name = when (choice) {
+            LookChoice.SYSTEM -> R.string.look_system
+            LookChoice.LIGHT -> R.string.look_light
+            LookChoice.DARK -> R.string.look_dark
+        }
+        Pill(stringResource(name), choice == look, { onLook(choice) }, modifier.testTag("look_${choice.name}"))
+    }
+    // Large text gets the full width, one below the other.
+    if (LocalDensity.current.fontScale > 1.3f) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { LookChoice.entries.forEach { pill(it, Modifier.fillMaxWidth()) } }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { LookChoice.entries.forEach { pill(it, Modifier.weight(1f)) } }
     }
 }

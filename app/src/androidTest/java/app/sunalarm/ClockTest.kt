@@ -4,6 +4,7 @@ import android.app.NotificationManager
 import android.content.Intent
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
@@ -329,7 +330,12 @@ class ClockTest {
         )
         screens.forEach { (name, screen) ->
             displays.forEach { (size, font) ->
-                show { DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(font)) { screen.first() } }
+                show {
+                    // A new key, so that no screen starts where the one before was scrolled to.
+                    key(name, size, font) {
+                        DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(font)) { screen.first() }
+                    }
+                }
                 runCatching(screen.second).onFailure { throw AssertionError("$name at $size, text x$font", it) }
             }
         }
@@ -341,7 +347,7 @@ class ClockTest {
     }
 
     private fun show(content: @Composable () -> Unit) {
-        scenario!!.onActivity { it.setContent { SunAlarmTheme(content) } }
+        scenario!!.onActivity { it.setContent { SunAlarmTheme(content = content) } }
         compose.waitForIdle()
     }
 }

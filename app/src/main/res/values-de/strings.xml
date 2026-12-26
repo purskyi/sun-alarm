@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sun Alarm</string>
+
+    <!-- Notifications and ringing -->
+    <string name="channel_ringing">Klingelnder Wecker</string>
+    <string name="channel_backup">Ersatz-Weckton</string>
+    <string name="channel_missed">Verpasste Wecker</string>
+    <string name="ringing_title">Guten Morgen</string>
+    <string name="ringing_title_plain">Wecker</string>
+    <string name="backup_text">Dein Wecker klingelt. Tippe, um Sun Alarm zu öffnen.</string>
+    <string name="missed_title">Verpasster Wecker</string>
+    <string name="missed_overtaken">Der Wecker um %1$s hat nicht geklingelt. Diese Zeit war in der neuen Zeitzone schon vorbei.</string>
+    <string name="awake_question">Bist du wach?</string>
+    <string name="awake_text">Ohne Antwort klingelt der Wecker um %1$s noch einmal.</string>
+    <string name="awake_yes">Ich bin wach</string>
+    <string name="evening_title">Prüfe deinen Wecker für %1$s</string>
+    <string name="evening_battery">Der Akku ist bei %1$d%% und das Telefon wird nicht geladen.</string>
+    <string name="snooze_for">%1$d Min. schlummern</string>
+    <string name="dismiss">Ausschalten</string>
+    <string name="slide_to_dismiss">Zum Ausschalten schieben</string>
+
+    <!-- Alarm line -->
+    <string name="sunrise_line">Sonnenaufgang %1$s → Wecker %2$s</string>
+    <string name="sunrise_line_spoken">Sonnenaufgang %1$s, Wecker %2$s, %3$s</string>
+    <string name="no_sunrise_line">%1$s → Wecker %2$s</string>
+    <string name="fallback_used">Zeit für Tage ohne Sonnenaufgang</string>
+    <string name="no_sunrise_line_spoken">%1$s, Wecker %2$s, %3$s</string>
+    <string name="polar_day">Kein Sonnenaufgang, die Sonne geht nicht unter</string>
+    <string name="polar_night">Kein Sonnenaufgang, die Sonne geht nicht auf</string>
+    <string name="no_place">Kein Standort gespeichert</string>
+    <string name="min_before">%1$d Min. davor</string>
+    <string name="min_after">%1$d Min. danach</string>
+    <string name="at_sunrise">Bei Aufgang</string>
+    <string name="min_before_sunrise">%1$d Min. vor Sonnenaufgang</string>
+    <string name="min_after_sunrise">%1$d Min. nach Sonnenaufgang</string>
+    <string name="limited_not_before">nie vor %1$s</string>
+    <string name="limited_not_after">nie nach %1$s</string>
+    <string name="today">Heute</string>
+    <string name="tomorrow">Morgen</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+
+    <!-- Home -->
+    <string name="rings_again">Klingelt noch einmal</string>
+    <string name="again_snoozed">Schlummert</string>
+    <string name="again_no_answer">Wenn du nicht bestätigst, dass du wach bist</string>
+    <string name="kept_time">geplant vor dem Wechsel von Standort oder Zeitzone</string>
+    <string name="next_alarm">Nächster Wecker: %1$s</string>
+    <string name="next_today">Nächster Wecker, heute</string>
+    <string name="next_tomorrow">Nächster Wecker, morgen</string>
+    <string name="next_on">Nächster Wecker, %1$s</string>
+    <string name="sun_at">Sonne um %1$s</string>
+    <string name="no_alarm_on">Kein Wecker ist an</string>
+    <string name="add_alarm">Wecker hinzufügen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="alarm_switch">Wecker um %1$s</string>
+    <string name="every_day">Jeden Tag</string>
+    <string name="weekdays">Montag bis Freitag</string>
+    <string name="weekends">Wochenende</string>
+    <string name="once">Einmal</string>
+    <string name="once_on">Einmal, %1$s</string>
+    <string name="fixed_line">Feste Zeit</string>
+    <string name="and_more">%1$s +%2$d</string>
+    <string name="and_more_spoken">%1$s und %2$d weitere</string>
+    <string name="problem_banner">Etwas könnte deinen Wecker verhindern.</string>
+    <string name="problem_notifications">Benachrichtigungen sind aus. Du würdest „Schlummern“ und „Ausschalten“ nicht sehen.</string>
+    <string name="problem_full_screen">Der Wecker öffnet sich vielleicht nicht über dem Sperrbildschirm.</string>
+    <string name="problem_exact">Exakte Wecker sind aus. Der Wecker könnte zu spät klingeln.</string>
+    <string name="problem_dnd">„Bitte nicht stören“ blockiert deinen Wecker.</string>
+    <string name="problem_background">Die Nutzung im Hintergrund ist eingeschränkt. Das kann deinen Wecker verhindern.</string>
+    <string name="problem_storage">Der Speicher ist fast voll. Das Telefon könnte Änderungen an deinen Weckern verlieren.</string>
+    <string name="problem_next">Dein Wecker ist nicht geplant.</string>
+    <string name="volume_banner">Die Weckerlautstärke ist null. Du würdest den Wecker nicht hören.</string>
+    <string name="travel_banner">Neue Zeitzone. Dein Wecker folgt weiter dem Sonnenaufgang an deinem gespeicherten Standort.</string>
+    <string name="travel_banner_place">Neue Zeitzone. Dein Wecker folgt weiter dem Sonnenaufgang in %1$s.</string>
+    <string name="check">Prüfen</string>
+    <string name="fix">Beheben</string>
+    <string name="update">Ändern</string>
+
+    <string name="off">Aus</string>
+    <string name="day_spoken">%1$s, Wecker %2$s, Sonnenaufgang %3$s</string>
+    <string name="slide_sun">Schiebe die Sonne, um die Zeit zu ändern</string>
+    <string name="preview">Vorschau</string>
+    <string name="preview_silent">Vorschau, ohne Ton</string>
+    <string name="earlier">5 Min. früher</string>
+    <string name="later">5 Min. später</string>
+    <string name="earlier_word">Früher</string>
+    <string name="later_word">Später</string>
+
+    <!-- Edit -->
+    <string name="edit_alarm">Wecker bearbeiten</string>
+    <string name="back">Zurück</string>
+    <string name="save">Speichern</string>
+    <string name="save_question">Diesen Wecker speichern?</string>
+    <string name="do_not_save">Nicht speichern</string>
+    <string name="rings_today">Klingelt heute um %1$s</string>
+    <string name="rings_tomorrow">Klingelt morgen um %1$s</string>
+    <string name="rings_on">Klingelt: %1$s, %2$s</string>
+    <string name="alarm_deleted">Wecker gelöscht</string>
+    <string name="delete">Löschen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="ok">OK</string>
+    <string name="with_the_sun">Mit der Sonne</string>
+    <string name="at_a_time">Feste Zeit</string>
+    <string name="change_alarm_time">Zeit ändern</string>
+    <string name="tap_time">%1$s, zum Ändern auf die Zeit tippen</string>
+    <string name="sunrise_is_at">Sonnenaufgang ist um %1$s</string>
+    <string name="rings_once">Keine Wiederholung. Klingelt einmal (%1$s) und schaltet sich dann selbst aus.</string>
+    <string name="label">Name</string>
+    <string name="no_label">Keiner</string>
+    <string name="edit_label">Name bearbeiten</string>
+    <string name="label_why">Wird angezeigt, wenn der Wecker klingelt, auch auf dem Sperrbildschirm.</string>
+    <string name="choose_a_day">Wähle mindestens einen Tag.</string>
+    <string name="not_before">Nie früher als</string>
+    <string name="not_after">Nie später als</string>
+    <string name="limits">Grenzen</string>
+    <string name="limits_none">Keine</string>
+    <string name="limits_between">%1$s – %2$s</string>
+    <string name="limits_conflict">Die Zeit bei „Nie früher als“ muss vor der bei „Nie später als“ liegen.</string>
+    <string name="change_time">%1$s: Zeit ändern</string>
+    <string name="sound">Ton</string>
+    <string name="bundled_sound">Glockenspiel</string>
+    <string name="phone_sound">Ton von diesem Telefon</string>
+    <string name="choose_sound">Vom Telefon wählen</string>
+    <string name="use_bundled">Glockenspiel verwenden</string>
+    <string name="music">Rossini, Wilhelm Tell</string>
+    <string name="use_music">Rossini, Wilhelm Tell verwenden</string>
+    <string name="credits">Musik und Lizenz</string>
+    <string name="music_changes">Komponiert von Gioachino Rossini. Zu einer Schleife gekürzt, leise Töne wurden lauter gemacht.</string>
+    <string name="sound_unreadable">Dieser Ton lässt sich nicht öffnen. Wähle einen anderen.</string>
+    <string name="fade_in">Wird über %1$d s lauter</string>
+    <string name="fade_off">Sofort volle Lautstärke</string>
+    <string name="fade_short">wird über %1$d s lauter</string>
+    <string name="fade_off_short">sofort volle Lautstärke</string>
+    <string name="vibrate">Vibrieren</string>
+    <string name="snooze">Schlummern</string>
+    <string name="ring_limit">Klingelt 10 Minuten. Wenn du nicht reagierst, hört der Wecker auf und klingelt an dem Tag nicht mehr.</string>
+    <string name="wake_check">Fragen, ob ich wach bin</string>
+    <string name="wake_check_why">Fragt 5 Min. nach dem Ausschalten nach. Ohne Antwort klingelt der Wecker 3 Min. später noch einmal.</string>
+    <string name="skip_ring">Nur %1$s auslassen</string>
+    <string name="skips">Lässt %1$s aus</string>
+
+    <!-- Skip or pause. %1$s and %2$s are days such as "Mon, Jan 4", or a day with a time. -->
+    <string name="skip_or_pause">Auslassen oder Pause</string>
+    <string name="next_days">Nächste 5 Tage</string>
+    <string name="sunrise_key">↑ Sonnenaufgang</string>
+    <string name="skip_title">Einmal auslassen</string>
+    <string name="skip_why">Lässt nur dieses eine Klingeln aus. An allen anderen Tagen bleibt der Wecker an.</string>
+    <string name="pause_title">Alle Wecker pausieren</string>
+    <string name="pause_why">Für den Urlaub. An diesen Tagen klingelt kein Wecker, außer einem, den du für einen einzelnen Tag stellst. Danach klingeln sie von selbst wieder. Eine Pause kann bis zu %1$d Tage dauern.</string>
+    <string name="pause_from">Erster ruhiger Tag</string>
+    <string name="pause_until">Letzter ruhiger Tag</string>
+    <string name="pause_first_ring">Erster Wecker nach der Pause: %1$s</string>
+    <string name="pause_start">Pause bis: %1$s</string>
+    <string name="pause_end">Pause beenden</string>
+    <string name="paused">Pause</string>
+    <string name="paused_until">Pause bis: %1$s</string>
+    <string name="pause_planned">Pause geplant: %1$s – %2$s</string>
+
+    <!-- "Already up?" notice before the alarm -->
+    <string name="early_notice">Hinweis vor dem Wecker</string>
+    <string name="early_notice_why">Eine stille Benachrichtigung eine Stunde vorher. Wenn du schon wach bist, lässt ihre Taste nur dieses eine Klingeln aus. Dafür muss das Telefon entsperrt sein.</string>
+    <string name="early_title">Schon wach?</string>
+    <string name="early_text">Der Wecker klingelt um %1$s.</string>
+    <string name="early_skip">Dieses Mal auslassen</string>
+    <string name="early_skipped">Der Wecker um %1$s wird ausgelassen</string>
+    <string name="early_status">Schon wach? Wecker um %1$s.</string>
+    <string name="skip">Auslassen</string>
+    <string name="undo">Rückgängig</string>
+    <string name="minutes_short">%1$d Min.</string>
+    <string name="offset_slider">Minuten vor oder nach Sonnenaufgang</string>
+
+    <!-- Place -->
+    <string name="location">Standort</string>
+    <string name="location_why">Sun Alarm muss ungefähr wissen, wo du bist, um den Sonnenaufgang zu berechnen. Android gibt der App einmalig einen ungefähren Standort. Er wird auf etwa 1 km gerundet, bleibt auf diesem Telefon und wird nie im Hintergrund abgefragt.</string>
+    <string name="use_location">Ungefähren Standort verwenden</string>
+    <string name="update_location">Standort jetzt aktualisieren</string>
+    <string name="locating">Standort wird gesucht …</string>
+    <string name="choose_city">Stadt wählen</string>
+    <string name="search_city">Stadt oder Land (englisch)</string>
+    <string name="no_city_found">Keine Stadt gefunden. Gib den englischen Namen ein, zum Beispiel Munich. Oder nimm eine größere Stadt in der Nähe oder gib Koordinaten ein.</string>
+    <string name="enter_coordinates">Koordinaten eingeben</string>
+    <string name="latitude">Breitengrad (−90 bis 90)</string>
+    <string name="longitude">Längengrad (−180 bis 180)</string>
+    <string name="coordinates_invalid">Gib einen Breitengrad von −90 bis 90 und einen Längengrad von −180 bis 180 ein.</string>
+    <string name="place_approximate">Ungefährer Standort (%1$s, %2$s)</string>
+    <string name="place_named">%1$s (%2$s, %3$s)</string>
+    <string name="place_manual">Koordinaten %1$s, %2$s</string>
+    <string name="location_updated">Standort aktualisiert</string>
+    <string name="location_denied">Der Standort ist nicht erlaubt. Wähle stattdessen eine Stadt.</string>
+    <string name="location_denied_kept">Der Standort ist nicht erlaubt. Dein gespeicherter Standort wird weiter verwendet.</string>
+    <string name="location_off">Der Standort ist ausgeschaltet. Wähle stattdessen eine Stadt.</string>
+    <string name="location_off_kept">Der Standort ist ausgeschaltet. Dein gespeicherter Standort wird weiter verwendet.</string>
+    <string name="location_timeout">Kein Standort rechtzeitig gefunden. Wähle stattdessen eine Stadt.</string>
+    <string name="location_timeout_kept">Kein Standort rechtzeitig gefunden. Dein gespeicherter Standort wird weiter verwendet.</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">Wach auf mit der Sonne</string>
+    <string name="setup_step">Schritt %1$d von %2$d</string>
+    <string name="setup_notifications">Lass den Wecker sichtbar sein</string>
+    <string name="setup_notifications_why">Benachrichtigungen zeigen die Tasten „Schlummern“ und „Ausschalten“, wenn der Wecker klingelt, auch auf dem Sperrbildschirm. Ohne sie lässt sich der Wecker vielleicht nur schwer ausschalten. Auch ein Timer, den du startest, braucht sie. Sonst meldet sich Sun Alarm nur bei Problemen mit deinem Wecker.</string>
+    <string name="allow_notifications">Benachrichtigungen erlauben</string>
+    <string name="setup_full_screen_why">Dein Telefon braucht außerdem die Erlaubnis, den Wecker über dem Sperrbildschirm zu öffnen.</string>
+    <string name="allow_full_screen">Wecker im Vollbild erlauben</string>
+    <string name="not_now">Nicht jetzt</string>
+    <string name="setup_first">Dein erster Wecker</string>
+    <string name="setup_first_alarm">Jeden Tag bei Sonnenaufgang. Du kannst das jederzeit ändern.</string>
+    <string name="next">Weiter</string>
+    <string name="keep_it">So lassen</string>
+    <string name="change">Ändern</string>
+
+    <!-- Settings -->
+    <string name="fallback_time">Zeit für Tage ohne Sonnenaufgang</string>
+    <string name="fallback_why">Gilt weit im Norden und Süden und solange kein Standort gespeichert ist.</string>
+    <string name="health_check">Wecker-Check</string>
+    <string name="health_why">Sieh nach, ob etwas auf diesem Telefon deinen Wecker verhindern könnte.</string>
+    <string name="dark_mode">Dunkles Design</string>
+    <string name="dark_mode_why">Für die ganze App, den Weckbildschirm und das Widget.</string>
+    <string name="look_system">System</string>
+    <string name="look_light">Hell</string>
+    <string name="look_dark">Dunkel</string>
+    <string name="extra_safety">Mehr Sicherheit</string>
+    <string name="evening_check">Abend-Check</string>
+    <string name="evening_check_why">Prüft dieses Telefon 9 Stunden vor dem Wecker. Du bekommst nur dann eine Benachrichtigung, wenn etwas ihn verhindern könnte, etwa Lautstärke null oder ein schwacher Akku.</string>
+    <string name="loud">Geringe Lautstärke anheben</string>
+    <string name="loud_why" formatted="false">Stellt die Weckerlautstärke auf 70%, solange ein Wecker klingelt, und danach wieder zurück.</string>
+    <string name="privacy">Datenschutz</string>
+    <string name="privacy_text">Sun Alarm hat keinen Internetzugriff. Dein Standort und deine Wecker bleiben auf diesem Telefon und werden nicht in Backups gespeichert. Android zeigt anderen Apps auf diesem Telefon die Zeit deines nächsten Weckers.</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="delete_data">Alle meine Daten löschen</string>
+    <string name="delete_data_question">Alle Wecker, deinen Standort, den Timer, die Stoppuhr, deine Städte und alle Einstellungen löschen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="save_failed">Speichern nicht möglich. Prüfe, ob das Telefon freien Speicher hat.</string>
+    <string name="too_many_alarms">Du kannst bis zu 50 Wecker haben.</string>
+    <string name="no_screen">Dieses Telefon hat diese Einstellungsseite nicht. Sieh in den Systemeinstellungen nach.</string>
+
+    <!-- Health check -->
+    <string name="health_all_fine">Alles in Ordnung</string>
+    <plurals name="health_to_fix">
+        <item quantity="one">%1$d Punkt zu beheben</item>
+        <item quantity="other">%1$d Punkte zu beheben</item>
+    </plurals>
+    <string name="status_ok">OK</string>
+    <string name="status_problem">Problem</string>
+    <string name="health_notifications">Benachrichtigung</string>
+    <string name="health_notifications_ok">Erlaubt</string>
+    <string name="health_notifications_bad">Aus. Du würdest „Schlummern“ und „Ausschalten“ nicht sehen.</string>
+    <string name="health_full_screen">Wecker im Vollbild</string>
+    <string name="health_full_screen_ok">Erlaubt</string>
+    <string name="health_full_screen_bad">Aus. Der Wecker klingelt trotzdem, zeigt aber nur eine Benachrichtigung.</string>
+    <string name="health_exact">Genaue Weckzeit</string>
+    <string name="health_exact_ok">Erlaubt</string>
+    <string name="health_exact_bad">Aus. Der Wecker könnte zu spät klingeln.</string>
+    <string name="health_volume">Weckerlautstärke</string>
+    <string name="health_volume_ok">%1$d%%</string>
+    <string name="health_volume_bad">Null. Das Telefon würde nur vibrieren.</string>
+    <string name="health_dnd">Bitte nicht stören</string>
+    <string name="health_dnd_ok">Blockiert Wecker nicht</string>
+    <string name="health_dnd_bad">An, und Wecker werden stummgeschaltet.</string>
+    <string name="health_battery">Akku-Optimierung</string>
+    <string name="health_battery_ok">Aus für Sun Alarm</string>
+    <string name="health_battery_bad">An. Manche Telefone stoppen Wecker, um Akku zu sparen. Stelle Sun Alarm auf „Uneingeschränkt“ oder „Nicht optimieren“.</string>
+    <string name="health_background">Nutzung im Hintergrund</string>
+    <string name="health_background_ok">Nicht eingeschränkt</string>
+    <string name="health_background_bad">Eingeschränkt. Das kann den Wecker verhindern.</string>
+    <string name="health_storage">Freier Speicher</string>
+    <string name="health_storage_ok">Genug</string>
+    <string name="health_storage_bad">Fast voll. Änderungen an deinen Weckern könnten verloren gehen.</string>
+    <string name="health_place">Standort für den Sonnenaufgang</string>
+    <string name="health_place_ok">Gespeichert</string>
+    <string name="health_place_bad">Fehlt. Wecker mit der Sonne klingeln zu deiner Zeit für Tage ohne Sonnenaufgang.</string>
+    <string name="health_next">Nächster geplanter Wecker</string>
+    <string name="health_next_none">Kein Wecker ist an. Schalte einen ein oder füge einen hinzu.</string>
+    <string name="health_next_bad">Nicht geplant. Tippe auf „Beheben“, um ihn neu zu planen.</string>
+    <string name="test_alarm">Test in 10 Sekunden klingeln lassen</string>
+    <string name="test_scheduled">Sperre jetzt dein Telefon. Der Test klingelt in 10 Sekunden.</string>
+</resources>

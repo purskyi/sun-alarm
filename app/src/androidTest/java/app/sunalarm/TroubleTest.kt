@@ -1,5 +1,6 @@
 package app.sunalarm
 
+import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
@@ -292,7 +293,10 @@ class TroubleTest {
     @Test
     fun missedAlarmsAndAnOpenQuestionComeBackAfterTheRing() {
         val manager = app.getSystemService(android.app.NotificationManager::class.java)
-        fun shown(channel: String) = manager.activeNotifications.any { it.notification.channelId == channel }
+        /** Android adds a header of its own to a group and removes it a moment after the last one. It is not counted. */
+        fun shown(channel: String) = manager.activeNotifications.any {
+            it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 && it.notification.channelId == channel
+        }
         val soon = Instant.now().plusSeconds(150)
         val snooze = Snooze(soon, android.os.SystemClock.elapsedRealtime() + 150_000, -5)
         planDueNow(1, 2)
@@ -322,7 +326,8 @@ class TroubleTest {
         RingService.dismiss(app)
         waitUntil("the missed alarm to come back") { shown(Notifications.CHANNEL_MISSED) }
         Thread.sleep(1_000)
-        assertEquals(false, shown(Notifications.CHANNEL_QUESTION))
+        val left = manager.activeNotifications.map { "${it.id} ${it.tag} ${it.notification.channelId} flags ${it.notification.flags}" }
+        assertEquals("$left ${plans()}", false, shown(Notifications.CHANNEL_QUESTION))
     }
 
     private fun ringingScreenOpen() = shell("dumpsys activity activities").lineSequence()

@@ -101,6 +101,7 @@ class RingService : Service() {
         runCatching { store.saveActive(ring) }
         runCatching { AlarmScheduler(this).keepGuard(true) }
         mutableRing.value = ring
+        if (first) runCatching { TimerService.showAlarmInstead(this, screen()) }
     }
 
     private fun goForeground() {
@@ -118,6 +119,10 @@ class RingService : Service() {
         Notifications.ringing(
             this, startedAt, plan?.snoozeMinutes ?: 10, plan?.fadeSeconds ?: 60, RingTitle.text(this, ringingIds.toList(), startedAt),
         )
+
+    private fun screen() = RingingActivity.intent(
+        this, startedAt, plan?.snoozeMinutes ?: 10, plan?.fadeSeconds ?: 60, RingTitle.text(this, ringingIds.toList(), startedAt),
+    )
 
     private fun showAgain() {
         getSystemService(NotificationManager::class.java).notify(Notifications.ID_RINGING, notification())

@@ -44,12 +44,12 @@ class WidgetPainter(context: Context) {
         WidgetLayout.of(size.width, size.height, resources.configuration.fontScale, words, fromSunrise, ::measure)
 
     /** [scale] is the number of pixels for one dp. */
-    fun paint(layout: WidgetLayout, fromSunrise: Float, scale: Float): Bitmap {
+    fun paint(layout: WidgetLayout, fromSunrise: Float, scale: Float, dark: Boolean): Bitmap {
         val width = (layout.width * scale).roundToInt().coerceAtLeast(1)
         val bitmap = createBitmap(width, (layout.height * scale).roundToInt().coerceAtLeast(1))
         val canvas = Canvas(bitmap)
         canvas.scale(scale, scale)
-        draw(canvas, layout, SunColors.at(fromSunrise))
+        draw(canvas, layout, SunColors.at(fromSunrise, dark))
         return bitmap
     }
 

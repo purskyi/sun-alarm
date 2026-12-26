@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget -->
+    <string name="widget_name">अगला अलार्म और सूर्योदय</string>
+    <string name="widget_description">दिखाता है कि आपका अगला अलार्म कब बजेगा और अगला सूर्योदय कब होगा।</string>
+    <string name="widget_alarm">अलार्म %1$s</string>
+    <string name="widget_sunrise">सूर्योदय %1$s %2$s</string>
+    <string name="widget_no_sunrise">सूर्योदय नहीं</string>
+    <string name="widget_check">अलार्म जाँचें</string>
+</resources>

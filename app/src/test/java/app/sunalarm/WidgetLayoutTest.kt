@@ -114,8 +114,9 @@ class WidgetLayoutTest {
     @Test
     fun wordsCanBeReadOnEverySky() {
         (-120..120).forEach { minutes ->
-            val colors = SunColors.at(minutes.toFloat())
-            assertTrue("$minutes: ${SunColors.contrast(colors.ink, colors.sky)}", SunColors.contrast(colors.ink, colors.sky) >= 4.4f)
+            listOf(false, true).map { SunColors.at(minutes.toFloat(), it) }.forEach { colors ->
+                assertTrue("$minutes: ${SunColors.contrast(colors.ink, colors.sky)}", SunColors.contrast(colors.ink, colors.sky) >= 4.4f)
+            }
         }
     }
 
@@ -123,15 +124,18 @@ class WidgetLayoutTest {
     @Test
     fun picturesStayWellBelowTheLimitOfAndroid() {
         val screen = 1_080L * 2_400
-        fun bytes(sizes: List<Pair<Float, Float>>): Double {
-            val scale = 3f * WidgetLayout.pictureScale(sizes, 3f, screen)
-            return sizes.sumOf { (w, h) -> w.toDouble() * h * scale * scale * 4 }
+        fun bytes(sizes: List<Pair<Float, Float>>, versions: Int = 1): Double {
+            val scale = 3f * WidgetLayout.pictureScale(sizes, 3f, screen, versions)
+            return versions * sizes.sumOf { (w, h) -> w.toDouble() * h * scale * scale * 4 }
         }
         val usual = listOf(320f to 150f, 660f to 90f)
         assertEquals(1f, WidgetLayout.pictureScale(usual, 3f, screen), 0f)
         assertTrue(bytes(usual) < screen * 6)
         assertTrue(bytes(List(8) { 1_200f to 800f }) < screen * 3.01)
         assertEquals(1f, WidgetLayout.pictureScale(emptyList(), 3f, screen), 0f)
+        // A light and a dark version together stay below it too, and a usual widget is still drawn in full size.
+        assertEquals(1f, WidgetLayout.pictureScale(usual, 3f, screen, versions = 2), 0f)
+        assertTrue(bytes(List(8) { 1_200f to 800f }, versions = 2) < screen * 3.01)
     }
 
     @Test

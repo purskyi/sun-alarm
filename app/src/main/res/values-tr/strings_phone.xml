@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything about what phone makers do to alarms. Kept in its own file, away from the texts of the other screens. -->
+<resources>
+    <!-- Notifications -->
+    <string name="missed_unanswered">Saat %1$s alarmı 10 dakika çaldı ve sonra durdu.</string>
+    <string name="missed_silent">Saat %1$s alarmı çalmadı. Telefon kapalı olabilir.</string>
+    <string name="missed_cut_off">Saat %1$s alarmı çalmaya başladı ancak telefon alarmı kesti.</string>
+    <string name="missed_too_late">Saat %1$s alarmı çalmadı. Telefon alarmı 3 saatten fazla geciktirdi.</string>
+    <string name="late_title">Telefonunuz geç çaldı</string>
+    <string name="late_text">Saat %1$s alarmı %2$d dk geç geldi. Telefonunuza uygun adımları görmek için Sun Alarm’da Ayarlar, Alarm kontrolü bölümünü açın.</string>
+
+    <!-- Home -->
+    <string name="lost_banner">Telefonunuz alarmınızı kaldırmıştı. Alarm yeniden kuruldu.</string>
+    <string name="stopped_banner">Sun Alarm durmaya zorlandı ve bu nedenle alarmınız kaldırıldı. Alarm yeniden kuruldu.</string>
+    <string name="updated_banner">Telefonunuz güncellendi. Pil ayarlarını yeniden kontrol edin.</string>
+
+    <!-- Health check -->
+    <string name="health_last">Ulaşan son alarm</string>
+    <string name="health_last_ok">Zamanında</string>
+    <string name="health_last_bad">%1$d dk geç. Telefonunuza uygun ayarları kontrol edin.</string>
+    <string name="health_last_bad_count">%1$d dk geç. Son alarm sayısı: %2$d, geç gelen: %3$d. Telefonunuza uygun ayarları kontrol edin.</string>
+    <string name="health_unused">Kullanılmıyorsa uygulama etkinliğini duraklat</string>
+    <string name="health_unused_ok">Sun Alarm için kapalı</string>
+    <string name="health_unused_bad">Açık. Sun Alarm birkaç ay kullanılmazsa Android, uygulamanın izinlerini kaldırıp uygulamayı durdurabilir. Düzelt düğmesine dokunun ve bu anahtarı kapatın. Adı biraz farklı olabilir.</string>
+    <string name="phone_steps_why">Birçok telefonda Sun Alarm’ın göremediği ek pil ayarları vardır. Lütfen bunları bir kez kontrol edin.</string>
+    <string name="phone_steps_open">Telefonunuz için ayarlar</string>
+
+    <!-- Steps for the phone -->
+    <string name="phone_steps">Telefonunuz için ayarlar</string>
+    <string name="phone_steps_setup">Telefon alarmınızı korusun</string>
+    <string name="phone_steps_intro">Bazı telefonlar pil tasarrufu için uygulamaları durdurur. Sun Alarm bu ayarları göremez. Bu nedenle ayarları bir kez, büyük bir sistem güncellemesinden sonra da yeniden kontrol edin. Telefonunuzda bir ad farklıysa bu adı telefonun ayarlarında arayın.</string>
+    <string name="phone_steps_later">Bunu şimdi veya daha sonra yapabilirsiniz. Sun Alarm’da adımları her zaman Ayarlar, Alarm kontrolü altında bulursunuz.</string>
+    <string name="phone_steps_last">Ardından “10 saniye sonra deneme çal” düğmesine dokunun ve telefonu kilitleyin. Bu deneme, bütün bir geceden sonra ne olacağını gösteremez. Bu yüzden ilk birkaç gün ikinci bir alarm kullanın.</string>
+    <string name="phone_other">Başka bir telefon</string>
+    <string name="open_never_sleeping">“Hiçbir zaman uyku moduna alınmayan uygulamalar” ekranını aç</string>
+    <string name="open_autostart">“Otomatik başlatma” ekranını aç</string>
+    <string name="open_other_permissions">“Diğer izinler” ekranını aç</string>
+    <string name="open_app_info">Uygulama bilgilerini aç</string>
+    <string name="step_spoken">Adım %1$d. %2$s</string>
+
+    <string name="maker_samsung">Samsung</string>
+    <string name="maker_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="maker_oppo">OPPO, OnePlus, realme</string>
+    <string name="maker_vivo">vivo, iQOO</string>
+    <string name="maker_honor">Honor, Huawei</string>
+    <string name="maker_tecno">Tecno, Infinix, itel</string>
+    <string name="maker_other">Motorola, Google Pixel ve diğer telefonlar</string>
+
+    <string-array name="steps_samsung">
+        <item>Ayarlar, Pil, “Arka plan kullanım sınırları” ekranını açın. Bazı telefonlarda Pil, “Pil ve cihaz bakımı” veya “Cihaz bakımı” içindedir.</item>
+        <item>“Hiçbir zaman uyku moduna alınmayan uygulamalar” (veya “Hiçbir zaman otomatik uyku moduna alınmayan uygulamalar”) ekranını açın, + simgesine dokunun ve Sun Alarm’ı ekleyin.</item>
+        <item>Sun Alarm’ın “Uyku modundaki uygulamalar” veya “Derin uykuya alınmış uygulamalar” altında olmadığını kontrol edin.</item>
+        <item>Ayarlar, Uygulamalar, Sun Alarm, Pil ekranını açın ve “Kısıtlanmamış” seçeneğini belirleyin.</item>
+    </string-array>
+    <string-array name="steps_xiaomi">
+        <item>Ayarlar, Uygulamalar, Uygulamaları yönet, Sun Alarm ekranını açın. “Otomatik başlatma” seçeneğini açın. Bazı telefonlarda bu seçenek Ayarlar, Uygulamalar, İzinler, “Arka planda otomatik başlatma” altındadır.</item>
+        <item>Sun Alarm sayfasında “Pil tasarrufu” (adı “Pil” veya “Güç” olabilir) bölümünü açın ve “Kısıtlama yok” seçeneğini belirleyin.</item>
+        <item>“Diğer izinler” bölümünü açın. Görüyorsanız “Kilit ekranında göster” ve “Arka planda çalışırken yeni pencereler aç” (veya “Arka planda çalışırken açılır pencereleri göster”) izinlerini verin.</item>
+        <item>“Kullanılmıyorsa uygulama etkinliğini duraklat” seçeneğini kapatın.</item>
+        <item>Son uygulamalarda Sun Alarm kartını basılı tutun ve kilide dokunun.</item>
+    </string-array>
+    <string-array name="steps_oppo">
+        <item>Ayarlar, Uygulamalar, Uygulama yönetimi, Sun Alarm, Pil kullanımı ekranını açın. Orada yoksa Ayarlar’da “Uygulama pil yönetimi” ifadesini arayın.</item>
+        <item>“Arka plan etkinliğine izin ver” seçeneğini açın.</item>
+        <item>Görüyorsanız “Otomatik başlatmaya izin ver” seçeneğini açın.</item>
+        <item>Geri dönün ve “Kullanılmıyorsa uygulama etkinliğini duraklat” seçeneğini kapatın.</item>
+        <item>Son uygulamalarda Sun Alarm kartındaki menüyü açın ve “Kilitle” seçeneğine dokunun.</item>
+    </string-array>
+    <string-array name="steps_vivo">
+        <item>Ayarlar, Pil, “Arka planda güç tüketimi yönetimi” (veya “Arka planda yüksek güç tüketimi”) ekranını açın. Sun Alarm için buna izin verin.</item>
+        <item>Ayarlar’da “Otomatik başlatma” ifadesini arayın ve Sun Alarm için açın.</item>
+        <item>Sun Alarm simgesini basılı tutun, Uygulama bilgileri, İzinler ekranını açın. Görüyorsanız “Kilit ekranında göster” ve “Arka planda açılır pencereler” izinlerini verin.</item>
+        <item>Son uygulamalarda Sun Alarm’ı kilitleyin.</item>
+    </string-array>
+    <string-array name="steps_honor">
+        <item>Ayarlar’da “Uygulama başlatma” (veya “Başlatma”) ifadesini arayın ve Sun Alarm’ı bulun.</item>
+        <item>“Otomatik olarak yönet” seçeneğini kapatın.</item>
+        <item>Açılan pencerede “Otomatik başlatma”, “İkincil başlatma” ve “Arka planda çalıştır” seçeneklerini açın.</item>
+        <item>Son uygulamalarda Sun Alarm’ı kilitlemek için aşağı kaydırın.</item>
+    </string-array>
+    <string-array name="steps_tecno">
+        <item>Ayarlar, Uygulama yönetimi, Uygulama listesi, Sun Alarm, Pil ekranını açın ve “Kısıtlanmamış” seçeneğini belirleyin.</item>
+        <item>Phone Master, Araç kutusu, Otomatik başlatma yönetimi ekranını açın ve Sun Alarm’a izin verin.</item>
+        <item>Son uygulamalarda Sun Alarm’ı kilitleyin.</item>
+    </string-array>
+    <string-array name="steps_other">
+        <item>Ayarlar, Uygulamalar, Sun Alarm, Uygulama pil kullanımı ekranını açın ve “Kısıtlanmamış” seçeneğini belirleyin.</item>
+        <item>Sun Alarm sayfasında “Kullanılmıyorsa uygulama etkinliğini duraklat” seçeneğini kapatın.</item>
+    </string-array>
+</resources>
