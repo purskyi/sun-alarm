@@ -224,11 +224,18 @@ try {
         $back = Wait-For 25 { Is-Ringing }; $s = Wait-Sound; Dismiss
         ($back -and $s -eq 'playing'); "rang again: $back, sound: $s"
     }
-    Test 'Time zone changes' 'The alarm moves to the same local time in the new zone' {
-        $zone = Sh 'getprop persist.sys.timezone'; $at = Plant; $local = Sh "date -d @$at +%H:%M"
+    Test 'Time zone changes, alarm in 4 hours' 'The alarm moves to the same local time in the new zone' {
+        $zone = Sh 'getprop persist.sys.timezone'; $at = Plant 14400; $local = Sh "date -d @$at +%H:%M"
         $null = Sh 'cmd alarm set-timezone Asia/Tokyo'; $null = Wait-For 10 { (First-Ring) -ne $at }
         $moved = First-Ring; $now = Sh "date -d @$([long]$moved) +%H:%M"; $null = Sh "cmd alarm set-timezone $zone"
         ($moved -ne $at -and $now -eq $local); "$local before, $now in Tokyo"
+    }
+    Test 'Time zone changes minutes before the alarm' 'That ring still comes at its moment, later ones follow the new zone' {
+        $zone = Sh 'getprop persist.sys.timezone'; $at = Plant; $local = Sh "date -d @$at +%H:%M"
+        $null = Sh 'cmd alarm set-timezone Asia/Tokyo'; Start-Sleep 3; $kept = (First-Ring) -eq $at
+        $late = Ring-Soon $at; $s = Wait-Sound; Dismiss; Start-Sleep 2
+        $next = Sh "date -d @$([long](First-Ring)) +%H:%M"; $null = Sh "cmd alarm set-timezone $zone"
+        ($kept -and (Rang $late $s) -and $next -eq $local); "$(Say $late $s), next one at $next in Tokyo ($local before)"
     }
     Test 'Clock moved forward past the alarm by 5 min' 'Rings at once' {
         $at = Plant; Set-Clock ($at + 300); $on = Wait-For 15 { Is-Ringing }; $s = Wait-Sound; Dismiss

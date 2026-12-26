@@ -73,6 +73,7 @@ class RingService : Service() {
         }
         ringingIds += id
 
+        if (first) runCatching { Notifications.makeRoomForRinging(this) }
         try {
             goForeground()
         } catch (_: Exception) {

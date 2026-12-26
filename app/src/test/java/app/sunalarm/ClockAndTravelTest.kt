@@ -170,9 +170,11 @@ class ClockAndTravelTest {
             var kept: PlannedRing? = null
             while (phone.now < end) {
                 // The app remembers the last ring. An older one can only come again after two long flights within hours.
-                val expected = kept ?: phone.expected { ring ->
+                val ordinary = phone.expected { ring ->
                     phone.rang.lastOrNull()?.let { it.date == ring.date && ring.trigger < it.trigger.plus(Duration.ofHours(12)) } == true
                 }
+                // In the new place the next morning can come even before the ring that was kept.
+                val expected = listOfNotNull(kept, ordinary).minBy { it.trigger }
                 assertEquals("case $case: ${phone.alarm} in ${phone.zone} at ${phone.now}, last ${phone.rang.lastOrNull()}", expected, phone.next)
                 if (!moved && random.nextInt(6) == 0) {
                     // Somewhere else, once between two alarms, at any moment. The place is not always updated.
@@ -187,7 +189,7 @@ class ClockAndTravelTest {
                 } else {
                     phone.ringNext()
                     moved = false
-                    kept = null
+                    kept = kept?.takeIf { it.trigger > phone.now }
                 }
             }
             assertTrue("case $case", phone.missed.isEmpty())

@@ -225,24 +225,59 @@ class TroubleTest {
         }
     }
 
+    /**
+     * Uses a real ring with its service. Since Android 15 a sound that is played without one gets no audio focus,
+     * and then the player would rightly doubt that it can be heard.
+     */
     @Test
     fun turningTheVolumeToZeroWhileRingingVibrates() {
-        val doubtful = CountDownLatch(1)
-        lateinit var player: AlarmPlayer
-        val main = InstrumentationRegistry.getInstrumentation()
-        main.runOnMainSync {
-            player = AlarmPlayer(app, listOf(Notifications.bundledSound(app)), 0, doubtful::countDown).also { it.start() }
-        }
+        planDueNow(1, vibrate = false)
+        val before = vibrationRequests()
+        AlarmReceiver().onReceive(app, Intent(AlarmReceiver.ACTION_FIRE).putExtra(AlarmReceiver.EXTRA_ID, 1))
         try {
             waitUntil("the sound") { alarmSoundPlaying() }
-            assertFalse("Doubtful although it can be heard", doubtful.await(8, TimeUnit.SECONDS))
+            Thread.sleep(6_000)
+            assertEquals("Vibrates although it can be heard", emptySet<String>(), vibrationRequests() - before)
             silenceAlarmStream()
-            assertTrue(doubtful.await(5, TimeUnit.SECONDS))
+            waitUntil("a request to vibrate") { (vibrationRequests() - before).isNotEmpty() }
         } finally {
-            main.runOnMainSync { player.release() }
             shell("cmd notification set_dnd off")
         }
     }
+
+    /** Android 16 groups the notifications of an app by itself, and a grouped one no longer opens the full screen. */
+    @Test
+    fun theRingingScreenOpensWhileOtherNotificationsAreShown() {
+        shell("appops set --uid ${app.packageName} USE_FULL_SCREEN_INTENT allow")
+        val before: List<Pair<String, () -> Unit>> = listOf(
+            "nothing" to { },
+            "the evening warning" to { Notifications.showEvening(app, Instant.now(), "Test") },
+            "a missed alarm" to { Notifications.showMissed(app, 7, Instant.now()) },
+            "the question" to { Notifications.showQuestion(app, 8, Instant.now()) },
+            "two of them" to {
+                Notifications.showEvening(app, Instant.now(), "Test")
+                Notifications.showMissed(app, 7, Instant.now())
+            },
+        )
+        val hidden = before.filterNot { (_, show) ->
+            show()
+            Thread.sleep(3_000)
+            shell("input keyevent KEYCODE_SLEEP")
+            Thread.sleep(3_000)
+            planDueNow(1)
+            AlarmReceiver().onReceive(app, Intent(AlarmReceiver.ACTION_FIRE).putExtra(AlarmReceiver.EXTRA_ID, 1))
+            val opened = runCatching { waitUntil("the ringing screen", 8) { ringingScreenOpen() } }.isSuccess
+            RingService.dismiss(app)
+            waitUntil("the end") { !RingService.isRinging && !ringingScreenOpen() }
+            Notifications.cancelAll(app)
+            shell("input keyevent KEYCODE_WAKEUP")
+            shell("wm dismiss-keyguard")
+            Thread.sleep(2_000)
+            opened
+        }.map { it.first }
+        assertEquals("The screen stayed away with", emptyList<String>(), hidden)
+    }
+
     private fun ringingScreenOpen() = shell("dumpsys activity activities").lineSequence()
         .any { it.contains("topResumedActivity") && it.contains("RingingActivity") }
 }

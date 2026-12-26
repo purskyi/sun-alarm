@@ -105,6 +105,13 @@ object Notifications {
 
     fun cancelBackup(context: Context) = manager(context).cancel(ID_BACKUP)
 
+    /**
+     * Android 16 groups the notifications of an app by itself, and a grouped one does not open the full screen.
+     * So everything older goes before an alarm rings.
+     */
+    fun makeRoomForRinging(context: Context) = manager(context).activeNotifications.map { it.id }
+        .filter { it != ID_RINGING && it != ID_BACKUP }.forEach(manager(context)::cancel)
+
     fun showMissed(context: Context, alarmId: Int, at: Instant) {
         val notification = Notification.Builder(context, CHANNEL_MISSED)
             .setSmallIcon(R.drawable.ic_notification)
