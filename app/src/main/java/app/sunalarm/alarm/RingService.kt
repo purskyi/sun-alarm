@@ -15,6 +15,7 @@ import android.os.PowerManager
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.VibratorManager
+import android.service.notification.StatusBarNotification
 import app.sunalarm.data.ActiveRing
 import app.sunalarm.data.PlanStore
 import app.sunalarm.domain.RingPlan
@@ -39,6 +40,7 @@ class RingService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var volumeBefore: Int? = null
     private var lastStart = 0
+    private var putAside = emptyList<StatusBarNotification>()
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -73,7 +75,7 @@ class RingService : Service() {
         }
         ringingIds += id
 
-        if (first) runCatching { Notifications.makeRoomForRinging(this) }
+        if (first) runCatching { putAside = Notifications.makeRoomForRinging(this) }
         try {
             goForeground()
         } catch (_: Exception) {
@@ -166,8 +168,10 @@ class RingService : Service() {
     }
 
     private fun missed() {
-        plan?.let { Notifications.showMissed(this, it.alarmId, startedAt) }
+        val missed = plan
         finish()
+        // Last, so that an older notice of the same alarm does not replace it.
+        missed?.let { Notifications.showMissed(this, it.alarmId, startedAt) }
     }
 
     private fun finish() {
@@ -182,6 +186,8 @@ class RingService : Service() {
         closeScreen()
         stopForeground(STOP_FOREGROUND_REMOVE)
         Notifications.cancelBackup(this)
+        runCatching { Notifications.bringBack(this, putAside, AlarmScheduler(this).waitingForAnswer()) }
+        putAside = emptyList()
         stop()
     }
 

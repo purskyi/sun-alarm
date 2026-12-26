@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
 import android.net.Uri
+import android.service.notification.StatusBarNotification
 import app.sunalarm.MainActivity
 import app.sunalarm.R
 import app.sunalarm.ui.formatTime
@@ -107,10 +108,18 @@ object Notifications {
 
     /**
      * Android 16 groups the notifications of an app by itself, and a grouped one does not open the full screen.
-     * So everything older goes before an alarm rings.
+     * So everything older goes before an alarm rings. Returns what the person should still see afterwards.
      */
-    fun makeRoomForRinging(context: Context) = manager(context).activeNotifications.map { it.id }
-        .filter { it != ID_RINGING && it != ID_BACKUP }.forEach(manager(context)::cancel)
+    fun makeRoomForRinging(context: Context): List<StatusBarNotification> {
+        val older = manager(context).activeNotifications.filter { it.id != ID_RINGING && it.id != ID_BACKUP }
+        older.forEach { manager(context).cancel(it.id) }
+        return older.filter { it.notification.channelId == CHANNEL_MISSED || it.notification.channelId == CHANNEL_QUESTION }
+    }
+
+    /** Shows again what [makeRoomForRinging] returned. A question only if [waiting] is the alarm it belongs to. */
+    fun bringBack(context: Context, older: List<StatusBarNotification>, waiting: Int?) = older
+        .filter { it.notification.channelId == CHANNEL_MISSED || it.id - ID_QUESTION_BASE == waiting }
+        .forEach { notify(context, it.id, it.notification) }
 
     fun showMissed(context: Context, alarmId: Int, at: Instant) {
         val notification = Notification.Builder(context, CHANNEL_MISSED)
