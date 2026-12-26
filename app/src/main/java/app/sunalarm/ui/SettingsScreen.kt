@@ -86,6 +86,10 @@ fun SettingsScreen(
             SideButton(stringResource(R.string.privacy_policy), onPolicy, Modifier.fillMaxWidth().padding(top = 8.dp))
             SideButton(stringResource(R.string.delete_data), { askingDelete = true }, Modifier.fillMaxWidth().padding(top = 8.dp))
         }
+        Section(stringResource(R.string.credits)) {
+            Text(stringResource(R.string.music_credit), Modifier.testTag("music_credit"), Look.SoftInk)
+            Text(stringResource(R.string.music_changes), Modifier.padding(top = 8.dp), Look.SoftInk)
+        }
     }
 
     if (askingTime) {

@@ -366,23 +366,34 @@ private fun SoundRow(alarm: Alarm, open: Boolean, onOpen: () -> Unit, onChange: 
         if (uri != null && canOpen(context, uri)) onChange(alarm.copy(soundUri = uri.toString())) else onMessage(R.string.sound_unreadable)
     }
     val title by produceState<String?>(null, alarm.soundUri) {
-        value = alarm.soundUri?.let { withContext(Dispatchers.IO) { soundTitle(context, it) } }
+        value = alarm.soundUri?.takeIf { it != Alarm.CHIMES }?.let { withContext(Dispatchers.IO) { soundTitle(context, it) } }
     }
     val pick = {
         val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
             .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, false)
-            .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, alarm.soundUri?.let(Uri::parse))
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, alarm.soundUri?.takeIf { it != Alarm.CHIMES }?.let(Uri::parse))
         runCatching { picker.launch(intent) }.onFailure { onMessage(R.string.no_screen) }
         Unit
     }
-    val name = if (alarm.soundUri == null) stringResource(R.string.bundled_sound) else title ?: stringResource(R.string.phone_sound)
+    val name = when (alarm.soundUri) {
+        null -> stringResource(R.string.music)
+        Alarm.CHIMES -> stringResource(R.string.bundled_sound)
+        else -> title ?: stringResource(R.string.phone_sound)
+    }
     val short = if (alarm.fadeSeconds == 0) stringResource(R.string.fade_off_short) else stringResource(R.string.fade_short, alarm.fadeSeconds)
     FoldRow(stringResource(R.string.sound), "$name, $short", open, onOpen, Modifier.testTag("sound")) {
-        SideButton(stringResource(R.string.choose_sound), pick, Modifier.fillMaxWidth())
-        if (alarm.soundUri != null) {
-            SideButton(stringResource(R.string.use_bundled), { onChange(alarm.copy(soundUri = null)) }, Modifier.fillMaxWidth().padding(top = 8.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (alarm.soundUri != null) {
+                SideButton(stringResource(R.string.use_music), { onChange(alarm.copy(soundUri = null)) }, Modifier.fillMaxWidth().testTag("use_music"))
+            }
+            if (alarm.soundUri != Alarm.CHIMES) {
+                SideButton(
+                    stringResource(R.string.use_bundled), { onChange(alarm.copy(soundUri = Alarm.CHIMES)) }, Modifier.fillMaxWidth().testTag("use_chimes"),
+                )
+            }
+            SideButton(stringResource(R.string.choose_sound), pick, Modifier.fillMaxWidth())
         }
         val fade = if (alarm.fadeSeconds == 0) stringResource(R.string.fade_off) else stringResource(R.string.fade_in, alarm.fadeSeconds)
         Text(fade, Modifier.padding(top = 14.dp), style = MaterialTheme.typography.titleSmall)

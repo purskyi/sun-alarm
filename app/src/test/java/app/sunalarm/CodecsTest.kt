@@ -107,6 +107,7 @@ class CodecsTest {
     @Test
     fun onlyContentSoundsAreAllowed() {
         assertTrue(Alarm.isAllowedSound("content://media/external/audio/media/5"))
+        assertTrue(Alarm.isAllowedSound(Alarm.CHIMES))
         listOf("file:///sdcard/a.mp3", "http://example.com/a.mp3", "content://", "", "content://" + "a".repeat(2_000))
             .forEach { assertFalse(it.take(40), Alarm.isAllowedSound(it)) }
     }

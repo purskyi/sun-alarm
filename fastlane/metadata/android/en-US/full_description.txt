@@ -4,7 +4,7 @@ Sun Alarm wakes you by the sun, not by a fixed time. Choose how long before or a
 <ul><li>Slide the sun to any time from 2 hours before to 2 hours after sunrise</li><li>See the sunrise and your alarm time side by side</li><li>Set a limit, such as never earlier than 6:30</li><li>Add several alarms, each with its own days, sound, vibration and snooze</li><li>Skip one morning without changing the others</li></ul>
 
 <b>Wake up gently</b>
-<ul><li>The sound fades in, and a drawn sun rises on the screen</li><li>Use the built-in chimes or a sound from your phone</li><li>Ask for a check that you are really awake</li></ul>
+<ul><li>The sound fades in, and a drawn sun rises on the screen</li><li>Wake up to Rossini, to chimes or to a sound from your phone</li><li>Ask for a check that you are really awake</li></ul>
 
 <b>Made to ring</b>
 <ul><li>Rings on time while the phone sleeps, and after a restart</li><li>The alarm health check shows what could stop an alarm, and how to fix it</li><li>An evening check warns you about problems such as zero volume or a low battery</li></ul>

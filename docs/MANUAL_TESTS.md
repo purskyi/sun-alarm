@@ -28,7 +28,7 @@ The button "Ring a test in 10 seconds" (Settings, Alarm health check) is enough 
 | 16 | Turn the headphones off while it rings | Sound goes on from the phone | | | | |
 | 17 | Plug in wired or USB headphones, ring a test | Sound is heard from the phone as well | | | | |
 | 18 | Ring a test during a phone call | Quiet sound and vibration. The call goes on | | | | |
-| 19 | Choose a sound from the phone, delete that file, ring a test | The bundled sunrise sound plays | | | | |
+| 19 | Choose a sound from the phone, delete that file, ring a test | The music of the app plays | | | | |
 | 20 | TalkBack on: set an alarm, change the offset, dismiss a test | Every control is read out. Turn off is a normal button | | | | |
 | 21 | Font size and display size at maximum | Nothing important is cut off. Both ringing buttons are visible | | | | |
 | 22 | Remove animations (accessibility settings), ring a test | The final sunrise picture shows at once and stands still | | | | |
@@ -63,6 +63,7 @@ The button "Ring a test in 10 seconds" (Settings, Alarm health check) is enough 
 | 50 | Change an alarm and go back with the button and with the gesture | It asks if the alarm should be saved. After saving it says when it rings | | | | |
 | 51 | Delete an alarm and tap Undo | It is back and rings | | | | |
 | 52 | Read Home, Edit and Setup with the largest text size of the phone | No word is cut off | | | | |
+| 53 | Let an alarm with the music ring for 2 minutes | It begins softly and repeats every 47 seconds without a click or a long gap | | | | |
 
 ## 2. Samsung only
 

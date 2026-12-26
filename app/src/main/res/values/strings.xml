@@ -119,9 +119,11 @@
     <string name="limits_conflict">“Never earlier than” must come before “never later than”.</string>
     <string name="change_time">Change %1$s</string>
     <string name="sound">Sound</string>
+    <string name="music">Rossini, William Tell</string>
     <string name="bundled_sound">Sunrise chimes</string>
     <string name="phone_sound">Sound from this phone</string>
     <string name="choose_sound">Choose from phone</string>
+    <string name="use_music">Use Rossini, William Tell</string>
     <string name="use_bundled">Use sunrise chimes</string>
     <string name="sound_unreadable">That sound cannot be opened. Choose another one.</string>
     <string name="fade_in">Fades in over %1$d s</string>
@@ -215,6 +217,9 @@
     <string name="evening_check_why">Looks at this phone 9 hours before the alarm. You get a notification only if something could stop it, such as zero volume or a low battery.</string>
     <string name="loud">Raise a low volume</string>
     <string name="loud_why">Turns the alarm volume up to 70% while an alarm rings, and back down afterwards.</string>
+    <string name="credits">Music and licence</string>
+    <string name="music_credit" translatable="false">\"Ranz des Vaches\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/</string>
+    <string name="music_changes">Composed by Gioachino Rossini. Shortened to a loop, with the soft notes raised.</string>
     <string name="privacy">Privacy</string>
     <string name="privacy_text">Sun Alarm has no internet access. Your location and alarms stay on this phone and are left out of backups. Android shows the time of your next alarm to other apps on this phone.</string>
     <string name="privacy_policy">Privacy policy</string>

@@ -65,7 +65,7 @@ your phone**. They come from support pages and guides and were not tried on a re
 
 - Each alarm is a system alarm clock (`AlarmManager.setAlarmClock` with `USE_EXACT_ALARM`). Doze and battery saver do not delay it.
 - The alarm starts a foreground service (`systemExempted` on Android 14 and later). Only then does the sound start, as an alarm.
-- If the chosen sound fails, the bundled one plays. If no sound can play, or the volume is zero, the phone vibrates.
+- If the chosen sound fails, the music of the app plays, and then its chimes. If no sound can play, or the volume is zero, the phone vibrates.
 - If Android refuses the service, a notification with the alarm sound takes over.
 - The ringing screen has its own process, so a drawing problem cannot stop the sound.
 - While it rings, a guard alarm is always one minute ahead. If the phone kills the app, the ringing goes on from there.
@@ -129,6 +129,11 @@ Copyright 2026 purskyi. Sun Alarm is free software under the GNU General Public 
 version (SPDX: GPL-3.0-or-later), see [LICENSE](LICENSE). The Inter Tight font is under the SIL Open Font License 1.1, see
 [docs/INTER_TIGHT_OFL.txt](docs/INTER_TIGHT_OFL.txt).
 
+The alarm music has its own licence, see [docs/MUSIC_LICENCE.md](docs/MUSIC_LICENCE.md):
+"Ranz des Vaches" Kevin MacLeod (incompetech.com),
+licensed under Creative Commons: By Attribution 4.0 License, <http://creativecommons.org/licenses/by/4.0/>.
+Changes: shortened to a loop, soft notes raised.
+
 ## Libraries and checksums
 
 Every version is fixed in `gradle/libs.versions.toml`. Gradle checks each downloaded file against
@@ -140,4 +145,5 @@ gradlew --write-verification-metadata sha256 :app:assembleDebug :app:assembleRel
 
 and look at the difference before you keep it. `app/src/test/resources/noaa_sunrise.csv` comes from the NOAA Solar Calculator.
 The font is Inter Tight under the [SIL Open Font License](docs/INTER_TIGHT_OFL.txt).
-The sounds were made for this app with `scripts/make_sound.py` and `scripts/make_timer_sound.py`.
+The chimes and the timer sound were made for this app with `scripts/make_sound.py` and `scripts/make_timer_sound.py`. The alarm music
+was cut from a recording with `scripts/make_andante.py`.

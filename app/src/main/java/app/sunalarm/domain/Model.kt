@@ -54,7 +54,7 @@ data class Alarm(
     val days: Set<DayOfWeek> = DayOfWeek.entries.toSet(),
     val notBefore: LocalTime? = null,
     val notAfter: LocalTime? = null,
-    /** Null means the sound bundled with the app. */
+    /** Null means the music that comes with the app, [CHIMES] its chimes. Everything else is a sound of the phone. */
     val soundUri: String? = null,
     val vibrate: Boolean = true,
     val snoozeMinutes: Int = 10,
@@ -99,12 +99,15 @@ data class Alarm(
         const val MAX_LABEL = 40
         val SNOOZE_CHOICES = listOf(5, 10, 15)
 
+        /** Not an address, because the numbers of sounds inside the app change with every version. */
+        const val CHIMES = "chimes"
+
         /** One short line without control characters, or null when nothing is left. */
         fun cleanLabel(text: String): String? = text.map { if (it.isISOControl()) ' ' else it }.joinToString("").trim()
             .take(MAX_LABEL).let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }.trim().ifEmpty { null }
 
-        /** Only content URIs, which the system checks for access. No files and no web addresses. */
-        fun isAllowedSound(uri: String): Boolean = uri.startsWith("content://") && uri.length in 12..1_000
+        /** The chimes of the app, or content URIs, which the system checks for access. No files and no web addresses. */
+        fun isAllowedSound(uri: String): Boolean = uri == CHIMES || uri.startsWith("content://") && uri.length in 12..1_000
     }
 }
 

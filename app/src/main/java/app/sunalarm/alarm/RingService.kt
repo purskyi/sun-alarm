@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
-import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -130,7 +129,7 @@ class RingService : Service() {
             .apply { acquire(RING_LIMIT_MS + 60_000) }
         if (plan.vibrate) vibrate()
         if (plan.loud && volumeBefore == null) volumeBefore = AlarmVolume.raise(this)
-        val sounds = listOfNotNull(plan.soundUri?.let(Uri::parse), Notifications.bundledSound(this))
+        val sounds = Notifications.alarmSounds(this, plan.soundUri)
         player = AlarmPlayer(this, sounds, plan.fadeSeconds * 1_000L, onAudioDoubtful = ::vibrate).also { it.start() }
     }
 

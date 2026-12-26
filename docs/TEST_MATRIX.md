@@ -99,7 +99,8 @@ Notes
 | Do Not Disturb, alarms allowed | All | Rings with sound | *Do Not Disturb, alarms allowed* |
 | Do Not Disturb, total silence | All | **Android mutes every alarm.** The alarm still starts, health check warns. On 13 the system report does not show the mute | *Do Not Disturb, total silence*, `PhoneStateTest.healthShowsDoNotDisturbOnlyWhenItBlocksAlarms` |
 | Alarm volume zero | All | Vibrates, health check warns | `RingFlowTest.silencedAlarmVolumeVibratesEvenWhenVibrationIsOff`, `PhoneStateTest.healthShowsZeroVolume` |
-| Sound file missing | All | Bundled sound plays | `RingFlowTest.missingSoundFilePlaysTheBundledSound` |
+| Sound file missing | All | The music of the app plays, then the chimes | `RingFlowTest.missingSoundFilePlaysTheBundledSound` |
+| The music is shorter than the ring | All | Repeats until the alarm is turned off | `RingFlowTest.theMusicRepeatsUntilTheAlarmIsTurnedOff` |
 | No sound can play | All | Vibrates | `RingFlowTest.vibratesWhenNoSoundCanBePlayed` |
 | Fade in | PC | Never gets quieter | `ProjectRulesTest.soundFadesInAndNeverGoesDown` |
 | Strict audio mode, phone locked | 17 | Sound plays | *Strict audio mode, phone locked* |

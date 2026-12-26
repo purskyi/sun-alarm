@@ -10,6 +10,7 @@ import android.media.AudioAttributes
 import android.net.Uri
 import app.sunalarm.MainActivity
 import app.sunalarm.R
+import app.sunalarm.domain.Alarm
 import app.sunalarm.ui.formatTime
 import java.time.Duration
 import java.time.Instant
@@ -18,7 +19,9 @@ import java.time.ZoneId
 object Notifications {
     const val CHANNEL_RINGING = "ringing"
     const val CHANNEL_MISSED = "missed"
-    const val CHANNEL_BACKUP = "backup"
+    /** Android never changes the sound of a channel, so another sound needs another name here and the old one in [OLD_CHANNELS]. */
+    const val CHANNEL_BACKUP = "backup_2"
+    private val OLD_CHANNELS = listOf("backup")
     const val CHANNEL_QUESTION = "question"
     const val CHANNEL_EVENING = "evening"
     const val ID_RINGING = 1
@@ -34,6 +37,17 @@ object Notifications {
     private var alarmRings = false
 
     fun bundledSound(context: Context): Uri = rawSound(context, R.raw.sunrise)
+
+    /** The chosen sound first. Whatever fails, the next one plays, and the short chimes are always among them. */
+    fun alarmSounds(context: Context, chosen: String?): List<Uri> {
+        val music = rawSound(context, R.raw.ranz_des_vaches_rossini)
+        val chimes = bundledSound(context)
+        return when (chosen) {
+            null -> listOf(music, chimes)
+            Alarm.CHIMES -> listOf(chimes, music)
+            else -> listOf(Uri.parse(chosen), music, chimes)
+        }
+    }
 
     fun rawSound(context: Context, id: Int): Uri = Uri.Builder().scheme("android.resource")
         .authority(context.packageName).appendPath(id.toString()).build()
@@ -51,7 +65,8 @@ object Notifications {
             CHANNEL_BACKUP, context.getString(R.string.channel_backup), NotificationManager.IMPORTANCE_HIGH,
         ).apply {
             setSound(
-                bundledSound(context),
+                // By name, because Android keeps this address and the numbers inside the app change with every version.
+                Uri.parse("android.resource://${context.packageName}/raw/${context.resources.getResourceEntryName(R.raw.sunrise)}"),
                 AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build(),
             )
@@ -67,6 +82,7 @@ object Notifications {
         val evening = NotificationChannel(
             CHANNEL_EVENING, context.getString(R.string.evening_check), NotificationManager.IMPORTANCE_DEFAULT,
         )
+        OLD_CHANNELS.forEach(manager(context)::deleteNotificationChannel)
         manager(context).createNotificationChannels(listOf(ringing, backup, missed, question, evening, EarlyNotices.channel(context)))
     }
 

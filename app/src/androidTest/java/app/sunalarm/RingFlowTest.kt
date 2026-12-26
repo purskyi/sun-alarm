@@ -202,6 +202,39 @@ class RingFlowTest {
         waitUntil("the bundled sound") { alarmSoundPlaying() }
     }
 
+    /** Every built-in sound that an alarm can use starts at once, also as the only one. */
+    @Test
+    fun theChimesCanBeChosen() {
+        planDueNow(1, sound = Alarm.CHIMES)
+        fire(1)
+        waitUntil("the chimes") { alarmSoundPlaying() }
+        assertEquals(Alarm.CHIMES, plans().single().soundUri)
+    }
+
+    /** One round of the music takes 47.5 seconds. */
+    @Test
+    fun theMusicRepeatsUntilTheAlarmIsTurnedOff() {
+        planDueNow(1)
+        fire(1)
+        waitUntil("the music") { alarmSoundPlaying() }
+        repeat(110) {
+            Thread.sleep(1_000)
+            assertTrue("Silent after $it seconds", RingService.isRinging && alarmSoundPlaying())
+        }
+        command(RingService.ACTION_DISMISS)
+        waitUntil("silence") { !alarmSoundPlaying() }
+    }
+
+    /** Android keeps the address of a channel's sound, so it must still lead to the chimes in the next version. */
+    @Test
+    fun theBackupChannelNamesItsSound() {
+        Notifications.createChannels(app)
+        val sound = notifications.getNotificationChannel(Notifications.CHANNEL_BACKUP).sound
+        assertEquals("sunrise", sound.lastPathSegment)
+        app.contentResolver.openAssetFileDescriptor(sound, "r")!!.close()
+        assertEquals(null, notifications.getNotificationChannel("backup"))
+    }
+
     /** If the phone kills the app at any moment of a change, the saved plan must still hold the alarm. */
     @Test
     fun aChangedAlarmIsNeverMissingFromThePlan() {
