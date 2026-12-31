@@ -20,6 +20,7 @@ import app.sunalarm.domain.Alarm
 import app.sunalarm.domain.PlanRules
 import app.sunalarm.domain.PlannedRing
 import app.sunalarm.domain.RingPlan
+import app.sunalarm.domain.Snooze
 import app.sunalarm.domain.WakeCheck
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -365,10 +366,10 @@ class RingFlowTest {
         val snooze = checkNotNull(plans().single().snooze)
         // The person opens the alarm and presses Save, first without a change and then with one.
         scheduler.onAlarmChanged(1)
-        assertEquals(snooze, plans().single().snooze)
+        assertEquals(snooze.inMillis(), plans().single().snooze.inMillis())
         saveSettings(Alarm(id = 1, offsetMinutes = 45))
         scheduler.onAlarmChanged(1)
-        assertEquals(snooze, plans().single().snooze)
+        assertEquals(snooze.inMillis(), plans().single().snooze.inMillis())
         val next = app.getSystemService(android.app.AlarmManager::class.java).nextAlarmClock.triggerTime
         assertTrue("The next alarm of the phone is not the snooze", Math.abs(next - snooze.until.toEpochMilli()) < 2_000)
         // Switching the alarm off still cancels it.
@@ -391,7 +392,7 @@ class RingFlowTest {
         val again = plans().single().snooze
         scheduler.onAlarmChanged(1)
         assertEquals(WakeCheck.ASKING, plans().single().check)
-        assertEquals(again, plans().single().snooze)
+        assertEquals(again.inMillis(), plans().single().snooze.inMillis())
         // Without the question the extra ring makes no sense any more.
         saveSettings(alarm.copy(wakeCheck = false))
         scheduler.onAlarmChanged(1)
@@ -440,4 +441,7 @@ class RingFlowTest {
             scheduler.cancelEverything()
         }
     }
+
+    /** The saved plan keeps milliseconds, while the clock of the phone can be finer. */
+    private fun Snooze?.inMillis() = this?.copy(until = until.truncatedTo(java.time.temporal.ChronoUnit.MILLIS))
 }

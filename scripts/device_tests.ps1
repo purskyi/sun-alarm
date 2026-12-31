@@ -66,10 +66,16 @@ function Bounds([string]$Label) {
         }
     }
 }
+# On a slow computer Android's own System UI can hang after a restart. Its message then covers every app.
+function Close-System-Error {
+    if ((Sh 'dumpsys window') -notmatch 'mCurrentFocus=.*Application Not Responding: com.android.systemui') { return }
+    $w = Bounds 'Wait'
+    if ($w) { Write-Host '  System UI of the emulator hangs, its message was closed'; $null = Sh "input tap $([int](($w[0] + $w[2]) / 2)) $([int](($w[1] + $w[3]) / 2))" }
+}
 function Slide-Dismiss {
     Start-Sleep 2 # Right after a restart the buttons need a moment to appear
     $b = $null
-    for ($try = 0; -not $b -and $try -lt 10; $try++) { $b = Bounds 'Dismiss'; if (-not $b) { Start-Sleep 1 } }
+    for ($try = 0; -not $b -and $try -lt 10; $try++) { $b = Bounds 'Dismiss'; if (-not $b) { Close-System-Error; Start-Sleep 1 } }
     if (-not $b) {
         Write-Host '  The slide control was not found on the screen, nothing was swiped. What the phone showed:'
         $null = Sh 'rm -f /data/local/tmp/ui.xml'
