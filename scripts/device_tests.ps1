@@ -68,11 +68,14 @@ function Bounds([string]$Label) {
 }
 function Slide-Dismiss {
     Start-Sleep 2 # Right after a restart the buttons need a moment to appear
-    $b = Bounds 'Dismiss'
-    if (-not $b) { return $false }
+    $b = $null
+    for ($try = 0; -not $b -and $try -lt 10; $try++) { $b = Bounds 'Dismiss'; if (-not $b) { Start-Sleep 1 } }
+    if (-not $b) { Write-Host '  The slide control was not found on the screen, nothing was swiped'; return $false }
     $y = [int](($b[1] + $b[3]) / 2)
     $null = Sh "input swipe $($b[0] + 40) $y $($b[2] - 10) $y 600"
-    Wait-For 6 { -not (Is-Ringing) }
+    $stopped = Wait-For 6 { -not (Is-Ringing) }
+    if (-not $stopped) { Write-Host "  Swiped at $($b -join ','), and it still rings" }
+    $stopped
 }
 
 <#
@@ -183,8 +186,9 @@ try {
     Test 'App swiped away and process gone' 'Rings on time' {
         $at = Plant
         $tasks = Sh 'am stack list'; if ($tasks -match "taskId=(\d+): $App/") { $null = Sh "am stack remove $($Matches[1])" }
-        $null = Sh "am kill $App; am set-standby-bucket $App restricted"; Start-Sleep 1
-        $gone = -not (Sh "pidof $App")
+        # Android ends only a process that is already in the background, which can take a moment on a slow computer.
+        $gone = Wait-For 15 { $null = Sh "am kill $App"; Start-Sleep 1; -not (Sh "pidof $App") }
+        $null = Sh "am set-standby-bucket $App restricted"
         $late = Ring-Soon $at; $s = Wait-Sound; Dismiss; $null = Sh "am set-standby-bucket $App active"
         ((Rang $late $s) -and $gone); "$(Say $late $s), process was gone: $gone"
     }
