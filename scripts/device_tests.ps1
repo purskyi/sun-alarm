@@ -70,7 +70,15 @@ function Slide-Dismiss {
     Start-Sleep 2 # Right after a restart the buttons need a moment to appear
     $b = $null
     for ($try = 0; -not $b -and $try -lt 10; $try++) { $b = Bounds 'Dismiss'; if (-not $b) { Start-Sleep 1 } }
-    if (-not $b) { Write-Host '  The slide control was not found on the screen, nothing was swiped'; return $false }
+    if (-not $b) {
+        Write-Host '  The slide control was not found on the screen, nothing was swiped. What the phone showed:'
+        $null = Sh 'rm -f /data/local/tmp/ui.xml'
+        Write-Host "  $(Sh 'uiautomator dump /data/local/tmp/ui.xml 2>&1')"
+        $seen = [regex]::Matches((Sh 'cat /data/local/tmp/ui.xml'), '(?:text|content-desc|package)="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique
+        Write-Host "  Texts and apps: $($seen -join ' | ')"
+        Write-Host "  $(Sh "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'")"
+        return $false
+    }
     $y = [int](($b[1] + $b[3]) / 2)
     $null = Sh "input swipe $($b[0] + 40) $y $($b[2] - 10) $y 600"
     $stopped = Wait-For 6 { -not (Is-Ringing) }
